@@ -1,0 +1,987 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+#PSPA01M01.xml(본사건기본정보)
+
+============ ============ ==========================
+ Date         Author       Description
+============ ============ ==========================
+2023.02.14.   손수영               [NELS] 최초생성
+2026.10.30.   김상미               [26A-PSP-0128]민사집행규칙 일부개정규칙 관련 시스템 개선
+============ ============ ==========================
+-->
+<html xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:ev="http://www.w3.org/2001/xml-events"
+    xmlns:w2="http://www.inswave.com/websquare" xmlns:xf="http://www.w3.org/2002/xforms">
+    <head meta_screenName="본사건기본정보" meta_vertical_guides="" meta_horizontal_guides="-48 -23">
+    	<w2:type>DEFAULT</w2:type>
+        <w2:buildDate/>
+        <xf:model>
+        	<xf:instance>
+        		<data xmlns="" />
+        	</xf:instance>
+        	<w2:dataCollection baseNode="map">
+        		<w2:dataMap baseNode="map" id="dma_csBasInf">
+        			<w2:keyInfo>
+        				<w2:key id="cortCd" name="법원코드" dataType="text"></w2:key>
+        				<w2:key id="csNo" name="사건번호" dataType="text"></w2:key>
+        				<w2:key id="systmCd" name="시스템코드" dataType="text"></w2:key>
+        				<w2:key id="jdcpcOfcwkTaskTypCd" name="재판사무업무유형코드" dataType="text"></w2:key>
+        				<w2:key id="intgCsNmCd" name="사건명코드" dataType="text"></w2:key>
+        			</w2:keyInfo>
+        		</w2:dataMap>
+        		<w2:dataList baseNode="list" repeatNode="map" id="dlt_mrgCsInf" saveRemovedData="true">
+        			<w2:columnInfo>
+        				<w2:column id="cortCd" name="법원코드" dataType="text"></w2:column>
+        				<w2:column id="csNo" name="사건번호" dataType="text"></w2:column>
+        				<w2:column id="csNm" name="사건명" dataType="text"></w2:column>
+        				<w2:column id="userSaNo" name="사용자사건번호" dataType="text"></w2:column>
+        			</w2:columnInfo>
+        		</w2:dataList>
+        		<w2:dataList baseNode="list" repeatNode="map" id="dlt_btprtRprsCsNm" saveRemovedData="true">
+        			<w2:columnInfo>
+        				<w2:column id="btprtSeq" name="당사자순번" dataType="text"></w2:column>
+        				<w2:column id="btprtNm" name="당사자명" dataType="text"></w2:column>
+        				<w2:column id="btprtRprsCsNm" name="당사자대표사건명" dataType="text"></w2:column>
+        				<w2:column id="rprsSumrCrimeNm" name="대표요약죄명" dataType="text"></w2:column>
+        				<w2:column id="brdt" name="생년월일" dataType="text"></w2:column>
+        			</w2:columnInfo>
+        		</w2:dataList>
+        	</w2:dataCollection>
+        	<w2:workflowCollection></w2:workflowCollection>
+        	<xf:submission id="sbm_csBasInf" ref="data:json,dma_csBasInf" target="data:json,dma_csBasInf"
+        		action="/psp/pspA01/selectCsBasInf.on" method="post" mediatype="application/json" encoding="UTF-8" instance="" replace=""
+        		errorHandler="" customHandler="" mode="asynchronous" processMsg="사건기본정보 조회중입니다." ev:submit=""
+        		ev:submitdone="scwin.sbm_csBasInf_submitdone" ev:submiterror="" abortTrigger="">
+        	</xf:submission>
+        	<xf:submission id="sbm_selectMrgCsInf" ref="data:json,dma_csBasInf" target='data:json,{"id":"dlt_mrgCsInf","key":"data.dlt_mrgCsInf"}'
+        		action="/psp/pspA01/selectMrgCsInf.on" method="post" mediatype="application/json" encoding="UTF-8" instance="" replace=""
+        		errorHandler="" customHandler="" mode="asynchronous" processMsg="" ev:submit=""
+        		ev:submitdone="scwin.sbm_selectMrgCsInf_submitdone" ev:submiterror="" abortTrigger="">
+        	</xf:submission>
+        </xf:model>
+        <script src="/psp/cm/js/biz/pspdoc.js" scopeExternal="true" cache="false"/>
+        <script type="text/javascript" lazy="false"><![CDATA[/**
+* PSPA01M01.xml(본사건기본정보)
+*
+* ============= ============ ==========================
+*  Date          Author       Description
+* ============= ============ ==========================
+*  2023.02.14.  손수영       [NELS] 최초생성
+*  2026.10.30.               [26A-PSP-0128]민사집행규칙 일부개정규칙 관련 시스템 개선
+* ============= ============ ==========================
+*/
+
+/**  ============= 화면 변수/전역변수 ==================== **/
+scwin.pageparam = null; //화면에 전달된 파라미터
+scwin.dmaDocmt = null;  //(현재 서브프레임) 부모창의 "dma_docmt" 데이터맵 참조
+scwin.subparam = null;
+scwin.orgCsBas = null;
+scwin.seojInbu = false;
+scwin.csNmBtprListCsNm = "";
+
+/**
+ * 화면 pageload 이벤트
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.02.16.  손수영        [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.onpageload = function () {
+  scwin.subparam = psp.getSubPageInit($p);
+  scscrno.setScPgmId(scwin.subparam.pPgmId);
+  _debug("[PSPB01F01#..] scPgmId : ", scscrno.getScPgmId(), "(scwin.subparam▶▶▶)", scwin.subparam);
+  // 부모인 pfwork 프레임의 "dma_docmt" 데이터맵 참조
+  scwin.dmaDocmt = psp.componentById("dma_docmt", "pfwork");
+
+  //서증인부(문서송부)인 경우
+  if (scwin.subparam.pPgmId == "PSP282M01") {
+    scwin.seojInbu = true;
+
+    scwin.dmaDocmt = new Object();
+    scwin.dmaDocmt.cortCd = scwin.subparam.params.cortCd;
+    scwin.dmaDocmt.csNo = scwin.subparam.params.csNo;
+    scwin.dmaDocmt.dlvrplDvsCd = scwin.subparam.params.dlvrplDvsCd;
+  } else {
+    scwin.dmaDocmt = scwin.dmaDocmt.getJSON();
+  }
+
+  dma_csBasInf.set("cortCd", scwin.dmaDocmt.cortCd);
+  dma_csBasInf.set("csNo", scwin.dmaDocmt.csNo);
+  dma_csBasInf.set("systmCd", scwin.dmaDocmt.systmCd);
+  dma_csBasInf.set("jdcpcOfcwkTaskTypCd", scwin.dmaDocmt.jdcpcOfcwkTaskTypCd);
+
+  //데이터가 없으므로 임시로 하드코딩
+  //dma_csBasInf.set("cortCd", "000210");
+  //LBA
+  //dma_csBasInf.set("csNo", "20210040000137");
+  //LJH: JH
+  //dma_csBasInf.set("csNo", "20080130000338");
+  //LJH: GJ
+  //dma_csBasInf.set("csNo", "20212000000001");
+  //LSC: KA
+  //dma_csBasInf.set("csNo", "20080710000706");
+  //LSC: HJ
+  //dma_csBasInf.set("csNo", "20080070000001");
+  //LHP: HP -- 인터페이스 테스트 필요
+  //dma_csBasInf.set("csNo", "20202920000003");
+
+  com.executeSubmission(sbm_csBasInf);
+  //scwin.change_arccNm();
+
+};
+
+/**
+ * 사건기본정보 조회 후 이벤트
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.02.16.          [NELS]최초 생성
+ *  2023.10.04.          [CELS] 형사로직 추가
+ *  2024.10.31           [CELS] 국선보조보수증액신청서 로직 추가
+ *  2024.11.06           [CELS] 진술조력인수당증액신청서 로직 추가
+ *  2024.11.18           [CELS] 위탁보호위원비용청구서 로직 추가
+ *  2024.11.25           [CELS] 위탁받는기관비용청구서(기관), 화해권고위원수당청구서영수서 로직 추가
+ *  2024.11.29           [CELS] 속기록등 열람신청서 
+ *  2024.12.23           [CELS] 원심사건 사건명(형사서류) 추가
+ *  2026.10.30.          [26A-PSP-0128]민사집행규칙 일부개정규칙 관련 시스템 개선
+ * ============= ============ ==========================
+ */
+scwin.sbm_csBasInf_submitdone = function (e) {
+  var resptxtobj = JSON.parse(e.responseText);
+  var dataobj = resptxtobj.data;
+  scwin.orgCsBas = dataobj.csBasInf;
+
+  //goo
+  scwin.csNmBtprListCsNm = dataobj.csBasInf.btprtList; // 공판 경우만 인터페이스에서 보내고 있음
+
+  // #SOON 
+  if(scutilo.isNotEmpty(scwin.csNmBtprListCsNm)){
+    for(let i=0; i<scwin.csNmBtprListCsNm.length; i++) {
+        let tempData = scwin.csNmBtprListCsNm[i];
+        let brdt     = "";
+        if(scutilo.isNotEmpty(tempData.btprtEnrrno)) {
+          brdt = tempData.btprtEnrrno.substr(0,6);
+        }
+        dlt_btprtRprsCsNm.insertRow(i);
+        dlt_btprtRprsCsNm.setCellData(i, "btprtSeq", tempData.btprtSeq);
+        dlt_btprtRprsCsNm.setCellData(i, "btprtNm", tempData.btprtNm);
+        dlt_btprtRprsCsNm.setCellData(i, "btprtRprsCsNm", tempData.btprtRprsCsNm);
+        dlt_btprtRprsCsNm.setCellData(i, "rprsSumrCrimeNm", tempData.rprsSumrCrimeNm);
+        dlt_btprtRprsCsNm.setCellData(i, "brdt", brdt);
+    }
+  }
+
+
+  //조회된 값이 있으면 아코디언 색 변경
+  if (scutilo.isNotEmpty(dataobj.csBasInf.userSaNo) && !scwin.seojInbu) {
+    var pnlId = "pnl" + $p.getFrameId().substr(13);
+    $p.parent().scwin.changePnlColor(pnlId);
+  }
+
+  //법원, 사건번호, 재판부, 사건명
+  cortNm.setValue(dataobj.csBasInf.cortNm);
+  userCsNo.setValue(dataobj.csBasInf.userSaNo);
+  jpNm.setValue(dataobj.csBasInf.jpNm);
+  csNm.setValue(dataobj.csBasInf.csNm);
+
+  if(scwin.dmaDocmt.ofdocDvsCd == psp.C.JAESANJAESEARCHSIN){
+    csNm.setValue("재산조회");
+  }
+
+  var rprsClmntNm = scutilo.isEmpty(dataobj.csBasInf.rprsClmntNm) ? "" : dataobj.csBasInf.rprsClmntNm;
+  var rprsAcsdNm = scutilo.isEmpty(dataobj.csBasInf.rprsAcsdNm) ? "" : dataobj.csBasInf.rprsAcsdNm;
+  var rprsDebtrOwnrVal = scutilo.isEmpty(dataobj.csBasInf.rprsDebtrOwnrNm) ? "" : dataobj.csBasInf.rprsDebtrOwnrNm;
+  var cortNmInfo = scutilo.isEmpty(dataobj.csBasInf.cortNm) ? "" : dataobj.csBasInf.cortNm;
+  var userSaNo = scutilo.isEmpty(dataobj.csBasInf.userSaNo) ? "" : dataobj.csBasInf.userSaNo;
+
+  //--BH-- Start
+  if("PSPK05M29" === scwin.subparam.pPgmId) { // 국선보조보수증액신청서
+    $p.parent().wfm_argmCtt.getWindow().ibx_rprsAcsdNm.setValue(rprsAcsdNm); //보호소년명
+  } 
+  else if ("PSPK05M28" === scwin.subparam.pPgmId) { //진술조력인수당증액신청서
+    $p.parent().wfm_argmCtt.getWindow().ibx_rprsAcsdNm.setValue(rprsAcsdNm); //행위자
+  }
+  else if ("PSPK05M44" === scwin.subparam.pPgmId) { //위탁보호위원비용청구서(위원)
+    $p.parent().wfm_argmCtt.getWindow().txt_prtctBoy.setValue(rprsAcsdNm); //행위자
+  }
+  else if ("PSPK05M45" === scwin.subparam.pPgmId) { //위탁보호위원비용청구서(기관))
+    $p.parent().wfm_argmCtt.getWindow().txt_prtctBoy.setValue(rprsAcsdNm); //행위자
+  }
+  else if ("PSPK05M53" === scwin.subparam.pPgmId) { //화해권고위원수당청구서영수서)
+    $p.parent().wfm_argmCtt.getWindow().txt_prtctBoy.setValue(rprsAcsdNm); //행위자
+  }
+  else if ("PSPK07M09" === scwin.subparam.pPgmId) { //속기록등 열람 신청서
+    $p.parent().wfm_argmCtt.getWindow().scwin.tgrCort = cortNmInfo;  //법원명 
+    $p.parent().wfm_argmCtt.getWindow().scwin.tgrUserSaNo = userSaNo; //사건 번호 
+  }
+  //--BH-- End
+    
+  //dpwNm 대표원고명
+  rprsClmntNm01.setValue(rprsClmntNm);
+  rprsCrdtrNm01.setValue(rprsClmntNm);
+  rprsCrdtrNm02.setValue(rprsClmntNm);
+  rprsPtnrNm01.setValue(rprsClmntNm);
+  apalrNm.setValue(rprsClmntNm);
+  aplcntNm.setValue(rprsClmntNm);
+  rprsPtnrNm02.setValue(rprsClmntNm);
+  rprsPtnrNm03.setValue(rprsClmntNm);
+  rprsClmntNm02.setValue(rprsClmntNm);
+  rprsCrdtrNm04.setValue(rprsClmntNm);
+
+  //dppNm 대표피고명
+  rprsAcsdNm01.setValue(rprsAcsdNm);
+  rprsDebtrNm01.setValue(rprsAcsdNm);
+  rprsDebtrNm02.setValue(rprsAcsdNm);
+  othrNm.setValue(rprsAcsdNm);
+  vltrNm.setValue(rprsAcsdNm);
+  rprsRqstrNm.setValue(rprsAcsdNm);
+  rprsDebtrNm03.setValue(rprsAcsdNm);
+  rprsAcsdNm02.setValue(rprsAcsdNm);
+  rprsDebtrNm04.setValue(rprsAcsdNm);
+
+  //채무자겸소유자
+  rprsDebtrOwnrNm.setValue(rprsDebtrOwnrVal);
+
+  var trimRprsClmntTitl = scutilo.getAllTrim(dataobj.csBasInf.rprsClmntTitl);
+  var rprsClmntTitl = scutilo.isNotEmpty(trimRprsClmntTitl) ? trimRprsClmntTitl : "";
+  var trimRprsAcsdTitl = scutilo.getAllTrim(dataobj.csBasInf.rprsAcsdTitl);
+  var rprsAcsdTitl = scutilo.isNotEmpty(trimRprsAcsdTitl) ? trimRprsAcsdTitl : "";
+
+  //본사건에서 타이틀 있을 경우 본사건의 타이틀로 세팅
+  //원고타이틀
+  if (scutilo.isNotEmpty(rprsClmntTitl)) {
+    tr01Title01.setValue(rprsClmntTitl);
+  }
+  //피고타이틀
+  //if (scutilo.isNotEmpty(rprsAcsdTitl)) { //->타이틀 값이 빈값이면 빈값으로 세팅되도록 수정
+    tr01Title02.setValue(rprsAcsdTitl);
+  //}
+
+  //화면 세팅
+  tr01.hide();
+  tr02.hide();
+  tr03.hide();
+  tr04.hide();
+  tr05.hide();
+  tr06.hide();
+  tr07.hide();
+  tr08.hide();
+  tr09.hide();
+  tr10.hide();
+  tr11.hide();
+  tr12.hide();
+  tr14.hide();
+
+  if (scutilo.isEmpty(rprsClmntTitl)) { //넘어오는 타이틀이 없으면 자체로직으로 세팅
+    if (!scwin.seojInbu) { //공통화면
+      scwin.initGrdView();
+    } else { //서증인부
+      scwin.initSeojInbuView();
+    }
+  } else if(psp.C.HP != scwin.dmaDocmt.jdcpcOfcwkTaskTypCd){ //회생파산이 아닐때만(회생파산일 경우 밑에 추가로직 존재)
+    tr01.show('');
+  }
+
+  //사건결과, 종국일자
+  var csRsltVal = pspscrn.getCdNmByCdVal("ULTMT_DVS_CD", dataobj.csBasInf.csUltmtDvsCd, scwin.dmaDocmt.systmCd, scwin.dmaDocmt.jdcpcOfcwkTaskTypCd);
+  var csUltmtYmd = psputils.formatDate(dataobj.csBasInf.csUltmtYmd);
+  csRslt.setValue(csRsltVal);
+  ultmtYmd.setValue(csUltmtYmd);
+
+  //소가, 청구금액 ★TODO 파라미터 명 수정 필요
+  //금액 값이 null인경우 기본값 0으로 세팅
+  var vsmlResult = scutilo.isNotEmpty(dataobj.csBasInf.vsmlAmt) ? dataobj.csBasInf.vsmlAmt : 0;
+  var clmResult = scutilo.isNotEmpty(dataobj.csBasInf.clmAmt) ? dataobj.csBasInf.clmAmt : 0;
+  vsmlAmt.setValue(scutilo.getCommaFmt(vsmlResult) + " 원");
+  clmAmt.setValue(scutilo.getCommaFmt(clmResult) + " 원");
+
+  var csDvsCd = scwin.dmaDocmt.csNo.substring(4, 7);
+  var dlvrplDvsCd = scwin.dmaDocmt.dlvrplDvsCd; //송달처구분코드(as-is: 소송관계인종류코드)
+
+  //가사비송일경우 사건에 따라 당사자 구분명 변경 처리
+  if (csDvsCd == '245') { //가사비송(정드)
+    tr01Title01.setValue("신청인(권리자)");
+    tr01Title02.setValue("피신청인(의무자)");
+  } else if (csDvsCd == '423' || csDvsCd == '424') { //가사비송(호기, 호명)
+    tr01.hide();
+    tr05.show('');
+    if (psp.C.SINCHUNGANDSAGEONBONIN == dlvrplDvsCd || psp.C.SINCHUNGANDSAGEONBONINDR == dlvrplDvsCd
+      || csNm.getValue().indexOf("가족관계") > -1 || csNm.getValue().indexOf("개명") > -1) {
+      tr05Title.setValue("신청인겸사건본인");
+    }
+  }
+
+  // 회생파산인 신청인/채무자 or 채무자(신청인)으로 화면셋팅
+  if (psp.C.HP == scwin.dmaDocmt.jdcpcOfcwkTaskTypCd) { //회생파산
+    let rprsAplcntNm = scutilo.isEmpty(dataobj.csBasInf.rprsAplcntNm) ? "" : dataobj.csBasInf.rprsAplcntNm; // 대표신청인명(신청인)
+    // let ptnrCnt = scutilo.isEmpty(dataobj.csBasInf.ptnrCnt) ? "" : dataobj.csBasInf.ptnrCnt; // 신청인수
+    let rprsDebtrNm = scutilo.isEmpty(dataobj.csBasInf.rprsDebtrNm) ? "" : dataobj.csBasInf.rprsDebtrNm; // 대표채무자
+    // let debtrCnt = scutilo.isEmpty(dataobj.csBasInf.debtrCnt) ? "" : dataobj.csBasInf.debtrCnt; // 채무자수
+
+    // let aplcntNmaddTxt = "";
+    // if(ptnrCnt > 1 ) {
+    //   aplcntNmaddTxt = "외 " + (ptnrCnt - 1) + "명";
+    // }
+    // rprsAplcntNm = rprsAplcntNm + aplcntNmaddTxt;
+
+    // let debtrNmaddTxt = "";
+    // if(debtrCnt > 1 ) {
+    //   debtrNmaddTxt = "외 " + (debtrCnt - 1) + "명";
+    // }
+    // rprsDebtrNm = rprsDebtrNm + debtrNmaddTxt;
+
+    rprsPtnrNm01.setValue(rprsAplcntNm); // tr05의 채무자(신청인)
+    rprsPtnrNm03.setValue(rprsDebtrNm); // tr09의 채무자
+
+    rprsDebtrNm03.setValue(rprsAplcntNm); // tr09의 신청인
+
+    if(rprsAplcntNm == rprsDebtrNm || scutilo.isEmpty(rprsDebtrNm)){
+      tr05.show('');
+      tr05Title.setValue('채무자(신청인)');
+    } else {
+      tr09.show(''); // 채무자/신청인
+    }
+  }
+
+  if (psp.C.HG == scwin.dmaDocmt.jdcpcOfcwkTaskTypCd
+    || psp.C.HY == scwin.dmaDocmt.jdcpcOfcwkTaskTypCd
+    || psp.C.GS == scwin.dmaDocmt.jdcpcOfcwkTaskTypCd) {
+    
+    tr01Title01.hide();
+    rprsClmntNm01.hide();
+
+    // 형사공판/형사약식/즉결 : 피고인
+    if (psp.C.SINSA == scwin.dmaDocmt.ofdocDvsCd 
+        && !psp.C.BAESANGMYEONGRYEONGSINCHEONGSEO_INTG == scwin.dmaDocmt.ofdocDvsCd.elpCsNmDtlVal){
+      // 신청사건 : 청구인()
+      tr01Title02.setValue("청구인");
+    } else {
+      tr01Title02.setValue("피고인");
+    }
+  } else if (psp.C.SB == scwin.dmaDocmt.jdcpcOfcwkTaskTypCd ) {
+    // 소년보호	: 보호소년
+    tr01Title01.hide();
+    rprsClmntNm01.hide();
+    tr01Title02.setValue("보호소년")
+  } else if (psp.C.GB == scwin.dmaDocmt.jdcpcOfcwkTaskTypCd ) {
+    // 가정.아동보호.성 : 행위자
+    tr01Title01.hide();
+    rprsClmntNm01.hide();
+    tr01Title02.setValue("행위자")
+  } else if (psp.C.YJ == scwin.dmaDocmt.jdcpcOfcwkTaskTypCd ) {
+    // 영장 : 피해자
+    tr01Title01.hide();
+    rprsClmntNm01.hide();
+    tr01Title02.setValue("피의자")
+  }
+
+  //제증명 병합사건 조회
+  com.executeSubmission(sbm_selectMrgCsInf);
+
+  //[26A-PSP-0128]제3채무자진술서, 진술최고신청서(제3채무자에 대한)인 경우 사건명 코드 설정 후 사건유형 설정 함수 호출
+  if(psp.C.SAMCHEOMUJAJINSUL == scwin.dmaDocmt.ofdocDvsCd && scutilo.isEmpty(scwin.dmaDocmt.elpEcdocNo)){
+      dma_csBasInf.set("intgCsNmCd", dataobj.csBasInf.intgCsNmCd);
+      $p.parent().wfm_grnshWstmt.getWindow().scwin.setInitDsTypDvs();
+  }
+
+  if(psp.C.SAMCHEOMUJAJINSULCHGSIN == scwin.dmaDocmt.ofdocDvsCd && scutilo.isEmpty(scwin.dmaDocmt.elpEcdocNo)){
+      dma_csBasInf.set("intgCsNmCd", dataobj.csBasInf.intgCsNmCd);
+      $p.parent().wfm_vrfcAplfrm.getWindow().scwin.initScrn();
+  }
+
+};
+
+/**
+ * 그리드뷰 화면 setting
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2024.01.22.  손수영        [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.initGrdView = function () {
+  var jTypCd = scwin.dmaDocmt.jdcpcOfcwkTaskTypCd;
+  var ofdocDvsCd = scwin.dmaDocmt.ofdocDvsCd;
+  var csNo = scwin.dmaDocmt.csNo;
+  var csDvsCd = scwin.dmaDocmt.csNo.substring(4, 7);
+  var csNmCd = scwin.dmaDocmt.intgCsNmCd;
+  var elpEcdocLclCd = scwin.dmaDocmt.elpEcdocLclCd;
+  var elpEcdocMclCd = scwin.dmaDocmt.elpEcdocMclCd;
+  var ofdocClCd = scwin.dmaDocmt.ofdocClCd;
+  var elpCsNmDtlVal = scwin.dmaDocmt.elpCsNmDtlVal;
+  var dlvrplDvsCd = scwin.dmaDocmt.dlvrplDvsCd;
+
+  //본사건이 강제집행 일 경우 채무자겸 소유자 추가(ECF32Z_Inc11.jsp)
+  var isJHBonSa = false;
+  if (jTypCd == 'GJ' && scutilo.isNotEmpty(csNo)
+    && (elpCsNmDtlVal == psp.C.BDSGANGJAESIN.replaceAll("WGJ", "")
+      || elpCsNmDtlVal == psp.C.JHIUISIN.replaceAll("WGJ", "")
+      || elpCsNmDtlVal == psp.C.KMGSIUISIN.replaceAll("WGJ", "")
+      || elpCsNmDtlVal == psp.C.BDSINDOSIN.replaceAll("WGJ", "")
+      || elpCsNmDtlVal == psp.C.BDSGRORDSIN.replaceAll("WGJ", ""))) {
+    if (csDvsCd == psp.C.SAGBN_TAGYUNG) {
+      isJHBonSa = true;
+    }
+  }
+
+  //★TODO 빠진 경우가 있으면 그때그때 추가 필요
+  if (jTypCd == 'JH') { //강제집행
+    if (ofdocDvsCd == '524' || ofdocDvsCd == '960' || ofdocDvsCd == '961' || ofdocDvsCd == '962' || ofdocDvsCd == '963' || ofdocDvsCd == '213'
+      || ofdocDvsCd == '040' || (csNmCd == '311' && csDvsCd == '013')) {
+      tr02.show(''); //채권자/채무자
+    } else if (ofdocDvsCd == '211' || ofdocDvsCd == '359' || ofdocDvsCd == '361') {
+      return;
+      //} else if((csNmCd=='09'||csNmCd=='9902'||csNmCd=='08'||csNmCd=='06'||csNmCd=='9923')&&csDvsCd=='013'){
+      //  tr03.show('');
+      //  tr04.show(''); //채권자/채무자겸소유자/채무자
+
+    //2024.05.23 사법보좌관에 대한 이의신청서 타경 사건 신청인일 경우
+    } else if(psp.C.DRAWALBJIUI == ofdocDvsCd && psp.C.SAGBN_TAGYUNG == csDvsCd && psp.C.SINCHUNG == dlvrplDvsCd) {
+        tr14.show('');
+    } else {
+      tr03.show('');
+      tr04.show(''); //채권자/채무자겸소유자/채무자
+    }
+  } else if (jTypCd == 'HJ') { //항고재항고
+    tr06.show('');
+  } else if (jTypCd == 'HP') { //회생파산
+
+    // 회생파산인 신청인/채무자 or 채무자(신청인)으로 화면셋팅
+    if (ofdocDvsCd == psp.C.PASANBOGOSEOE) { //파산관재인보고서(e)
+      // tr09.show(''); //신청인/채무자
+      //파산관재인보고서 관련사건 조회
+      var relCsNo = "";
+      com.executeAjax({
+        action: "/psp/pspC5g/selectBnkpTrstReptReltCsNoByIf.on",
+        requestData: JSON.stringify({
+          cortCd: scwin.dmaDocmt.cortCd,
+          csNo: scwin.dmaDocmt.csNo,
+        }),
+        mode: "synchronous",
+        mediatype: "application/json",
+        method: "POST",
+        success: function (_data) {
+          relCsNo = _data.responseJSON.data.result.reltUserCsNo;
+        },
+        error: function (e) {
+          alert("error code : " + e.responseStatusCode);
+        },
+      });
+      if (scutilo.isNotEmpty(relCsNo)) {
+        userCsNo.setValue(userCsNo.getValue() + " (" + relCsNo + ")"); //파산관재인보고서이면 관련사건 함께 표시
+      }
+      //} else if (csNmCd=='101'){
+      //  tr08.show(''); //신청인/피신청인
+    }
+    // else if (ofdocDvsCd == psp.C.BOJUNGGIHAN){ //보정기간연장신청서
+    //   tr04.show(''); //채무자
+    // } else {
+    //   tr05.show(''); //신청인
+    // }
+  } else if (jTypCd == 'GJ') {
+    if (isJHBonSa) {
+      tr03.show('');
+      tr04.show(''); //채권자/채무자겸소유자/채무자
+    } else {
+      tr02.show(''); //채권자/채무자
+    }
+  } else if (jTypCd == 'GW') { //과태료
+    //if (ofdocDvsCd=='010'||ofdocDvsCd=='072'||ofdocDvsCd=='073'||ofdocDvsCd=='074'||ofdocDvsCd=='602'||ofdocDvsCd=='810'||ofdocDvsCd=='942'||ofdocDvsCd=='039'||ofdocDvsCd=='413'||ofdocDvsCd=='943')
+    tr07.show('');//신청자/위반자
+  } else if (jTypCd == 'PT') { //특허
+    if (csNmCd == '709' && csDvsCd == '131') {
+      tr05.show(''); //신청인
+    } else {
+      tr01.show(''); //원고/피고
+    }
+  } else if (jTypCd == 'KA') { //신청
+    if (csDvsCd == '201' || ofdocDvsCd == '195' || ofdocDvsCd == '252' || ofdocDvsCd == '129' || ofdocDvsCd == '105' || ofdocDvsCd == '101' || ofdocDvsCd == '102' || ofdocDvsCd == '138' || ofdocDvsCd == '980' || ofdocDvsCd == '605' || ofdocDvsCd == '202') {
+      tr02.show(''); //채권자/채무자
+    } else if (csNmCd == '709' && csDvsCd == '074') {
+      tr05.show(''); //신청인
+    } else if (ofdocDvsCd == '103' || ofdocDvsCd == '173' || ofdocDvsCd == '256') {
+      tr08.show(''); //신청인/피신청인
+    } else {
+      tr01.show(''); //원고/피고
+    }
+  } else if (jTypCd == 'DC' || jTypCd == 'DJ') { //독촉
+    if (ofdocDvsCd == '719' || csNmCd == '306' || csNmCd == '404' || csNmCd == '402' || csNmCd == '313' || csNmCd == '310' || csNmCd == '311') { //sinStageDocCd=777002
+      tr02.show(''); //채권자/채무자
+    } else {
+      tr02.show(''); //채권자/채무자
+      tr12.show(''); //소가/청구금액
+    }
+  } else if (jTypCd == 'JJ') { //재산조회
+    tr02.show(''); //채권자/채무자
+  } else if (jTypCd == 'ET') {
+    if (ofdocDvsCd == '777' && csNmCd == '709' && csDvsCd == '127') {
+      tr05.show('');//신청인
+    } else if (ofdocDvsCd == '777' && csNmCd == '921') {
+      tr08.show(''); //신청인/피신청인
+    } else if (ofdocDvsCd == '604') {
+      tr02.show(''); //채권자/채무자
+    } else {
+      tr01.show(''); //원고/피고
+    }
+  } else if (jTypCd == 'CV') {
+    if (csDvsCd == '004' && (ofdocDvsCd == '051' || ofdocDvsCd == '056' || ofdocDvsCd == '122' || ofdocDvsCd == '121' || ofdocDvsCd == '054' || ofdocDvsCd == '012')) {
+      tr10.show('');
+    } else if (csNmCd == '302' && elpCsNmDtlVal == '703' || csNmCd == '722') {
+      tr08.show(''); //신청인/피신청인
+    } else {
+      tr01.show(''); //원고/피고
+    }
+  } else if (jTypCd == 'HS') {
+    if (elpEcdocLclCd == '02' && elpEcdocMclCd == '09' && ofdocClCd == '51' || csNmCd == '923' || csNmCd == '924' || csNmCd == '902' || csNmCd == '903' || csNmCd == '904' || csNmCd == '032' || csNmCd == '033' || csNmCd == '034' || csNmCd == '035' || csNmCd == '999' || csNmCd == '301' || csNmCd == '302' || csNmCd == '304' || csNmCd == '306' || csNmCd == '310' || csNmCd == '311' || csNmCd == '314' || csNmCd == '329' || csNmCd == '401' || csNmCd == '619' || csNmCd == '701' || csNmCd == '702' || csNmCd == '705' || csNmCd == '706' || csNmCd == '707' || csNmCd == '709') {
+      tr08.show(''); //신청인/피신청인
+    } else {
+      tr01.show(''); //원고/피고
+    }
+  } else if (jTypCd == 'KS') {
+    if (csNmCd == '302' && elpCsNmDtlVal == '703') {
+      tr08.show(''); //신청인/피신청인
+    } else {
+      tr01.show(''); //원고/피고
+    }
+  } else {
+    tr01.show(''); //원고/피고
+  }
+
+  if (ofdocDvsCd == '072' || ofdocDvsCd == '073' || ofdocDvsCd == '074' || ofdocDvsCd == '075' || ofdocDvsCd == '602' || ofdocDvsCd == '810') {
+    tr11.show(''); //+사건결과/종국일자
+  }
+
+  //제증명 신청
+  if (psp.C.IHJB_JHM == ofdocDvsCd      //이행권고결정정본(수통,재도)
+    || psp.C.JPJB_JHM == ofdocDvsCd     //집행문(정본포함)
+    || psp.C.PG_JB == ofdocDvsCd        //판결정본
+    || psp.C.PG_DB == ofdocDvsCd        //판결등본
+    || psp.C.GJ_JB == ofdocDvsCd        //결정정본
+    || psp.C.GJ_DB == ofdocDvsCd        //결정등본
+    || psp.C.JS_JB == ofdocDvsCd        //조서정본
+    || psp.C.JS_DB == ofdocDvsCd        //조서등본
+    || psp.C.JHM_ST == ofdocDvsCd       //집행문수통부여신청(정본포함)
+    || psp.C.JHM_JD == ofdocDvsCd       //집행문재도부여신청(정본포함)
+    || psp.C.JGMR_JB == ofdocDvsCd      //지급명령정본(수통,재도)
+    || psp.C.JGMR_DB == ofdocDvsCd      //지급명령등본
+    || psp.C.IHDB_JHM == ofdocDvsCd     //이행권고결정등본
+  ) {
+    //LJH에는 해당 컬럼이 존재하지 않음
+    if("LJH" != scwin.dmaDocmt.systmCd) {
+      tr11Title01.setValue("종국구분");
+      tr11.show(''); //사건결과/종국일자
+    }
+  }
+}
+
+/**
+ * 제증명 병합사건 표시
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2024.04.25.  손수영        [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.sbm_selectMrgCsInf_submitdone = function(e) {
+  var mrgCsVw = "";
+  for(var i=0; i<dlt_mrgCsInf.getRowCount(); i++){
+    if(scutilo.isNotEmpty(mrgCsVw)) mrgCsVw += ", ";
+    mrgCsVw += dlt_mrgCsInf.getCellData(i, "userSaNo") + "(" + dlt_mrgCsInf.getCellData(i, "csNm") + ")";
+  }
+
+  //병합사건 표시 대상 - 송달증명, 확정증명, 송달및확정증명, 집행문(정본포함), 집행문수통부여신청(정본포함), 집행문재도부여신청(정본포함)
+  var mrgCsDoc = [psp.C.SDJM, psp.C.HJJM, psp.C.SDHJ_JM, psp.C.JPJB_JHM, psp.C.JHM_ST, psp.C.JHM_JD];
+
+  if(scutilo.isNotEmpty(mrgCsVw) && mrgCsDoc.includes(scwin.dmaDocmt.ofdocDvsCd)){
+    tr13.show('');
+    mrgCsInf.setValue(mrgCsVw);
+  }
+};
+
+
+/**
+ * 서증인부서 화면 setting
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2024.01.22.  손수영        [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.initSeojInbuView = function () {
+  // 집행사무
+  if ("LJH" == scwin.subparam.params.systmCd) {
+    tr03.show('');
+  } else {
+    if ("LSC" == scwin.subparam.params.systmCd) {
+      // 신청사무
+      tr06.show('');
+    } else {
+      tr01.show('');
+    }
+  }
+}
+]]></script>
+    </head>
+    <body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+    <xf:group tagname="table" style="" id="" class="w2tb tbl">
+        	<w2:attributes>
+        		<w2:summary></w2:summary>
+        	</w2:attributes>
+        	<xf:group tagname="caption"></xf:group>
+        	<xf:group tagname="colgroup">
+        		<xf:group tagname="col" style="width:20%;"></xf:group>
+        		<xf:group tagname="col" style="width:30%;"></xf:group>
+        		<xf:group tagname="col" style="width:20%;"></xf:group>
+        		<xf:group tagname="col" style="width:30%;"></xf:group>
+        	</xf:group>
+        	<xf:group tagname="tr" style="">
+        		<xf:group tagname="th" style="" id="group31" class="w2tb_th"><w2:attributes>
+        				<w2:scope>row</w2:scope>
+        			</w2:attributes><w2:span style="" id="" label="법원"></w2:span></xf:group>
+        		<xf:group headers="thr87" tagname="td" style="" class="w2tb_td"><w2:span style="" id="span25" label="" class=""></w2:span><w2:span ref="" style="" id="cortNm" label=" &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;" escape="false"></w2:span></xf:group>
+        		<xf:group tagname="th" style="" id="group32" class="w2tb_th"><w2:attributes>
+        				<w2:scope>row</w2:scope>
+        			</w2:attributes><w2:span style="" id="" label="사건번호"></w2:span></xf:group>
+        		<xf:group headers="thr88" tagname="td" style="" class="w2tb_td"><w2:span style="" id="span26" label="" class=""></w2:span><w2:span ref="" style="" id="userCsNo" label=" &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;" escape="false"></w2:span></xf:group>
+        	</xf:group>
+
+        	<xf:group tagname="tr" style="">
+        		<xf:group tagname="th" style="" id="group33" class="w2tb_th">
+        			<w2:attributes>
+        				<w2:scope>row</w2:scope>
+        			</w2:attributes>
+        			<w2:span style="" id="" label="재판부"></w2:span>
+        		</xf:group>
+        		<xf:group headers="thr87" tagname="td" style="" class="w2tb_td">
+        			<w2:span style="" id="span27" label="" class=""></w2:span>
+        			<w2:span ref="" style="" id="jpNm" label=" &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;" escape="false"></w2:span>
+        		</xf:group>
+        		<xf:group tagname="th" style="" id="group34" class="w2tb_th">
+        			<w2:attributes>
+        				<w2:scope>row</w2:scope>
+        			</w2:attributes>
+        			<w2:span style="" id="" label="사건명"></w2:span>
+        		</xf:group>
+        		<xf:group headers="thr88" tagname="td" style="" class="w2tb_td">
+        			<w2:span style="" id="span28" label="" class=""></w2:span>
+        			<w2:span ref="" style="" id="csNm" label=" &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;" escape="false"></w2:span>
+        		</xf:group>
+        	</xf:group>
+        	<xf:group tagname="tr" style="" id="tr01">
+        		<xf:group tagname="th" style="" id="group37" class="w2tb_th">
+        			<w2:attributes>
+        				<w2:scope>row</w2:scope>
+        			</w2:attributes>
+        			<w2:span style="" id="tr01Title01" label="원고" escape="false"></w2:span>
+        		</xf:group>
+        		<xf:group headers="thr87" tagname="td" style="" class="w2tb_td">
+        			<w2:span style="" id="span31" label="" class=""></w2:span>
+        			<w2:span ref="" style="" id="rprsClmntNm01" label=" &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;" escape="false">
+        			</w2:span>
+        		</xf:group>
+        		<xf:group tagname="th" style="" id="group38" class="w2tb_th">
+        			<w2:attributes>
+        				<w2:scope>row</w2:scope>
+        			</w2:attributes>
+        			<w2:span style="" id="tr01Title02" label="피고" escape="false"></w2:span>
+        		</xf:group>
+        		<xf:group headers="thr88" tagname="td" style="" class="w2tb_td">
+        			<w2:span style="" id="span32" label="" class=""></w2:span>
+        			<w2:span ref="" style="" id="rprsAcsdNm01" label=" &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;" escape="false">
+        			</w2:span>
+        		</xf:group>
+        	</xf:group>
+        	<xf:group tagname="tr" style="" id="tr02">
+        		<xf:group tagname="th" style="" id="group39" class="w2tb_th">
+        			<w2:attributes>
+        				<w2:scope>row</w2:scope>
+        			</w2:attributes>
+        			<w2:span style="" id="tr02Title01" label="채권자"></w2:span>
+        		</xf:group>
+        		<xf:group headers="thr87" tagname="td" style="" class="w2tb_td">
+        			<w2:span style="" id="span33" label="" class=""></w2:span>
+        			<w2:span ref="" style="" id="rprsCrdtrNm01" label=" &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;" escape="false">
+        			</w2:span>
+        		</xf:group>
+        		<xf:group tagname="th" style="" id="group40" class="w2tb_th">
+        			<w2:attributes>
+        				<w2:scope>row</w2:scope>
+        			</w2:attributes>
+        			<w2:span style="" id="tr02Title02" label="채무자"></w2:span>
+        		</xf:group>
+        		<xf:group headers="thr88" tagname="td" style="" class="w2tb_td">
+        			<w2:span ref="" style="" id="rprsDebtrNm" label="" class=""></w2:span>
+        			<w2:span ref="" style="" id="rprsDebtrNm01" label=" &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;" escape="false">
+        			</w2:span>
+        		</xf:group>
+        	</xf:group>
+        	<xf:group tagname="tr" style="" id="tr03">
+        		<xf:group tagname="th" style="" id="group41" class="w2tb_th">
+        			<w2:attributes>
+        				<w2:scope>row</w2:scope>
+        			</w2:attributes>
+        			<w2:span style="" id="tr03Title01" label="채권자"></w2:span>
+        		</xf:group>
+        		<xf:group headers="thr87" tagname="td" style="" class="w2tb_td">
+        			<w2:span style="" id="span35" label="" class=""></w2:span>
+        			<w2:span ref="" style="" id="rprsCrdtrNm02" label=" &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;" escape="false">
+        			</w2:span>
+        		</xf:group>
+        		<xf:group tagname="th" style="" id="group42" class="w2tb_th">
+        			<w2:attributes>
+        				<w2:scope>row</w2:scope>
+        			</w2:attributes>
+        			<w2:span style="" id="tr03Title02" label="채무자겸소유자"></w2:span>
+        		</xf:group>
+        		<xf:group headers="thr88" tagname="td" style="" class="w2tb_td">
+        			<w2:span style="" id="span36" label="" class=""></w2:span>
+        			<w2:span ref="" style="" id="rprsDebtrOwnrNm" label=" &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;" escape="false">
+        			</w2:span>
+        		</xf:group>
+        	</xf:group>
+        	<xf:group tagname="tr" style="" id="tr04">
+        		<xf:group tagname="th" style="" id="group43" class="w2tb_th">
+        			<w2:attributes>
+        				<w2:scope>row</w2:scope>
+        			</w2:attributes>
+        			<w2:span style="" id="tr04Title" label="채무자"></w2:span>
+        		</xf:group>
+        		<xf:group headers="thr87" tagname="td" style="" class="w2tb_td">
+        			<w2:span style="" id="span37" label="" class=""></w2:span>
+        			<w2:span ref="" style="" id="rprsDebtrNm02" label=" &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;" escape="false">
+        			</w2:span>
+        		</xf:group>
+        		<xf:group tagname="th" style="" id="group44" class="w2tb_th">
+        			<w2:attributes>
+        				<w2:scope>row</w2:scope>
+        			</w2:attributes>
+        			<w2:span style="" id="" label=""></w2:span>
+        		</xf:group>
+        		<xf:group headers="thr88" tagname="td" style="" class="w2tb_td">
+        			<w2:span style="" id="span38" label="" class=""></w2:span>
+        		</xf:group>
+        	</xf:group>
+        	<xf:group tagname="tr" style="" id="tr05">
+        		<xf:group tagname="th" style="" id="group45" class="w2tb_th">
+        			<w2:attributes>
+        				<w2:scope>row</w2:scope>
+        			</w2:attributes>
+        			<w2:span style="" id="tr05Title" label="신청인" escape="false"></w2:span>
+        		</xf:group>
+        		<xf:group headers="thr87" tagname="td" style="" class="w2tb_td">
+        			<w2:span style="" id="span39" label="" class=""></w2:span>
+        			<w2:span ref="" style="" id="rprsPtnrNm01" label=" &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;" escape="false">
+        			</w2:span>
+        		</xf:group>
+        		<xf:group tagname="th" style="" id="group46" class="w2tb_th">
+        			<w2:attributes>
+        				<w2:scope>row</w2:scope>
+        			</w2:attributes>
+        			<w2:span style="" id="" label=""></w2:span>
+        		</xf:group>
+        		<xf:group headers="thr88" tagname="td" style="" class="w2tb_td">
+        			<w2:span style="" id="span40" label="" class=""></w2:span>
+        		</xf:group>
+        	</xf:group>
+        	<xf:group tagname="tr" style="" id="tr06">
+        		<xf:group tagname="th" style="" id="group47" class="w2tb_th">
+        			<w2:attributes>
+        				<w2:scope>row</w2:scope>
+        			</w2:attributes>
+        			<w2:span style="" id="tr06Title01" label="항고인"></w2:span>
+        		</xf:group>
+        		<xf:group headers="thr87" tagname="td" style="" class="w2tb_td">
+        			<w2:span style="" id="span41" label="" class=""></w2:span>
+        			<w2:span ref="" style="" id="apalrNm" label=" &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;" escape="false"></w2:span>
+        		</xf:group>
+        		<xf:group tagname="th" style="" id="group48" class="w2tb_th">
+        			<w2:attributes>
+        				<w2:scope>row</w2:scope>
+        			</w2:attributes>
+        			<w2:span style="" id="tr06Title02" label="상대방"></w2:span>
+        		</xf:group>
+        		<xf:group headers="thr88" tagname="td" style="" class="w2tb_td">
+        			<w2:span style="" id="span42" label="" class=""></w2:span>
+        			<w2:span ref="" style="" id="othrNm" label=" &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;" escape="false"></w2:span>
+        		</xf:group>
+        	</xf:group>
+        	<xf:group tagname="tr" style="" id="tr07">
+        		<xf:group tagname="th" style="" id="group49" class="w2tb_th">
+        			<w2:attributes>
+        				<w2:scope>row</w2:scope>
+        			</w2:attributes>
+        			<w2:span style="" id="tr07Title01" label="신청자"></w2:span>
+        		</xf:group>
+        		<xf:group headers="thr87" tagname="td" style="" class="w2tb_td">
+        			<w2:span style="" id="span43" label="" class=""></w2:span>
+        			<w2:span ref="" style="" id="aplcntNm" label=" &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;" escape="false"></w2:span>
+        		</xf:group>
+        		<xf:group tagname="th" style="" id="group50" class="w2tb_th">
+        			<w2:attributes>
+        				<w2:scope>row</w2:scope>
+        			</w2:attributes>
+        			<w2:span style="" id="tr07Title02" label="위반자"></w2:span>
+        		</xf:group>
+        		<xf:group headers="thr88" tagname="td" style="" class="w2tb_td">
+        			<w2:span style="" id="span44" label="" class=""></w2:span>
+        			<w2:span ref="" style="" id="vltrNm" label=" &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;" escape="false"></w2:span>
+        		</xf:group>
+        	</xf:group>
+        	<xf:group tagname="tr" style="" id="tr08">
+        		<xf:group tagname="th" style="" id="group51" class="w2tb_th">
+        			<w2:attributes>
+        				<w2:scope>row</w2:scope>
+        			</w2:attributes>
+        			<w2:span style="" id="tr08Title01" label="신청인"></w2:span>
+        		</xf:group>
+        		<xf:group headers="thr87" tagname="td" style="" class="w2tb_td">
+        			<w2:span style="" id="span45" label="" class=""></w2:span>
+        			<w2:span ref="" style="" id="rprsPtnrNm02" label=" &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;" escape="false">
+        			</w2:span>
+        		</xf:group>
+        		<xf:group tagname="th" style="" id="group52" class="w2tb_th">
+        			<w2:attributes>
+        				<w2:scope>row</w2:scope>
+        			</w2:attributes>
+        			<w2:span style="" id="tr08Title02" label="피신청인"></w2:span>
+        		</xf:group>
+        		<xf:group headers="thr88" tagname="td" style="" class="w2tb_td">
+        			<w2:span style="" id="span46" label="" class=""></w2:span>
+        			<w2:span ref="" style="" id="rprsRqstrNm" label=" &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;" escape="false">
+        			</w2:span>
+        		</xf:group>
+        	</xf:group>
+        	<xf:group tagname="tr" style="" id="tr09">
+        		<xf:group tagname="th" style="" id="group53" class="w2tb_th">
+        			<w2:attributes>
+        				<w2:scope>row</w2:scope>
+        			</w2:attributes>
+        			<w2:span style="" id="tr09Title01" label="채무자"></w2:span>
+        		</xf:group>
+        		<xf:group headers="thr87" tagname="td" style="" class="w2tb_td">
+        			<w2:span style="" id="span47" label="" class=""></w2:span>
+        			<w2:span ref="" style="" id="rprsPtnrNm03" label=" &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;" escape="false">
+        			</w2:span>
+        		</xf:group>
+        		<xf:group tagname="th" style="" id="group54" class="w2tb_th">
+        			<w2:attributes>
+        				<w2:scope>row</w2:scope>
+        			</w2:attributes>
+        			<w2:span style="" id="tr09Title02" label="신청인"></w2:span>
+        		</xf:group>
+        		<xf:group headers="thr88" tagname="td" style="" class="w2tb_td">
+        			<w2:span style="" id="span48" label="" class=""></w2:span>
+        			<w2:span ref="" style="" id="rprsDebtrNm03" label=" &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;" escape="false">
+        			</w2:span>
+        		</xf:group>
+        	</xf:group>
+        	<xf:group tagname="tr" style="" id="tr10">
+        		<xf:group tagname="th" style="" id="group55" class="w2tb_th">
+        			<w2:attributes>
+        				<w2:scope>row</w2:scope>
+        			</w2:attributes>
+        			<w2:span style="" id="tr10Title01" label="원고(항소인 또는 피항소인)"></w2:span>
+        		</xf:group>
+        		<xf:group headers="thr87" tagname="td" style="" class="w2tb_td">
+        			<w2:span style="" id="span49" label="" class=""></w2:span>
+        			<w2:span ref="" style="" id="rprsClmntNm02" label=" &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;" escape="false">
+        			</w2:span>
+        		</xf:group>
+        		<xf:group tagname="th" style="" id="group56" class="w2tb_th">
+        			<w2:attributes>
+        				<w2:scope>row</w2:scope>
+        			</w2:attributes>
+        			<w2:span style="" id="tr10Title02" label="피고(항소인 또는 피항소인)"></w2:span>
+        		</xf:group>
+        		<xf:group headers="thr88" tagname="td" style="" class="w2tb_td">
+        			<w2:span style="" id="span50" label="" class=""></w2:span>
+        			<w2:span ref="" style="" id="rprsAcsdNm02" label=" &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;" escape="false">
+        			</w2:span>
+        		</xf:group>
+        	</xf:group>
+        	<xf:group tagname="tr" style="" id="tr11">
+        		<xf:group tagname="th" style="" id="group57" class="w2tb_th">
+        			<w2:attributes>
+        				<w2:scope>row</w2:scope>
+        			</w2:attributes>
+        			<w2:span style="" id="tr11Title01" label="사건결과"></w2:span>
+        		</xf:group>
+        		<xf:group headers="thr87" tagname="td" style="" class="w2tb_td">
+        			<w2:span style="" id="span51" label="" class=""></w2:span>
+        			<w2:span ref="" style="" id="csRslt" label=" &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;" escape="false"></w2:span>
+        		</xf:group>
+        		<xf:group tagname="th" style="" id="group58" class="w2tb_th">
+        			<w2:attributes>
+        				<w2:scope>row</w2:scope>
+        			</w2:attributes>
+        			<w2:span style="" id="" label="종국일자"></w2:span>
+        		</xf:group>
+        		<xf:group headers="thr88" tagname="td" style="" class="w2tb_td">
+        			<w2:span style="" id="span52" label="" class=""></w2:span>
+        			<w2:span ref="" style="" id="ultmtYmd" label=" &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;" escape="false"></w2:span>
+        		</xf:group>
+        	</xf:group>
+        	<xf:group tagname="tr" style="" id="tr12">
+        		<xf:group tagname="th" style="" id="group7" class="w2tb_th">
+        			<w2:attributes>
+        				<w2:scope>row</w2:scope>
+        			</w2:attributes>
+        			<w2:span style="" id="" label="소가"></w2:span>
+        		</xf:group>
+        		<xf:group headers="thr89" tagname="td" style="" class="w2tb_td">
+        			<w2:span style="" id="span1" label="" class=""></w2:span>
+        			<w2:span ref="" style="" id="vsmlAmt" label=" &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;" escape="false"></w2:span>
+        		</xf:group>
+        		<xf:group tagname="th" style="" id="group8" class="w2tb_th">
+        			<w2:attributes>
+        				<w2:scope>row</w2:scope>
+        			</w2:attributes>
+        			<w2:span style="" id="" label="청구금액"></w2:span>
+        		</xf:group>
+        		<xf:group headers="thr90" tagname="td" style="" class="w2tb_td">
+        			<w2:span style="" id="span2" label="" class=""></w2:span>
+        			<w2:span ref="" style="" id="clmAmt" label=" &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;" escape="false"></w2:span>
+        		</xf:group>
+        	</xf:group>
+        	<xf:group tagname="tr" style="display: none;" id="tr13">
+        		<xf:group tagname="th" style="" id="group63" class="w2tb_th">
+        			<w2:attributes>
+        				<w2:scope>row</w2:scope>
+        			</w2:attributes>
+        			<w2:span style="" id="" label="병합사건"></w2:span>
+        		</xf:group>
+        		<xf:group headers="thr89" tagname="td" style="" class="w2tb_td">
+        			<w2:attributes><w2:colspan>3</w2:colspan><w2:rowspan>1</w2:rowspan></w2:attributes>
+        			<w2:span ref="" style="" id="mrgCsInf" label=" &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;" escape="false"></w2:span>
+        		</xf:group>
+        	</xf:group>
+            <xf:group tagname="tr" id="tr14">
+                <xf:group tagname="th" class="w2tb_th">
+                    <w2:attributes>
+                        <w2:scope>row</w2:scope>
+                    </w2:attributes>
+                    <w2:span label="신청인"></w2:span>
+                </xf:group>
+                <xf:group tagname="td" class="w2tb_td">
+                    <w2:span></w2:span>
+                    <w2:span id="rprsCrdtrNm04" label=" &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;" escape="false"></w2:span>
+                </xf:group>
+                <xf:group tagname="th" class="w2tb_th">
+                    <w2:attributes>
+                        <w2:scope>row</w2:scope>
+                    </w2:attributes>
+                    <w2:span label="상대방"></w2:span>
+                </xf:group>
+                <xf:group tagname="td" class="w2tb_td">
+                    <w2:span></w2:span>
+                    <w2:span id="rprsDebtrNm04" label=" &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;" escape="false"></w2:span>
+                </xf:group>
+            </xf:group>
+        </xf:group></body>
+</html>

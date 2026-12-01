@@ -1,0 +1,317 @@
+{
+  "site": "https://ecfs.scourt.go.kr",
+  "created_at": "2026-11-16T17:47:03+09:00",
+  "scope": "public static XML/JS; no cookies, credentials or application API calls",
+  "files": [
+    {
+      "file": "xml/PSP101M01.xml",
+      "url": "https://ecfs.scourt.go.kr/psp/ui/psp100/PSP101M01.xml",
+      "content_type": "application/xml",
+      "status": 200,
+      "ok": true,
+      "bytes": 67324,
+      "sha256": "877a94d80430aa314fece8f0a1e89322088b893c0fb25346978c3250228a9fc0",
+      "fetched_at": "2026-11-16T17:46:59+09:00"
+    },
+    {
+      "file": "xml/PSPA2GM01.xml",
+      "url": "https://ecfs.scourt.go.kr/psp/ui/pspa20/PSPA2GM01.xml",
+      "content_type": "application/xml",
+      "status": 200,
+      "ok": true,
+      "bytes": 19145,
+      "sha256": "3aed9bc6da568b61995c339f508348aab1290f36d9bb5ebecdac1502fa9ed737",
+      "fetched_at": "2026-11-16T17:46:59+09:00"
+    },
+    {
+      "file": "xml/PSPA2HM01.xml",
+      "url": "https://ecfs.scourt.go.kr/psp/ui/pspa20/PSPA2HM01.xml",
+      "content_type": "application/xml",
+      "status": 200,
+      "ok": true,
+      "bytes": 114350,
+      "sha256": "e60015b424a4a4c155ae6a12334d8c780744ee623e492a639d4e321d95671159",
+      "fetched_at": "2026-11-16T17:46:59+09:00"
+    },
+    {
+      "file": "xml/PSPC7PM01.xml",
+      "url": "https://ecfs.scourt.go.kr/psp/ui/pspc70/PSPC7PM01.xml",
+      "content_type": "application/xml",
+      "status": 200,
+      "ok": true,
+      "bytes": 23402,
+      "sha256": "bff5917841de4f6f60fce37f488ab2fef77795123a5ff97ccf1cd97053452ad9",
+      "fetched_at": "2026-11-16T17:46:59+09:00"
+    },
+    {
+      "file": "xml/PSPC7PF01.xml",
+      "url": "https://ecfs.scourt.go.kr/psp/ui/pspc70/PSPC7PF01.xml",
+      "content_type": "application/xml",
+      "status": 200,
+      "ok": true,
+      "bytes": 41812,
+      "sha256": "928a65fcc3a22a4c4981fa23f1048e72a9c61e88014cec7e848f7808b933889c",
+      "fetched_at": "2026-11-16T17:46:59+09:00"
+    },
+    {
+      "file": "xml/PSPC7PF02.xml",
+      "url": "https://ecfs.scourt.go.kr/psp/ui/pspc70/PSPC7PF02.xml",
+      "content_type": "application/xml",
+      "status": 200,
+      "ok": true,
+      "bytes": 29913,
+      "sha256": "31a95ecf2fb69b20b849352d37d2a78a732fe37cad8894207e447acb16a93c8a",
+      "fetched_at": "2026-11-16T17:47:00+09:00"
+    },
+    {
+      "file": "xml/PSPC7PF03.xml",
+      "url": "https://ecfs.scourt.go.kr/psp/ui/pspc70/PSPC7PF03.xml",
+      "content_type": "application/xml",
+      "status": 200,
+      "ok": true,
+      "bytes": 7173,
+      "sha256": "afd4349455061084c7e89c528c2b57438ba766b78d2d6c17c23ac1b458bb70e1",
+      "fetched_at": "2026-11-16T17:47:00+09:00"
+    },
+    {
+      "file": "xml/PSPC7PF04.xml",
+      "url": "https://ecfs.scourt.go.kr/psp/ui/pspc70/PSPC7PF04.xml",
+      "content_type": "application/xml",
+      "status": 200,
+      "ok": true,
+      "bytes": 19913,
+      "sha256": "7f1ff8a9a1db5803ae3488336abf795cbe175cd62040c32c821cc144997bb813",
+      "fetched_at": "2026-11-16T17:47:00+09:00"
+    },
+    {
+      "file": "xml/PSPC7PP01.xml",
+      "url": "https://ecfs.scourt.go.kr/psp/ui/pspc70/PSPC7PP01.xml",
+      "content_type": "application/xml",
+      "status": 200,
+      "ok": true,
+      "bytes": 84993,
+      "sha256": "028971cbeb28cd1f0e310bf5b1c80a81556511e76d218d5e9c2feb2689530cab",
+      "fetched_at": "2026-11-16T17:47:00+09:00"
+    },
+    {
+      "file": "xml/PSPC7PP02.xml",
+      "url": "https://ecfs.scourt.go.kr/psp/ui/pspc70/PSPC7PP02.xml",
+      "content_type": "application/xml",
+      "status": 200,
+      "ok": true,
+      "bytes": 10328,
+      "sha256": "9a5a8819bd775e5f5e47f4be71ac2fdfcaaee4e846866c45584ec0e3a219d53e",
+      "fetched_at": "2026-11-16T17:47:00+09:00"
+    },
+    {
+      "file": "xml/PSPA01M01.xml",
+      "url": "https://ecfs.scourt.go.kr/psp/ui/pspa00/PSPA01M01.xml",
+      "content_type": "application/xml",
+      "status": 200,
+      "ok": true,
+      "bytes": 46974,
+      "sha256": "5e8bae871f27c84aa8235e8963f7a379a4d86c068b910e7503faceaed69db141",
+      "fetched_at": "2026-11-16T17:47:00+09:00"
+    },
+    {
+      "file": "xml/PSPA0FM01.xml",
+      "url": "https://ecfs.scourt.go.kr/psp/ui/pspa00/PSPA0FM01.xml",
+      "content_type": "application/xml",
+      "status": 200,
+      "ok": true,
+      "bytes": 125761,
+      "sha256": "ba4636763785199bf198ec303416af0a8e1d80493c0427f8d0c1499ef1240e08",
+      "fetched_at": "2026-11-16T17:47:00+09:00"
+    },
+    {
+      "file": "xml/PSPA0WM01.xml",
+      "url": "https://ecfs.scourt.go.kr/psp/ui/pspa00/PSPA0WM01.xml",
+      "content_type": "application/xml",
+      "status": 200,
+      "ok": true,
+      "bytes": 279720,
+      "sha256": "da2532d9aa020e0ef927b6f921b43097030b3d6472cf401869a83d0ddccd0ed7",
+      "fetched_at": "2026-11-16T17:47:00+09:00"
+    },
+    {
+      "file": "xml/PSPA0XM01.xml",
+      "url": "https://ecfs.scourt.go.kr/psp/ui/pspa00/PSPA0XM01.xml",
+      "content_type": "application/xml",
+      "status": 200,
+      "ok": true,
+      "bytes": 95097,
+      "sha256": "e2f2c14adc07df790aeef75d0a1433f9e25f0eaac4c59482cb51125b6d0bd4ed",
+      "fetched_at": "2026-11-16T17:47:01+09:00"
+    },
+    {
+      "file": "xml/PSPA0YM01.xml",
+      "url": "https://ecfs.scourt.go.kr/psp/ui/pspa00/PSPA0YM01.xml",
+      "content_type": "application/xml",
+      "status": 200,
+      "ok": true,
+      "bytes": 129985,
+      "sha256": "07a8e19d19a1702805d85ca01354aef37d1f04e8a36387dfddef04ce70426576",
+      "fetched_at": "2026-11-16T17:47:01+09:00"
+    },
+    {
+      "file": "xml/PSPA0YM02.xml",
+      "url": "https://ecfs.scourt.go.kr/psp/ui/pspa00/PSPA0YM02.xml",
+      "content_type": "application/xml",
+      "status": 200,
+      "ok": true,
+      "bytes": 115165,
+      "sha256": "804d71aad6f0c509905141f1373179aa6defef635ca1785175ab26077d4356e8",
+      "fetched_at": "2026-11-16T17:47:01+09:00"
+    },
+    {
+      "file": "xml/PSP513M01.xml",
+      "url": "https://ecfs.scourt.go.kr/psp/ui/psp500/PSP513M01.xml",
+      "content_type": "application/xml",
+      "status": 200,
+      "ok": true,
+      "bytes": 523186,
+      "sha256": "55c7d855127efedfe5af6b48d04e667fb0416b08ea9697eb9ed6378926704387",
+      "fetched_at": "2026-11-16T17:47:01+09:00"
+    },
+    {
+      "file": "xml/PSP515M01.xml",
+      "url": "https://ecfs.scourt.go.kr/psp/ui/psp500/PSP515M01.xml",
+      "content_type": "application/xml",
+      "status": 200,
+      "ok": true,
+      "bytes": 33398,
+      "sha256": "c2a04e6bcd4dd3c864ba230f1250a29bbea962eb8b34d55fb7205d840ed7f65b",
+      "fetched_at": "2026-11-16T17:47:01+09:00"
+    },
+    {
+      "file": "xml/PSP517M01.xml",
+      "url": "https://ecfs.scourt.go.kr/psp/ui/psp500/PSP517M01.xml",
+      "content_type": "application/xml",
+      "status": 200,
+      "ok": true,
+      "bytes": 16116,
+      "sha256": "928edfbff7be17d39abe1b71bdff7f95810dfdda14408d04c8076583069666f9",
+      "fetched_at": "2026-11-16T17:47:01+09:00"
+    },
+    {
+      "file": "xml/PSPA10M01.xml",
+      "url": "https://ecfs.scourt.go.kr/psp/ui/pspa10/PSPA10M01.xml",
+      "content_type": "application/xml",
+      "status": 200,
+      "ok": true,
+      "bytes": 47910,
+      "sha256": "8d329a848524e08e433f69d0304d74805ac0840ca1ddd58c8d07c6a9c65a4e9d",
+      "fetched_at": "2026-11-16T17:47:01+09:00"
+    },
+    {
+      "file": "xml/PSP421M01.xml",
+      "url": "https://ecfs.scourt.go.kr/psp/ui/psp400/PSP421M01.xml",
+      "content_type": "application/xml",
+      "status": 200,
+      "ok": true,
+      "bytes": 85811,
+      "sha256": "d41ceae3b5cb3d29adc17dd04c60cfd150ff3336c702f909e21c6ea3948e0156",
+      "fetched_at": "2026-11-16T17:47:02+09:00"
+    },
+    {
+      "file": "xml/PSP341M01.xml",
+      "url": "https://ecfs.scourt.go.kr/psp/ui/psp300/PSP341M01.xml",
+      "content_type": "application/xml",
+      "status": 200,
+      "ok": true,
+      "bytes": 97501,
+      "sha256": "bbd0af5d3f8cb8896055045486b0a38c7a8aea8ebb3337ca2f1a4c64f16c3161",
+      "fetched_at": "2026-11-16T17:47:02+09:00"
+    },
+    {
+      "file": "xml/PSP231M01.xml",
+      "url": "https://ecfs.scourt.go.kr/psp/ui/psp200/PSP231M01.xml",
+      "content_type": "application/xml",
+      "status": 200,
+      "ok": true,
+      "bytes": 23200,
+      "sha256": "1f4aaf16aeac0c3df816ed6d7bfaaf4be75cdb4ce3b0c1d2fc122ea349ce47a2",
+      "fetched_at": "2026-11-16T17:47:02+09:00"
+    },
+    {
+      "file": "xml/PSP231F01.xml",
+      "url": "https://ecfs.scourt.go.kr/psp/ui/psp200/PSP231F01.xml",
+      "content_type": "application/xml",
+      "status": 200,
+      "ok": true,
+      "bytes": 57069,
+      "sha256": "98bb231a4dba0ff466f275cb4a01ba57fd81e0b2235c4179e4d365e6ac9f2e2a",
+      "fetched_at": "2026-11-16T17:47:02+09:00"
+    },
+    {
+      "file": "xml/PSP232F01.xml",
+      "url": "https://ecfs.scourt.go.kr/psp/ui/psp200/PSP232F01.xml",
+      "content_type": "application/xml",
+      "status": 200,
+      "ok": true,
+      "bytes": 75200,
+      "sha256": "f4be92585947ac0f572bcb5efda2b1d37d53b2df445b3f4f879545b4081c05cc",
+      "fetched_at": "2026-11-16T17:47:02+09:00"
+    },
+    {
+      "file": "xml/PSP233F01.xml",
+      "url": "https://ecfs.scourt.go.kr/psp/ui/psp200/PSP233F01.xml",
+      "content_type": "application/xml",
+      "status": 200,
+      "ok": true,
+      "bytes": 86137,
+      "sha256": "cd606d6bf886901016e83db73ab4a455b0d43ba594d54ef42c840ed89dcf14db",
+      "fetched_at": "2026-11-16T17:47:02+09:00"
+    },
+    {
+      "file": "js/psp.js",
+      "url": "https://ecfs.scourt.go.kr/psp/cm/js/psp.js",
+      "content_type": "text/javascript",
+      "status": 200,
+      "ok": true,
+      "bytes": 234627,
+      "sha256": "8c737a16519bbd4348974cd78ebd232080d1156cd6e4e430d44ec47962fb733e",
+      "fetched_at": "2026-11-16T17:47:02+09:00"
+    },
+    {
+      "file": "js/pspcom.js",
+      "url": "https://ecfs.scourt.go.kr/psp/cm/js/pspcom.js",
+      "content_type": "text/javascript",
+      "status": 200,
+      "ok": true,
+      "bytes": 192410,
+      "sha256": "116a70a27df76a275f376dffbce1d761458ac0082cd65e0cafb955cae359cd4a",
+      "fetched_at": "2026-11-16T17:47:03+09:00"
+    },
+    {
+      "file": "js/pspscrn.js",
+      "url": "https://ecfs.scourt.go.kr/psp/cm/js/pspscrn.js",
+      "content_type": "text/javascript",
+      "status": 200,
+      "ok": true,
+      "bytes": 269303,
+      "sha256": "a2decd7a3a6539a8fa63a81cd0e7e5e7887d78bf0f9741c0db02f5c9aa0fcbd4",
+      "fetched_at": "2026-11-16T17:47:03+09:00"
+    },
+    {
+      "file": "js/pspsoltn.js",
+      "url": "https://ecfs.scourt.go.kr/psp/cm/js/pspsoltn.js",
+      "content_type": "text/javascript",
+      "status": 200,
+      "ok": true,
+      "bytes": 137777,
+      "sha256": "0f8c8cd838fa8a0653089234133668f6fa808308d3c98f278d07130b51d2b261",
+      "fetched_at": "2026-11-16T17:47:03+09:00"
+    },
+    {
+      "file": "js/biz/pspdoc.js",
+      "url": "https://ecfs.scourt.go.kr/psp/cm/js/biz/pspdoc.js",
+      "content_type": "text/javascript",
+      "status": 200,
+      "ok": true,
+      "bytes": 394314,
+      "sha256": "2f108eb3fdd42e835c4326801cd877289b65730087504acc3e405d94c294c259",
+      "fetched_at": "2026-11-16T17:47:03+09:00"
+    }
+  ]
+}

@@ -1,0 +1,328 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+PSPA2GM01(각종신청_제증명신청) 화면 XML
+
+============ ============ ==========================
+ Date         Author       Description
+============ ============ ==========================
+2023.06.08.   서인호               [NELS]최초 생성
+============ ============ ==========================
+-->
+<html xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:ev="http://www.w3.org/2001/xml-events"
+    xmlns:w2="http://www.inswave.com/websquare" xmlns:xf="http://www.w3.org/2002/xforms">
+    <head meta_screenName="제증명신청">
+        <w2:type>DEFAULT</w2:type>
+        <w2:buildDate/>
+        <xf:model>
+            <xf:instance>
+                <data xmlns="" />
+            </xf:instance>
+            <w2:dataCollection baseNode="map">
+                <w2:dataMap baseNode="map" id="dma_search">
+                    <w2:keyInfo>
+                        <w2:key id="elpEcdocLclCd" name="소송포털전자문서대분류코드" dataType="text"></w2:key>
+                        <w2:key id="elpEcdocMclCd" name="소송포털전자문서중분류코드" dataType="text"></w2:key>
+                    </w2:keyInfo>
+                    <w2:data use="false">
+
+
+
+                    </w2:data>
+                </w2:dataMap>
+                <w2:dataList baseNode="list" repeatNode="map" id="dlt_ctgDocLst" saveRemovedData="true">
+                	<w2:columnInfo>
+                		<w2:column id="elpEcdocNo" name="소송포털전자문서번호" dataType="text"></w2:column>
+                		<w2:column id="elpEcdocLclCd" name="소송포털전자문서대분류코드" dataType="text"></w2:column>
+                		<w2:column id="elpEcdocLclNm" name="소송포털전자문서대분류코드명" dataType="text"></w2:column>
+                		<w2:column id="elpEcdocMclCd" name="소송포털전자문서중분류코드" dataType="text"></w2:column>
+                		<w2:column id="elpEcdocMclNm" name="소송포털전자문서중분류코드명" dataType="text"></w2:column>
+                		<w2:column id="ofdocClCd" name="문건분류코드" dataType="text"></w2:column>
+                		<w2:column id="ofdocClNm" name="문건분류코드명" dataType="text"></w2:column>
+                		<w2:column id="elpEcdocLstSeq" name="소송포털전자문서목록순번" dataType="text"></w2:column>
+                		<w2:column id="docNm" name="문서명" dataType="text"></w2:column>
+                		<w2:column id="ofdocDvsCd" name="문건구분코드" dataType="text"></w2:column>
+                		<w2:column id="elpFrmlNo" name="소송포털서식순번" dataType="text"></w2:column>
+                		<w2:column id="systmCd" name="시스템코드" dataType="text"></w2:column>
+                		<w2:column id="jdcpcOfcwkTaskTypCd" name="재판사무업무유형코드" dataType="text"></w2:column>
+                		<w2:column id="intgCsNmCd" name="통합사건명코드" dataType="text"></w2:column>
+                		<w2:column id="intgCsNmDtlCd" name="통합사건명상세코드" dataType="text"></w2:column>
+                        <w2:column id="elpCsNmDtlVal" name="소송포털사건명상세값" dataType="text"></w2:column>
+                		<w2:column id="ecdocChrctrDvsCd" name="전자문서성격구분코드" dataType="text"></w2:column>
+                		<w2:column id="ecdocWrtMeansDvsCd" name="전자문서작성방식구분코드" dataType="text"></w2:column>
+                		<w2:column id="ecdocPayTrgtYn" name="전자문서납부대상여부" dataType="text"></w2:column>
+                		<w2:column id="csIdntyNeedYn" name="사건확인필요여부" dataType="text"></w2:column>
+                		<w2:column id="elpEcdocUseYn" name="소송포털전자문서사용여부" dataType="text"></w2:column>
+                		<w2:column id="nxtStepScrnUrl" name="다음단계화면URL" dataType="text"></w2:column>
+                		<w2:column id="wrtPsblUserTypCdCtt" name="작성가능사용자유형코드내용" dataType="text"></w2:column>
+                		<w2:column id="elpFrmlWrtCrtrNeedYn" name="소송포털서식작성기준필요여부" dataType="text"></w2:column>
+                		<w2:column id="elctnLwstTaskTypCd" name="전자소송업무유형코드" dataType="text"></w2:column>
+                		<w2:column id="bmrkEcdocYn" name="즐겨찾기전자문서여부" dataType="text"></w2:column>
+                		<w2:column id="bmrkIndctTurn" name="즐겨찾기표시순서" dataType="text"></w2:column>
+                		<w2:column id="bmrkDocNm" name="즐겨찾기문서명" dataType="text"></w2:column>
+                		<w2:column id="ecdocClDscrCtt" name="전자문서분류설명내용" dataType="text"></w2:column>
+                		<w2:column id="ecdocClIndctTurn" name="전자문서분류표시순서" dataType="text"></w2:column>
+                        <w2:column id="csIdntyAutoRunPsblYn" name="사건확인자동수행가능여부" dataType="text"></w2:column>
+                        <w2:column id="fstmCondCtt" name="첫번째조건내용" dataType="text"></w2:column>
+                        <w2:column id="scntmCondCtt" name="두번째조건내용" dataType="text"></w2:column>
+                        <w2:column id="thrtmCondCtt" name="세번째조건내용" dataType="text"></w2:column>
+                        <w2:column id="fthtmCondCtt" name="네번째조건내용" dataType="text"></w2:column>
+                        <w2:column id="ffthtmCondCtt" name="다섯번째조건내용" dataType="text"></w2:column>
+                	</w2:columnInfo>
+                </w2:dataList>
+            </w2:dataCollection>
+            <w2:workflowCollection></w2:workflowCollection>
+            <xf:submission id="sbm_search" ref="data:json,dma_search" target='data:json,[{"id":"dlt_ctgDocLst","key":"data.dlt_ctgDocLst"},{"id":"dma_search","key":"data.dma_search"}]'
+                action="/psp/pspLawDocMain/selectCtgDocLst.on" method="post" mediatype="application/json" encoding="UTF-8" instance="" replace=""
+                errorHandler="" customHandler="" mode="asynchronous" processMsg="데이터 조회중입니다." ev:submit="" ev:submitdone='scwin.sbm_search_done' ev:submiterror=""
+                abortTrigger="">
+            </xf:submission>
+        </xf:model>
+<script src="/psp/cm/js/biz/pspdoc.js" type="text/javascript" scopeExternal="true" cache="false" />
+<script type="text/javascript" lazy="false"><![CDATA[/**
+ * PSPA2GM01.xml(제증명신청)
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.06.08.   서인호        [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+
+/**  ============= 화면 변수/전역변수 ==================== **/
+var vPgmId = "PSPA2GM01";  // 프로그램ID
+var vElpEcdocLclCd = "99"; // 소송포털전자문서대분류코드(01:민사서류,02:가사서류,03:행정서류,04:특허서류,05:회생파산서류,06:민사집행서류,07:비송과태료서류,99:기타)
+var vElpEcdocMclCd = "92"; // 소송포털전자문서중분류코드(92:제증명신청)
+var vIntroDesc = "법원을 방문하여 <b>종이</b>로 제출하던 <font color='#045abd'>서류</font>를 <b>인터넷</b>으로 제출합니다.";
+
+scwin.wfparamOriginal = {}; // 이전 화면에서 받은 param 원본
+scwin.param = {
+    cortCd: "",
+    csNo: "",
+    dlvrplDvsCd: "",
+    jdcpcOfcwkTaskTypCd: "",
+};
+
+scwin.onpageload = function() {
+    // 컴포넌트 visible 초기화
+    grp_btnShowAllDoc.hide();
+
+    _debug("["+vPgmId+"#onpageload] 로드됨. frame ID : " + $p.getFrameId() + " ");
+    var wfparam = psp.getPageInit($p);
+    _debug("["+vPgmId+"#onpageload]", "<page param>", wfparam);
+    if(wfparam != null) scwin.wfparamOriginal = {...wfparam};
+    if(wfparam != null) scwin.param = {...wfparam};
+
+    // 카테고리, 서류코드 조회후 화면 구성
+    dma_search.set("elpEcdocLclCd", vElpEcdocLclCd);
+    dma_search.set("elpEcdocMclCd", vElpEcdocMclCd);
+    spn_mainTitle.setLabel(vIntroDesc);
+
+    com.executeSubmission(sbm_search); // 문서 목록 조회 (후처리 로직 호출 - scwin.sbm_search_done)
+}
+
+/**
+ * 서류 문서 목록 조회 후처리 함수
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.05.15.   서인호        [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.sbm_search_done = function(e) {
+    // 자주 찾는 서류 목록 렌더링
+    pspdoc.setBmrkDocList(dlt_ctgDocLst);
+    // 서류 목록 렌더링
+    pspdoc.setDocList(dlt_ctgDocLst);
+}
+
+/**
+ * 서류명 클릭시 해당 화면 이동
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.05.15.   서인호        [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+function mvmnNxtStep(elpEcdocLclCd, elpEcdocMclCd, ofdocClCd, elpEcdocLstSeq, nxtStepScrnUrl, compId) {
+    const addParamObj = {
+        ...pspdoc.getMatchedDocInf(dlt_ctgDocLst.getAllJSON(), elpEcdocLclCd, elpEcdocMclCd, ofdocClCd, elpEcdocLstSeq), // 문서정보
+        cortCd: scwin.param.cortCd,
+        csNo: scwin.param.csNo,
+        dlvrplDvsCd: scwin.param.dlvrplDvsCd,
+        jdcpcOfcwkTaskTypCd: scwin.param.jdcpcOfcwkTaskTypCd,
+    };
+    if (scutilo.isNotEmpty(compId)) {
+        addParamObj["compId"] = compId;
+    }
+    pspdoc.mvmnNxtStep(elpEcdocLclCd, elpEcdocMclCd, ofdocClCd, elpEcdocLstSeq, nxtStepScrnUrl, addParamObj);
+}
+
+/**
+ * 서류명검색 버튼 클릭
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.05.15.   서인호        [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.btn_docmtSrch_onclick = function(e) {
+    pspdoc.docNmSrch(ibx_docmtSrch.getValue());
+}
+
+/**
+ * 서류명검색 인풋박스 엔터키 입력
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.05.15.   서인호        [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.ibx_docmtSrch_onkeydown = function(e) {
+    if("Enter" == e.key){
+        btn_docmtSrch.trigger("click", null);
+    }
+}
+
+/**
+ * 전체서류목록보기 버튼 클릭
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2024.09.27.   백인호        [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.btn_showAllDoc_onclick = function(e) {
+    // 서류 목록 렌더링
+    pspdoc.setDocList(dlt_ctgDocLst);
+
+    // 검색창 초기화
+    ibx_docmtSrch.setValue("");
+   
+    // 전체서류목록 보여주기 버튼 hide
+    grp_btnShowAllDoc.hide();
+
+    // 검색창 포커스
+    ibx_docmtSrch.focus();
+};
+]]></script>
+    <style type="text/css"><![CDATA[
+
+         ]]></style>
+    </head>
+    <body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+        <xf:group style="" id="" class="content PSPA16M01">
+            <xf:group class="titlearea mt0 ofh" id="" style="">
+                <w2:textbox class="title dsInb" id="" label="제증명신청" style="" tagname="h2"></w2:textbox>
+                <xf:trigger class="btn_fcm btn_icT_print fr mr0" id="" style="" type="button">
+                    <xf:label><![CDATA[출력]]></xf:label>
+                </xf:trigger>
+                <xf:trigger class="btn_fcm btn_icT_myAdd fr mr10" id="" style="" type="button">
+                    <xf:label><![CDATA[나의메뉴추가]]></xf:label>
+                </xf:trigger>
+            </xf:group>
+            <xf:group class="" id="" style="">
+                <xf:group class="info_list tybg7 bgIc" id="" style="margin: 10px 0 40px 0;display: none">
+                    <xf:group id="" style="" tagname="ul">
+                        <xf:group class="list" id="" style="" tagname="li">
+                            <w2:span class="txt" escape="false" id="spn_mainTitle"
+                                label="법원을 방문하여 &lt;b&gt;종이&lt;/b&gt;로 제출하던 서류를 &lt;b&gt;인터넷&lt;/b&gt;으로 제출합니다." style="">
+                            </w2:span>
+                        </xf:group>
+                    </xf:group>
+                </xf:group>
+                <xf:group id="grp_bmrk" style="" class="">
+                    <w2:generator style="" id="gen_bmrk">
+                        <xf:group id="" style="height: 40px;">
+                            <w2:span class="con_stit ic" id="spn_bmrkTitl" label="자주찾는 서류" style=""></w2:span>
+                        </xf:group>
+                        <xf:group class="bmrk_doc bg_w3" id="grp_bmrkDiv" style="" tagname="div">
+                            <xf:group style="" id="">
+                                <w2:generator style="border-bottom: none;" id="gen_bmrkDtl" tagname="ul" class="">
+                                    <xf:group style="" id="" tagname="li" class="">
+                                        <xf:group style="display: inline;" id="anc_bmrkAnc" tagname="a">
+                                            <w2:span label="" style="display: inline;" id="spn_bmrk"></w2:span>
+                                        </xf:group>
+                                        <xf:image alt="표준화된 입력항목을 직접 작성하는 전자문서" id="img_eBmrk" src="/psp/cm/images/common/ic_e.png" style=""
+                                            class="ml4">
+                                        </xf:image>
+                                    </xf:group>
+
+                                </w2:generator>
+                            </xf:group>
+                            <w2:attributes>
+                                <w2:summary></w2:summary>
+                            </w2:attributes>
+                        </xf:group>
+
+                    </w2:generator>
+                </xf:group>
+                <xf:group class="doclist_int" id="" style="">
+                    <xf:group id="" class="" style="display:none;">
+                        <xf:image src="/psp/cm/images/common/ic_e.png" alt="표준화된 입력항목을 직접 작성하는 전자문서" style="" id="" class=""></xf:image>
+                        <w2:span style="" id="" label="표시가 있는 문서는 표준화된 입력항목을 직접 작성하는 전자문서 입니다." class="" escape="false"></w2:span>
+                    </xf:group>
+                    <xf:group id="" class="">
+                        <xf:image src="/psp/cm/images/common/ic_su.png" alt="수동발급만 가능한 제증명발급 신청서" style="" id="" class=""></xf:image>
+                        <w2:span style="" id="" label="표시가 있는 문서는 수동발급 대상으로 인지액이 발생하며, 발급불가 처리 시 납부한 인지액은 환급되지 않습니다." class=""
+                            escape="false">
+                        </w2:span>
+                    </xf:group>
+                    <xf:group class="" id="" style="display:none;" tagname="ul">
+                    <xf:group id="" tagname="li"><xf:image src="/psp/cm/images/common/ic_e.png" alt="표준화된 입력항목을 직접 작성하는 전자문서" style="" id="" class=""></xf:image><w2:span style="" id="" label="표준화된 입력항목을 직접 작성하는 전자문서" class="" useLocale="false"></w2:span></xf:group><xf:group id=""><xf:image src="/psp/cm/images/common/ic_su.png" alt="수동발급만 가능한 제증명발급 신청서" style="" id="" class=""></xf:image><w2:span style="" id="" label="수동발급만 가능한 제증명발급 신청서" class="" useLocale="false"></w2:span></xf:group></xf:group>
+                </xf:group>
+                <xf:group class="info_list tybg1 mb40" id="" style="text-align:center;vertical-align:middle;display: none;">
+                    <xf:input adjustMaxLength="false" class="inp w280px mr10" ev:onkeydown="scwin.ibx_docmtSrch_onkeydown"
+                        id="ibx_docmtSrch" placeholder="아래 서류명을 입력하세요." style="" title="서류명">
+                    </xf:input>
+                    <xf:trigger class="btn_fcm btn_icT_fcmSearch" ev:onclick="scwin.btn_docmtSrch_onclick" id="btn_docmtSrch" style=""
+                        type="button">
+                        <xf:label><![CDATA[서류명검색]]></xf:label>
+                    </xf:trigger>
+                </xf:group>
+                <xf:group id="grp_contents" style="" class="">
+                    <w2:generator id="gen_area" style="" class="bmrk_doc">
+                        <xf:group style="border-top: none;padding: 0 0 0 0" id="" class="bmrk_title">
+                            <w2:span label="" style="" id="spn_docTitle" class="bmrk_title"></w2:span>
+                        </xf:group>
+                        <xf:group style="" id="">
+                            <w2:generator style="" id="gen_docDtl" tagname="ul" class="">
+                                <xf:group class="" id="" style="" tagname="li">
+                                    <xf:group id="anc_docAnc" style="display: inline;" tagname="a">
+                                        <w2:span id="spn_doc" label="" style="display: inline;" escape="false"></w2:span>
+                                    </xf:group>
+                                    <xf:image alt="표준화된 입력항목을 직접 작성하는 전자문서" id="img_e" src="/psp/cm/images/common/ic_e.png" style=""
+                                        class="ml4">
+                                    </xf:image>
+                                    <xf:image src="/psp/cm/images/common/ic_su.png" style="" id="img_su" alt="수동발급만 가능한 제증명발급 신청서" class="ml4"></xf:image>
+                                </xf:group>
+                            </w2:generator>
+                            <w2:generator style="" id="gen_docDesc">
+                                <xf:group style="" id="" class="bmrk_sub">
+                                    <w2:span id="spn_docDesc" label="" style=""></w2:span>
+                                </xf:group>
+                            </w2:generator>
+                        </xf:group>
+                    </w2:generator>
+                </xf:group>
+
+
+
+
+
+            </xf:group>
+            <xf:group class="btn_group" id="grp_btnShowAllDoc" style="">
+                <xf:trigger class="btn_cm lg confirm" ev:onclick="scwin.btn_showAllDoc_onclick" id="btn_showAllDoc" style=""
+                    type="button">
+                    <xf:label><![CDATA[전체서류목록 보기]]></xf:label>
+                </xf:trigger>
+            </xf:group>
+        </xf:group>
+    </body>
+
+</html>

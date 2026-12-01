@@ -1,0 +1,1960 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare" xmlns:xf="http://www.w3.org/2002/xforms">
+<!--
+PSPA2HM01(사건확인(제증명)) 화면 XML
+
+============ ============ ==========================
+ Date         Author       Description
+============ ============ ==========================
+2023.08.28.   황은관        [NELS]최초 생성
+2026.05.28.   김상미        [26A-PSP-0070]인터넷제증명 수동발급대상 확대(신청, 집행)
+2026.09.30.   김성용        [26A-PSP-0123] 진행중사건의 바로가기 메뉴 이동 및 버튼 설정 개선
+============ ============ ==========================
+-->
+     <head meta_screenName="사건확인(제증명)">
+        <w2:type>DEFAULT</w2:type>
+        <w2:buildDate/>
+        <xf:model>
+        	<xf:instance>
+        		<data xmlns="" />
+        	</xf:instance>
+        	<w2:dataCollection>
+        		<w2:dataList baseNode="list" repeatNode="map" id="dlt_cortCd" saveRemovedData="true">
+        			<w2:columnInfo>
+        				<w2:column id="value" name="법원코드" dataType="text"></w2:column>
+        				<w2:column id="label" name="법원코드명" dataType="text"></w2:column>
+        			</w2:columnInfo>
+        		</w2:dataList>
+        		<w2:dataList baseNode="list" id="dlt_csDvsCd" repeatNode="map" saveRemovedData="true" style="">
+        			<w2:columnInfo>
+        				<w2:column dataType="text" id="value" name="사건구분코드"></w2:column>
+        				<w2:column dataType="text" id="label" name="사건구분코드명"></w2:column>
+        			</w2:columnInfo>
+        		</w2:dataList>
+        		<w2:dataMap baseNode="map" id="dma_pageParam" style="">
+        			<w2:keyInfo>
+        				<w2:key id="systmCd" name="시스템코드" dataType="text"></w2:key>
+        				<w2:key id="jdcpcOfcwkTaskTypCd" name="재판사무업무유형코드" dataType="text"></w2:key>
+        				<w2:key id="cortCd" name="법원코드" dataType="text"></w2:key>
+        				<w2:key id="csNo" name="사건번호" dataType="text"></w2:key>
+        				<w2:key id="ecdocPayTrgtYn" name="전자문서납부대상여부" dataType="text"></w2:key>
+        				<w2:key id="ofdocDvsCd" name="문건구분코드" dataType="text"></w2:key>
+        				<w2:key id="docNm" name="문서이름" dataType="text"></w2:key>
+        				<w2:key id="ecazDocSrno" name="결재일련번호" dataType="text"></w2:key>
+        				<w2:key id="postPage" name="다음페이지" dataType="text"></w2:key>
+        				<w2:key id="elctnLwstTaskTypCd" name="전자소송업무유형코드" dataType="text"></w2:key>
+
+
+        				<w2:key id="elpEcdocLclCd" name="소송포털전자문서대분류코드" dataType="text"></w2:key>
+        				<w2:key id="elpEcdocMclCd" name="소송포털전자문서중분류코드" dataType="text"></w2:key>
+        				<w2:key id="ofdocClCd" name="문건분류코드" dataType="text"></w2:key>
+        				<w2:key id="elpEcdocLstSeq" name="소송포털전자문서목록순번" dataType="text"></w2:key>
+        				<w2:key id="fstmCondCtt" name="첫번째조건내용" dataType="text"></w2:key>
+        				<w2:key id="dlvrplDvsCd" name="송달처구분코드" dataType="text"></w2:key>
+        				<w2:key id="ntznDvs" name="공증구분" dataType="text"></w2:key>
+        				<w2:key id="pveIssuYn" name="수동발급여부" dataType="text"></w2:key>
+        				<w2:key id="thrdptSbmsnYn" name="제3자제출여부" dataType="text"></w2:key>
+        			</w2:keyInfo>
+        		</w2:dataMap>
+        		<w2:dataMap baseNode="map" id="dma_csIdnty" style="">
+        			<w2:keyInfo>
+        				<w2:key dataType="text" id="elctnLwstTaskTypCd" name="전자소송업무유형코드"></w2:key>
+        				<w2:key dataType="text" id="cortCd" name="법원코드"></w2:key>
+        				<w2:key id="lwstRltnrTypCd" name="소송관계인유형코드" dataType="text"></w2:key>
+        				<w2:key id="csNo" name="사건번호" dataType="text"></w2:key>
+        				<w2:key dataType="text" id="ofdocDvsCd" name="문건코드"></w2:key>
+        				<w2:key id="docNm" name="문건명" dataType="text"></w2:key>
+        				<w2:key id="addInfoNo" name="인증번호" dataType="text"></w2:key>
+        				<w2:key id="addInfoNm" name="이름" dataType="text"></w2:key>
+        				<w2:key id="addInfoDvs" name="인증구분" dataType="text"></w2:key>
+        				<w2:key id="isPaprCs" name="종이소송구분" dataType="text"></w2:key>
+        				<w2:key id="pveIssuYn" name="수동발급여부" dataType="text"></w2:key>
+        				<w2:key id="fstmCondCtt" name="첫번째조건내용" dataType="text"></w2:key>
+        				<w2:key id="elpEcdocLclCd" name="소송포털전자문서대분류코드" dataType="text"></w2:key>
+        				<w2:key id="elpEcdocMclCd" name="소송포털전자문서중분류코드" dataType="text"></w2:key>
+        				<w2:key id="ofdocClCd" name="문건분류코드" dataType="text"></w2:key>
+        				<w2:key id="elpEcdocLstSeq" name="소송포털전자문서목록순번" dataType="text"></w2:key>
+        				<w2:key id="dlvrplDvsCd" name="송달처구분코드" dataType="text"></w2:key>
+        				<w2:key id="txtBtprtNm" name="당사자명" dataType="text"></w2:key>
+        				<w2:key id="elpUserId" name="로그인아이디" dataType="text"></w2:key>
+        			</w2:keyInfo>
+        		</w2:dataMap>
+        	</w2:dataCollection>
+        	<xf:submission abortTrigger="" action="/psp/pspA2h/excuteCsIdntyCrtfcs.on" customHandler="" encoding="UTF-8" errorHandler=""
+        		ev:submit="" ev:submitdone="scwin.sbm_excuteCsIdntyCrtfcs_submitdone" ev:submiterror="" id="sbm_excuteCsIdntyCrtfcs" instance=""
+        		mediatype="application/json" method="post" mode="asynchronous" processMsg="사건 확인 중입니다." ref="data:json,dma_csIdnty" replace=""
+        		style="" target=''>
+        	</xf:submission>
+        	<xf:submission abortTrigger="" action="/psp/pspA2h/selectUserInf.on" customHandler="" encoding="UTF-8" errorHandler=""
+        		ev:submit="" ev:submitdone="scwin.sbm_selectUserInf_submitdone" ev:submiterror="" id="sbm_selectUserInf" instance=""
+        		mediatype="application/json" method="post" mode="asynchronous" processMsg="사용자정보 조회중입니다." ref="" replace="" style="" target="">
+        	</xf:submission>
+        	<xf:submission abortTrigger="" action="/psp/pspA2h/excuteCsIdntyCrtfcsByCjs.on" customHandler="" encoding="UTF-8"
+        		errorHandler="" ev:submit="" ev:submitdone="scwin.sbm_excuteCsIdntyCrtfcsByCjs_submitdone" ev:submiterror=""
+        		id="sbm_excuteCsIdntyCrtfcsByCjs" instance="" mediatype="application/json" method="post" mode="asynchronous"
+        		processMsg="사건 확인 중입니다." ref="data:json,dma_csIdnty" replace="" style="" target="">
+        	</xf:submission>
+        	<xf:submission abortTrigger="" action="/psp/pspA2h/selectElctnLwstTaskTypCd.on" customHandler="" encoding="UTF-8" errorHandler=""
+        		ev:submit="" ev:submitdone="scwin.sbm_selectElctnLwstTaskTypCd_submitdone" ev:submiterror="" id="sbm_selectElctnLwstTaskTypCd" instance=""
+        		mediatype="application/json" method="post" mode="synchronous" processMsg="소송유형 조회중입니다." ref="data:json,dma_pageParam" replace=""
+        		style="" target="">
+        	</xf:submission>
+        </xf:model>
+        <script src="/psp/cm/js/biz/pspdoc.js" scopeExternal="true" cache="false" />
+        <script type="text/javascript"  src="/psp/cm/js/biz/pspcs.js"></script>
+        <script type="text/javascript"  src="/psp//cm/js/biz/pspcbx.js"></script>
+<script type="text/javascript" lazy="false"><![CDATA[/**
+* PSPA2HM01.xml(사건확인(제증명))
+*
+* ============= ============ ==========================
+*  Date          Author       Description
+* ============= ============ ==========================
+*  2023.08.28.               [NELS]최초 생성
+*  2026.09.30.               [26A-PSP-0123] 진행중사건의 바로가기 메뉴 이동 및 버튼 설정 개선
+* ============= ============ ==========================
+*/
+
+// 화면전역변수
+scwin.elpUserTypCd = psp.session('elpUserTypCd'); // ssUserTyp
+scwin.uprUserTypCd = psp.session('uprUserTypCd'); // ssMstUserTyp
+scwin.elpUserId    = psp.session('elpUserId')
+scwin.lwstRltnrSearchYn = "N";     //소송관계인유형과 관련되어 조회해야 하는지 여부
+scwin.calnScrnId = "";
+
+scwin.pageparam = null;
+scwin.dmaDocmt = null;
+scwin.smaInfo = null;     // 세션메뉴권한 정보
+scwin.isPaprCs = false;     // 종이사건
+scwin.userNm = null;      // 사용자이름
+scwin.enrrno = null;       // 주민번호 전체 암호화값
+scwin.rrno3 = null;       // 주민번호 뒷자리 암호화값
+scwin.cjsPveIssuYn = "N"; // 법무사 수동발급 여부
+scwin.isPveIssu = false;  // 수동발급 여부(boolean)
+scwin.ecazDocSrno = "";   // 결재문서일련번호
+scwin.etcYnCjs = "N";     //법무사가 3자의 정보를 제출할 경우
+scwin.injrd = psp.C.INJRD;//피해자
+
+scwin.dlvrplDvsCd = "";
+scwin.elctnLwstTaskTypCd = "";
+scwin.thrdptSbmsnYn = ""; // 제3자제출여부(법무사용)
+
+/**
+ * <pre>
+ * 페이지 로드
+ * </pre>
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.08.28.   황은관        [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.onpageload = function () {
+    scwin.pageparam = psp.getPageInit($p);
+    scscrno.setScPgmId(scwin.pageparam.viewid);
+};
+
+/**
+ * 세션메뉴권한 체크시 정상인 경우 호출
+ *
+ * @param   objSmaInfo  간단세션정보+권한결과정보 [elpUserId, userNm, elpUserTypNm, loginType, elpMenuAthoTypCd, statCode, statMesg]
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.08.28.   황은관        [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.dmfn_authed = function (objSmaInfo) {
+    // dma_docmt 변수셋팅
+    scwin.setDocmt();
+    // 컴포넌트 초기셋팅
+    scwin.fnSetComponent();
+    sbx_elctnLwstTaskTypCd.bind("onchange", scwin.fnSelCortComCdByLwstTaskTyp);
+    sbx_cortCd.bind("onchange", scwin.fnSetCsDvsCd);
+
+    if ("" == scwin.dmaDocmt.csNo) {
+        scwin.cbx_sort_onchange(); // 사건구분 정렬
+    }
+    // 문서제출번호 valide 초기화
+    psp.setValidOpt(ibx_dlvrRgstNo, "mandatory", false);
+
+    // 확인버튼 클릭
+    btnConfirm.bind("onclick", scwin.fnConfirm);
+}
+
+/**
+ * <pre>
+ *  초기 컴포넌트 설정
+ * </pre>
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.08.31.              [NELS]최초 생성
+ *  2026.05.28.              [26A-PSP-0070]인터넷제증명 수동발급대상 확대(신청, 집행)
+ *  2026.09.30.              [26A-PSP-0123] 진행중사건의 바로가기 메뉴 이동 및 버튼 설정 개선
+ * ============= ============ ==========================
+ */
+scwin.fnSetComponent = async function () {
+    // 셀렉트박스 설정
+    sbx_elctnLwstTaskTypCd.delOption = function (value) {
+        return pspscrn.selectboxDeleteItemValue(sbx_elctnLwstTaskTypCd, value);
+    };
+
+    tbx_docTitle.setLabel("제증명신청 (" + scwin.dmaDocmt.docNm + ")");
+    grp_lwstRltnrTyp.hide();
+    grp_certTyp.hide();
+    grp_btPrtNm.hide();
+    grp_rno.hide();
+    textbox_1.hide();
+    textbox_2.hide();
+    textbox_3.hide();
+    textbox_4.hide();
+    textbox_5.hide();
+    textbox7.hide();
+    textbox8.hide();
+
+    // 안내문구 설정
+    if ( psp.C.JPJB_JHM == scwin.dmaDocmt.fstmCondCtt                                                       // 집행문(정본포함)
+        || psp.C.JHM_ST == scwin.dmaDocmt.fstmCondCtt || psp.C.JHM_JD == scwin.dmaDocmt.fstmCondCtt) {      // 집행문수통부여신청(정본포함), 집행문재도부여신청(정본포함)
+        textbox_1.show();
+
+        // 집행문수통부여신청(정본포함) 인 경우 안내메시지 및 팝업 추가
+        if (psp.C.JHM_ST == scwin.dmaDocmt.fstmCondCtt) {
+            let msg = scutilo.getMsg(pspmsg.PSP.I_0485); // 다시 발급받는 집행문(재도)의 수통신청을 진행합니다. 최초의 집행문(초도)을 수통으로 신청하고자 한다면 관할법원을 방문하여 신청하시기 바랍니다.
+            await psp.showMsg(scglblo.MSG.INFO, msg);
+            textbox7.show();
+        // 집행문(정본포함)인 경우
+        } else if (psp.C.JPJB_JHM == scwin.dmaDocmt.fstmCondCtt){
+            textbox8.show();
+        }
+    }
+    else if (psp.C.PG_JB == scwin.dmaDocmt.fstmCondCtt || psp.C.PG_DB == scwin.dmaDocmt.fstmCondCtt) {      // 판결정본, 판결등본
+        textbox_2.show();
+    }
+    else if (psp.C.SD_JM == scwin.dmaDocmt.fstmCondCtt || psp.C.HJ_JM == scwin.dmaDocmt.fstmCondCtt         // 송달증명, 확정증명
+             || psp.C.HJJMSAM == scwin.dmaDocmt.fstmCondCtt || psp.C.SDHJ_JM == scwin.dmaDocmt.fstmCondCtt  // 확정증명(채권압류및전부명령),송달및확정증명
+    ) {
+        if(psp.C.SD_JM == scwin.dmaDocmt.fstmCondCtt || psp.C.SDHJ_JM == scwin.dmaDocmt.fstmCondCtt) {
+            textbox_5.show();
+        }
+        textbox_3.show();
+        textbox_4.show();
+    } else if (psp.C.SDJM_GJ == scwin.dmaDocmt.fstmCondCtt) {                                                // 송달증명(경정결정)
+        textbox_4.show();
+    }
+
+    //소송유형 콤보박스
+    if (psp.C.SD_JM == scwin.dmaDocmt.fstmCondCtt || psp.C.HJ_JM == scwin.dmaDocmt.fstmCondCtt || psp.C.SDHJ_JM == scwin.dmaDocmt.fstmCondCtt) {   // 송달증명, 확정증명, 송달및확정
+        sbx_elctnLwstTaskTypCd.addItem(psp.C.SO_KIND_PCV, psp.C.SO_KIND_PCV_NM); // 민사
+        sbx_elctnLwstTaskTypCd.addItem(psp.C.SO_KIND_PHG, psp.C.SO_KIND_PHG_NM); // 형사
+        sbx_elctnLwstTaskTypCd.addItem(psp.C.SO_KIND_PKS, psp.C.SO_KIND_PKS_NM); // 가사
+        sbx_elctnLwstTaskTypCd.addItem(psp.C.SO_KIND_PHS, psp.C.SO_KIND_PHS_NM); // 행정
+        sbx_elctnLwstTaskTypCd.addItem(psp.C.SO_KIND_PPT, psp.C.SO_KIND_PPT_NM); // 특허
+        sbx_elctnLwstTaskTypCd.addItem(psp.C.SO_KIND_PDC, psp.C.SO_KIND_PDC_NM); // 지급명령
+        sbx_elctnLwstTaskTypCd.addItem(psp.C.SO_KIND_PJG, psp.C.SO_KIND_PJG_NM); // 민사집행 - 사건확인 시 JH,GJ 구분
+        sbx_elctnLwstTaskTypCd.addItem(psp.C.SO_KIND_PGW, psp.C.SO_KIND_PGW_NM); // 과태료
+        sbx_elctnLwstTaskTypCd.setValue(0); // 첫번째 인덱스로 셋팅
+    }
+    //확정증명(채권압류및전부명령)일 경우
+    else if (psp.C.HJJMSAM == scwin.dmaDocmt.fstmCondCtt) {
+        sbx_elctnLwstTaskTypCd.addItem(psp.C.SO_KIND_PJG, psp.C.SO_KIND_PJG_NM); // 민사집행 - 사건확인 시 JH,GJ 구분
+        sbx_elctnLwstTaskTypCd.setValue(0); // 첫번째 인덱스로 셋팅
+        sbx_elctnLwstTaskTypCd.setDisabled(true);
+        scwin.fnChangeInfo("S");
+        scwin.fnSelCortComCdByLwstTaskTyp();  //시스템별 법원코드조회
+    }
+    // 이행권고결정정본(수통,재도), 이행권고결정등본
+    else if (psp.C.IHJB_JHM == scwin.dmaDocmt.fstmCondCtt || psp.C.IHDB_JHM == scwin.dmaDocmt.fstmCondCtt) {
+        sbx_elctnLwstTaskTypCd.addItem(psp.C.SO_KIND_PDC, psp.C.SO_KIND_PCV_NM); // 민사(화면에서는 민사로 보이나, 실제 조회되는법원은 독촉 법원으로 조회함)
+        sbx_elctnLwstTaskTypCd.setValue(0); // 첫번째 인덱스로 셋팅
+        sbx_elctnLwstTaskTypCd.setDisabled(true);
+        scwin.fnChangeInfo("H");
+    }
+    else if (psp.C.SDJM_GJ == scwin.dmaDocmt.fstmCondCtt || psp.C.JPJB_JHM == scwin.dmaDocmt.fstmCondCtt    // 송달증명(경정결정) , 집행문(정본포함)
+        || psp.C.PG_JB == scwin.dmaDocmt.fstmCondCtt || psp.C.PG_DB == scwin.dmaDocmt.fstmCondCtt          // 판결정본, 판결등본
+        || psp.C.GJ_JB == scwin.dmaDocmt.fstmCondCtt || psp.C.GJ_DB == scwin.dmaDocmt.fstmCondCtt          // 결정정본, 결정등본
+        || psp.C.JS_JB == scwin.dmaDocmt.fstmCondCtt || psp.C.JS_DB == scwin.dmaDocmt.fstmCondCtt          // 조서정본, 조서등본
+        || psp.C.JHM_ST == scwin.dmaDocmt.fstmCondCtt || psp.C.JHM_JD == scwin.dmaDocmt.fstmCondCtt        // 집행문수통부여신청(정본포함), 집행문재도부여신청(정본포함)
+    ) {
+        sbx_elctnLwstTaskTypCd.addItem(psp.C.SO_KIND_PCV, psp.C.SO_KIND_PCV_NM); // 민사
+        if ( psp.C.PG_JB == scwin.dmaDocmt.fstmCondCtt || psp.C.PG_DB == scwin.dmaDocmt.fstmCondCtt
+            || psp.C.GJ_JB == scwin.dmaDocmt.fstmCondCtt || psp.C.GJ_DB == scwin.dmaDocmt.fstmCondCtt) {
+            sbx_elctnLwstTaskTypCd.addItem(psp.C.SO_KIND_PHG, psp.C.SO_KIND_PHG_NM); // 형사
+        }
+        sbx_elctnLwstTaskTypCd.addItem(psp.C.SO_KIND_PKS, psp.C.SO_KIND_PKS_NM); // 가사
+        if (psp.C.GJ_JB == scwin.dmaDocmt.fstmCondCtt || psp.C.GJ_DB == scwin.dmaDocmt.fstmCondCtt) {
+            sbx_elctnLwstTaskTypCd.addItem(psp.C.SO_KIND_PHB, psp.C.SO_KIND_PHB_NM); // 보호
+        };
+        sbx_elctnLwstTaskTypCd.addItem(psp.C.SO_KIND_PHS, psp.C.SO_KIND_PHS_NM); // 행정
+        sbx_elctnLwstTaskTypCd.addItem(psp.C.SO_KIND_PPT, psp.C.SO_KIND_PPT_NM); // 특허
+        
+        //[26A-PSP-0070]인터넷제증명 수동발급대상 확대(신청, 집행) - 민사집행 추가
+        if (psp.C.SDJM_GJ == scwin.dmaDocmt.fstmCondCtt || psp.C.JPJB_JHM == scwin.dmaDocmt.fstmCondCtt    // 송달증명(경정결정) , 집행문(정본포함)
+           || psp.C.GJ_JB == scwin.dmaDocmt.fstmCondCtt || psp.C.GJ_DB == scwin.dmaDocmt.fstmCondCtt) {    // 결정정본, 결정등본
+            sbx_elctnLwstTaskTypCd.addItem(psp.C.SO_KIND_PJG, psp.C.SO_KIND_PJG_NM);
+        }
+        
+        sbx_elctnLwstTaskTypCd.setValue(0); // 첫번째 인덱스로 셋팅
+        scwin.fnChangeInfo("H");
+    }
+    // 배당표등본, 사용증명
+    else if (psp.C.BDP_DB == scwin.dmaDocmt.fstmCondCtt || psp.C.SY_JM == scwin.dmaDocmt.fstmCondCtt) {
+        sbx_elctnLwstTaskTypCd.addItem(psp.C.SO_KIND_PJG, psp.C.SO_KIND_PJG_NM); // 민사집행 - 사건확인 시 JH,GJ 구분
+        sbx_elctnLwstTaskTypCd.setValue(0); // 첫번째 인덱스로 셋팅
+        sbx_elctnLwstTaskTypCd.setDisabled(true);
+        scwin.fnChangeInfo("H");
+    }
+    // 지급명령정본(수통,재도), 지급명령등본
+    else if (psp.C.JGMR_JB == scwin.dmaDocmt.fstmCondCtt || psp.C.JGMR_DB == scwin.dmaDocmt.fstmCondCtt) {
+        sbx_elctnLwstTaskTypCd.addItem(psp.C.SO_KIND_PDC, psp.C.SO_KIND_PDC_NM); // 지급명령
+        sbx_elctnLwstTaskTypCd.setValue(0); // 첫번째 인덱스로 셋팅
+        sbx_elctnLwstTaskTypCd.setDisabled(true);
+        scwin.fnChangeInfo("H");
+    }
+    // 변제수행납입증명원
+    else if (psp.C.BJSHNI_JM == scwin.dmaDocmt.fstmCondCtt) {
+        sbx_elctnLwstTaskTypCd.addItem(psp.C.SO_KIND_PHP, psp.C.SO_KIND_PHP_NM); // 회생파산
+        sbx_elctnLwstTaskTypCd.setValue(0); // 첫번째 인덱스로 셋팅
+        sbx_elctnLwstTaskTypCd.setDisabled(true);
+        scwin.fnChangeInfo("H");
+    }
+    else if (psp.C.SOGYESOK_JM) { // 소계속증명원신청서
+        sbx_elctnLwstTaskTypCd.addItem(psp.C.SO_KIND_PHG, psp.C.SO_KIND_PHG_NM); // 형사
+        sbx_elctnLwstTaskTypCd.setValue(0); // 첫번째 인덱스로 셋팅
+        sbx_elctnLwstTaskTypCd.setDisabled(true);
+        scwin.fnChangeInfo("H");
+    }
+    else {
+        let tmpElctnLwstTaskTypCd = "";
+        if ("" != scwin.dmaDocmt.jdcpcOfcwkTaskTypCd && "" != scwin.dmaDocmt.cortCd && "" != scwin.dmaDocmt.csNo) {
+            if (scwin.dmaDocmt.elctnLwstTaskTypCd == psp.C.PSP_GO) {
+                tmpElctnLwstTaskTypCd = psp.C.PSP_CV;
+            } else {
+                tmpElctnLwstTaskTypCd = scwin.dmaDocmt.elctnLwstTaskTypCd;
+            }
+            sbx_elctnLwstTaskTypCd.setValue(tmpElctnLwstTaskTypCd);
+            sbx_elctnLwstTaskTypCd.setDisabled(true);
+            scwin.fnChangeInfo("H");
+        } else {
+            sbx_elctnLwstTaskTypCd.setValue(psp.C.PSP_CV);
+            sbx_elctnLwstTaskTypCd.setDisabled(false);
+            scwin.fnChangeInfo("H");
+            scwin.fnSelCortComCdByLwstTaskTyp();  //시스템별 법원코드조회
+        }
+    }
+
+    // 법무사의 경우 소송유형 설정
+    //[26A-PSP-0070]인터넷제증명 수동발급대상 확대(신청, 집행) - 민사집행 추가 
+    if ((scwin.uprUserTypCd == psp.C.BUBMUSA || scwin.uprUserTypCd == psp.C.BUBMUSAHAP) || (scwin.elpUserTypCd == psp.C.BUBMUSA || scwin.elpUserTypCd == psp.C.BUBMUSAHAP)) {
+        if (psp.C.SD_JM == scwin.dmaDocmt.fstmCondCtt || psp.C.HJ_JM == scwin.dmaDocmt.fstmCondCtt || psp.C.SDHJ_JM == scwin.dmaDocmt.fstmCondCtt) {
+            sbx_elctnLwstTaskTypCd.delOption(psp.C.SO_KIND_PDC);
+            sbx_elctnLwstTaskTypCd.delOption(psp.C.SO_KIND_PGW);
+        }
+        sbx_elctnLwstTaskTypCd.setValue(0);
+
+        grp_lwstRltnrTyp.show(); // 소송관계인 유형 show
+        scwin.fnSetLwstRltnrTyp();
+    }
+
+    if ("" != scwin.dmaDocmt.elctnLwstTaskTypCd) {
+        sbx_elctnLwstTaskTypCd.setValue(scwin.dmaDocmt.elctnLwstTaskTypCd);
+        //sbx_elctnLwstTaskTypCd.setDisabled(true);
+    } else {
+        scwin.dmaDocmt.elctnLwstTaskTypCd = sbx_elctnLwstTaskTypCd.getValue();
+        sbx_elctnLwstTaskTypCd.bind("onchange", scwin.fnSelCortComCdByLwstTaskTyp);
+    }
+    scwin.fnSelCortComCdByLwstTaskTyp();  //시스템별 법원코드조회
+    // 사건년도 설정
+    pspscrn.selCsYearCommCd(sbx_csYear);
+
+    if ("" != scwin.dmaDocmt.jdcpcOfcwkTaskTypCd && "" != scwin.dmaDocmt.cortCd && "" != scwin.dmaDocmt.csNo) {
+        let msgYn = "N";
+        dma_pageParam.set("csNo", scwin.dmaDocmt.csNo);
+        com.executeSubmission(sbm_selectElctnLwstTaskTypCd);
+
+        // PJH/PGJ로 넘어온 경우 PJG로 치환해서 검증
+        let tmpElctnLwstTaskTypCd = scwin.elctnLwstTaskTypCd;
+        if(tmpElctnLwstTaskTypCd == psp.C.SO_KIND_PGJ || tmpElctnLwstTaskTypCd == psp.C.SO_KIND_PJH) {
+            tmpElctnLwstTaskTypCd = psp.C.SO_KIND_PJG;
+        }
+
+        //[26A-PSP-0123] 이행권고결정정본(수통,재도),이행권고결정등본 진행중사건에서 넘어왔을 때 PDC로 설정 
+        if (psp.C.IHJB_JHM == scwin.dmaDocmt.fstmCondCtt || psp.C.IHDB_JHM == scwin.dmaDocmt.fstmCondCtt) {
+            // PCV로 넘어온 경우 PDC로 치환해서 검증
+            if(tmpElctnLwstTaskTypCd == psp.C.SO_KIND_PCV){
+                tmpElctnLwstTaskTypCd = psp.C.SO_KIND_PDC;
+            }
+        }
+
+        // 넘어온 파라미터가 컴포넌트안에 존재하는지 확인
+        if(!sbx_elctnLwstTaskTypCd.setValue(tmpElctnLwstTaskTypCd)){
+            msgYn = "Y";
+            let msg = scutilo.getMsg(pspmsg.PSP.W_1042, pspdoc.userCsNo(scwin.dmaDocmt.csNo)); // 선택하신 서류는 해당 사건(<%s>)으로 제출이 불가능합니다.
+            await psp.showMsg(scglblo.MSG.WARN, msg);
+        }
+        sbx_elctnLwstTaskTypCd.setDisabled(true);
+
+        // 넘어온 파라미터가 컴포넌트안에 존재하는지 확인
+        if(msgYn == "N" && !sbx_cortCd.setValue(scwin.dmaDocmt.cortCd)){
+            msgYn = "Y";
+            let msg = scutilo.getMsg(pspmsg.PSP.W_1042, pspdoc.userCsNo(scwin.dmaDocmt.csNo)); // 선택하신 서류는 해당 사건(<%s>)으로 제출이 불가능합니다.
+            await psp.showMsg(scglblo.MSG.WARN, msg);
+        }
+        scwin.fnSetCsDvsCd();
+        sbx_csYear.setValue(scwin.dmaDocmt.csNo.substring(0, 4));
+
+        // 넘어온 파라미터가 컴포넌트안에 존재하는지 확인
+        if(msgYn == "N" && !acp_csDvsCd.getItemArray().some(tmp => tmp.value == scwin.dmaDocmt.csNo.substring(4, 7))) {
+            let msg = scutilo.getMsg(pspmsg.PSP.W_1042, pspdoc.userCsNo(scwin.dmaDocmt.csNo)); // 선택하신 서류는 해당 사건(<%s>)으로 제출이 불가능합니다.
+            await psp.showMsg(scglblo.MSG.WARN, msg);
+        }
+
+        acp_csDvsCd.setValue(scwin.dmaDocmt.csNo.substring(4, 7));
+
+        ibx_csSerial.setValue(psputils.delPreZeros(scwin.dmaDocmt.csNo.substring(7, 14)));
+    }
+    scwin.isPaprCs = false;  //초기화
+    scwin.fnUserInfo(); //사용자정보 셋팅
+
+    btn_confirm.bind("onclick", scwin.fnConfirm);
+    ibx_btprtNmShow.bind("onkeyup", function (e) { if (e.keyCode === 13) { scwin.fnConfirm(); } });
+};
+
+/**
+ * <pre>
+ * 확인버튼 클릭
+ * </pre>
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.09.05.   황은관        [NELS]최초 생성
+ *  2025.02.17.   구용억        [CELS]로직 추가
+ * ============= ============ ==========================
+ */
+scwin.fnConfirm = function () {
+    let elctnLwstTaskTypCd = sbx_elctnLwstTaskTypCd.getValue();
+    let cortCd = sbx_cortCd.getValue();
+    let year = sbx_csYear.getValue();
+    let csDvsCd = acp_csDvsCd.getValue();
+    let csSerial = ibx_csSerial.getValue();
+
+    psp.setValidOpt(ibx_csSerial, "mandatory", true);
+    psp.setValidOpt(ibx_btprtNmShow, "mandatory", true);
+
+    if (!scwin.validate()) {
+        return false; // 유효성 검증실패시
+    }
+
+    //[형사로직 추가]
+    // 소송유형이 형사일때
+    if (psp.C.PSP_HG == sbx_elctnLwstTaskTypCd.getValue() || psp.C.PSP_HB == sbx_elctnLwstTaskTypCd.getValue()) {
+
+        //송달증명/확정증명/송달 및 확정 증명
+        if (psp.C.SD_JM == scwin.dmaDocmt.fstmCondCtt || psp.C.HJ_JM == scwin.dmaDocmt.fstmCondCtt
+            || psp.C.SDHJ_JM == scwin.dmaDocmt.fstmCondCtt) {
+            if (psp.C.SAGBN_HG_GODAN == acp_csDvsCd.getValue() || psp.C.SAGBN_HG_GOHAB == acp_csDvsCd.getValue()
+                || psp.C.SAGBN_HG_NO == acp_csDvsCd.getValue() || psp.C.SAGBN_CHOGI == acp_csDvsCd.getValue()
+                || psp.C.SAGBN_KO == acp_csDvsCd.getValue() || psp.C.SAGBN_GOYAG == acp_csDvsCd.getValue()) {
+            } else {
+                psp.showMsg(scglblo.MSG.WARN, "선택하신 서류는 해당 사건으로 제출이 불가능합니다.");
+                return;
+            }
+        }
+
+        //판결 정본/판결 등본 
+        if (psp.C.PG_JB == scwin.dmaDocmt.fstmCondCtt || psp.C.PG_DB == scwin.dmaDocmt.fstmCondCtt) {
+            if (psp.C.SAGBN_HG_GODAN == acp_csDvsCd.getValue() || psp.C.SAGBN_HG_GOHAB == acp_csDvsCd.getValue()
+                || psp.C.SAGBN_HG_NO == acp_csDvsCd.getValue() || psp.C.SAGBN_HG_GOJUNG == acp_csDvsCd.getValue()
+                || psp.C.SAGBN_HG_DO == acp_csDvsCd.getValue()) {
+                    console.debug("acp_csDvsCd.getValue()======>{}", acp_csDvsCd.getValue());
+                    console.debug(" psp.C.SAGBN_HG_GOJUNG======>{}",  psp.C.SAGBN_HG_GOJUNG);
+            } else {
+                psp.showMsg(scglblo.MSG.WARN, "선택하신 서류는 해당 사건으로 제출이 불가능합니다.");
+                return;
+            }
+
+        }
+
+        //결정 정본/결정 등본
+        if (psp.C.GJ_JB == scwin.dmaDocmt.fstmCondCtt || psp.C.GJ_DB == scwin.dmaDocmt.fstmCondCtt) {
+            if (psp.C.SAGBN_GOYAG == acp_csDvsCd.getValue() || psp.C.SAGBN_CHOGI == acp_csDvsCd.getValue()
+                || psp.C.SAGBN_KO == acp_csDvsCd.getValue() || psp.C.SAGBN_PU == acp_csDvsCd.getValue()) {
+            } else {
+                psp.showMsg(scglblo.MSG.WARN, "선택하신 서류는 해당 사건으로 제출이 불가능합니다.");
+                return;
+            }
+        }
+
+    }
+
+    // 법무사의 경우 처리
+    if ((scwin.uprUserTypCd == psp.C.BUBMUSA || scwin.uprUserTypCd == psp.C.BUBMUSAHAP) || (scwin.elpUserTypCd == psp.C.BUBMUSA || scwin.elpUserTypCd == psp.C.BUBMUSAHAP)) {
+        scwin.cjsPveIssuYn = "Y";
+
+        dma_csIdnty.set("elctnLwstTaskTypCd", elctnLwstTaskTypCd);
+        dma_csIdnty.set("cortCd", cortCd);
+        dma_csIdnty.set("csNo", pspcase.convCsNo14(year, csDvsCd, csSerial));
+        dma_csIdnty.set("ofdocDvsCd", scwin.dmaDocmt.ofdocDvsCd);
+        dma_csIdnty.set("lwstRltnrTypCd", sbx_lwstRltnrTyp.getValue()); // 소송관계인유형코드
+
+        dma_csIdnty.set("elpEcdocLclCd", scwin.dmaDocmt.elpEcdocLclCd);
+        dma_csIdnty.set("elpEcdocMclCd", scwin.dmaDocmt.elpEcdocMclCd);
+        dma_csIdnty.set("ofdocClCd", scwin.dmaDocmt.ofdocClCd);
+        dma_csIdnty.set("elpEcdocLstSeq", scwin.dmaDocmt.elpEcdocLstSeq);
+        dma_csIdnty.set("elpUserId", scwin.elpUserId);
+
+        // 143테이블의 첫번째조건내용 컬럼추가
+        dma_csIdnty.set("fstmCondCtt", scwin.dmaDocmt.fstmCondCtt);
+
+        // 당사자명 검증로직 추가(차세대)
+        dma_csIdnty.set("txtBtprtNm", ibx_btprtNmShow.getValue());
+
+        com.executeSubmission(sbm_excuteCsIdntyCrtfcsByCjs);
+
+    } else {
+        if (psp.C.HJJMSAM == scwin.dmaDocmt.fstmCondCtt || scwin.isPaprCs) {
+            if (sbx_certTyp.getValue() == psp.C.SEL_OPT1) {
+                dma_csIdnty.set("addInfoNo", scwin.enrrno);
+            } else if (sbx_certTyp.getValue() == psp.C.SEL_OPT2) {
+                dma_csIdnty.set("addInfoNo", ibx_rno.getValue());
+            }
+            dma_csIdnty.set("addInfoNm", ibx_btprtNm.getValue());
+            dma_csIdnty.set("addInfoDvs", sbx_certTyp.getValue());
+            dma_csIdnty.set("lwstRltnrTypCd", sbx_lwstRltnrTyp.getValue()); // 소송관계인유형코드
+        }
+
+        //파라미터 설정
+        dma_csIdnty.set("elctnLwstTaskTypCd", elctnLwstTaskTypCd);
+        dma_csIdnty.set("cortCd", cortCd);
+        dma_csIdnty.set("csNo", pspcase.convCsNo14(year, csDvsCd, csSerial));
+        dma_csIdnty.set("ofdocDvsCd", scwin.dmaDocmt.ofdocDvsCd);
+        dma_csIdnty.set("docNm", scwin.dmaDocmt.docNm);
+        dma_csIdnty.set("isPaprCs", scwin.isPaprCs); // 종이소송구분
+
+        dma_csIdnty.set("elpEcdocLclCd", scwin.dmaDocmt.elpEcdocLclCd);
+        dma_csIdnty.set("elpEcdocMclCd", scwin.dmaDocmt.elpEcdocMclCd);
+        dma_csIdnty.set("ofdocClCd", scwin.dmaDocmt.ofdocClCd);
+        dma_csIdnty.set("elpEcdocLstSeq", scwin.dmaDocmt.elpEcdocLstSeq);
+        dma_csIdnty.set("elpUserId", scwin.elpUserId);
+
+        // 143테이블의 첫번째조건내용 컬럼추가 (확정증명(채권압류및전부명령)-HJJMSAM 구분하기 위함)
+        dma_csIdnty.set("fstmCondCtt", scwin.dmaDocmt.fstmCondCtt);
+
+        // 당사자명 검증로직 추가(차세대)
+        dma_csIdnty.set("txtBtprtNm", ibx_btprtNmShow.getValue());
+
+        //나의사건 조회
+        var myCsLst = null;
+        com.executeAjax({
+            action: "/psp/pspA0u/chkMyCsLst.on",
+            requestData: JSON.stringify({
+                cortCd: sbx_cortCd.getValue(),
+                csNo: pspcase.convCsNo14(sbx_csYear.getValue(), acp_csDvsCd.getValue(), ibx_csSerial.getValue()),
+            }),
+            mode: "synchronous",
+            mediatype: "application/json",
+            method: "POST",
+            success: function (_data) {
+                myCsLst = _data.responseJSON.data.result;
+            },
+            error: function (e) {
+                alert("error code : " + e.responseStatusCode);
+            },
+        });
+
+        var param = new Object();
+        if (myCsLst.length > 1) {
+            param.myCsLst = myCsLst;
+            var url = "PSPA0UP05";
+            var pageNm = "소송관계인 유형 선택";
+            psp.open_popup(url, pageNm, param, 600, 500, scwin.fnChkMyCsLst);
+        } else {
+            scwin.dlvrplDvsCd = myCsLst[0]?.dlvrplDvsCd ?? "";
+            scwin.fnChkMyCsLst(scwin.dlvrplDvsCd);
+        }
+    }
+};
+
+/**
+* <pre>
+* 소송관계인 유형 선택
+* </pre>
+* ============= ============ ==========================
+*  Date          Author       Description
+* ============= ============ ==========================
+*  2024.03.07.   손수영        [NELS]최초 생성
+* ============= ============ ==========================
+*/
+scwin.fnChkMyCsLst = function (dlvrplDvsCd) {
+    if('object' == typeof(dlvrplDvsCd)) return;
+
+    dma_csIdnty.set("dlvrplDvsCd", dlvrplDvsCd.toString()); //송달처구분코드 세팅
+    scwin.dlvrplDvsCd = dlvrplDvsCd.toString();
+    dma_csIdnty.set("elpUserId", scwin.elpUserId);
+
+    com.executeSubmission(sbm_excuteCsIdntyCrtfcs);
+}
+
+/**
+* 사건확인(sbm_excuteCsIdntyCrtfcs) 성공 이벤트
+* ============= ============ ==========================
+*  Date          Author       Description
+* ============= ============ ==========================
+*  2023.09.09.              [NELS]최초 생성
+*  2026.05.28.              [26A-PSP-0070]인터넷제증명 수동발급대상 확대(신청, 집행)
+* ============= ============ ==========================
+*/
+scwin.sbm_excuteCsIdntyCrtfcs_submitdone = async function (e) {
+    var resptxtobj = JSON.parse(e.responseText);
+    var dataobj = resptxtobj.data;
+    var confirmResult = dataobj.scSbmsnInf;
+    if (null == confirmResult) {
+        return;
+    }
+
+    // 사용증명인 경우 나의 사건 등록여부 판단
+    if (psp.C.SY_JM == scwin.dmaDocmt.fstmCondCtt && confirmResult.myCsYn == "N") {
+        let msg = scutilo.getMsg(pspmsg.PSP.C_0015); // 입력하신 사건은 전자소송진행에 동의하지 않은 사건입니다. \n전자제출을 원하시면 [나의전자소송->전자소송사건등록] 메뉴에서 사건을 등록하셔야 합니다. \n등록을 하시겠습니까?",
+        let rslt = await psp.showConfirm(scglblo.MSG.CONFIRM, msg);
+        if (true == rslt) {
+            dma_pageParam.setEmptyValue();
+            dma_pageParam.set("elpEcdocLclCd", scwin.dmaDocmt.elpEcdocLclCd);
+            dma_pageParam.set("elpEcdocMclCd", scwin.dmaDocmt.elpEcdocMclCd);
+            dma_pageParam.set("ofdocClCd", scwin.dmaDocmt.ofdocClCd);
+            dma_pageParam.set("elpEcdocLstSeq", scwin.dmaDocmt.elpEcdocLstSeq);
+            dma_pageParam.set("systmCd", confirmResult.systmCd);
+            dma_pageParam.set("jdcpcOfcwkTaskTypCd", confirmResult.jdcpcOfcwkTaskTypCd);
+            dma_pageParam.set("elctnLwstTaskTypCd", sbx_elctnLwstTaskTypCd.getValue());
+            dma_pageParam.set("cortCd", confirmResult.cortCd);
+            dma_pageParam.set("csNo", confirmResult.csNo);
+            dma_pageParam.set("dlvrRgstNo", confirmResult.dlvrRgstNo);
+            dma_pageParam.set("ecdocPayTrgtYn", scwin.dmaDocmt.ecdocPayTrgtYn);
+            dma_pageParam.set("ofdocDvsCd", scwin.dmaDocmt.ofdocDvsCd);
+            dma_pageParam.set("docNm", scwin.dmaDocmt.docNm);
+            // dma_pageParam.set("ecazDocSrno", scwin.ecazDocSrno);
+            dma_pageParam.set("postPage", confirmResult.postPage);
+
+            var pageParam = dma_pageParam.getJSON();
+            psp.loadPage("PSP251M01", pageParam);
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    //  송달증명의 가사(즈기), 행정(아),특허(카허) + 사건명부호(310, 판결경정/311, 결정경정)인 경우 [경정결정에 대한 송달증명은 "송달증명(경정결정)"으로 신청가능합니다.]로 알림 팝업을 설정
+    if (psp.C.SD_JM == scwin.dmaDocmt.fstmCondCtt && (psp.C.SAGBN_JKI == acp_csDvsCd.getValue() || psp.C.SAGBN_A == acp_csDvsCd.getValue() || psp.C.SAGBN_KAHU == acp_csDvsCd.getValue())) {
+        if(psp.C.PANGGJSIN == confirmResult.intgCsNmCd || psp.C.GYULJUNGGJSIN == confirmResult.intgCsNmCd){
+            let msg = scutilo.getMsg(pspmsg.PSP.W_1044); // 경정결정에 대한 송달증명은 "송달증명(경정결정)"으로 신청가능합니다.
+            await psp.showMsg(scglblo.MSG.WARN, msg);
+            return;
+        }
+    }
+    
+
+    // // 송달증명/확정증명/송달및확정증명 인경우 & 즈기,아,카허,재즈기,재아 인 경우 소송비용액확정신청서(301)이 아니면 제출불가
+    // if (psp.C.SD_JM == scwin.dmaDocmt.fstmCondCtt || psp.C.HJ_JM == scwin.dmaDocmt.fstmCondCtt || psp.C.SDHJ_JM == scwin.dmaDocmt.fstmCondCtt ) {
+    //     if (psp.C.SAGBN_JKI == acp_csDvsCd.getValue() || psp.C.SAGBN_A == acp_csDvsCd.getValue() || psp.C.SAGBN_KAHU == acp_csDvsCd.getValue()
+    //         || psp.C.SAGBN_JAEJKI == acp_csDvsCd.getValue() || psp.C.SAGBN_JAEA == acp_csDvsCd.getValue()) {
+    //         if(psp.C.SOSOUNGSANMCD != confirmResult.intgCsNmCd ){
+    //             let msg = scutilo.getMsg(pspmsg.PSP.W_1042, pspdoc.userCsNo(confirmResult.csNo)); // 선택하신 서류는 해당 사건(<%s>)으로 제출이 불가능합니다.
+    //             await psp.showMsg(scglblo.MSG.WARN, msg);
+    //             return;
+    //         }
+    //     }
+    // }
+
+    // // 송달증명(결정경정)인 경우 & 즈기,아,카허  & '310', '311'이 아니면 제출불가
+    // if (psp.C.SDJM_GJ == scwin.dmaDocmt.fstmCondCtt ) {
+    //     if (psp.C.SAGBN_JKI == acp_csDvsCd.getValue() || psp.C.SAGBN_A == acp_csDvsCd.getValue() || psp.C.SAGBN_KAHU == acp_csDvsCd.getValue()) {
+    //         if( psp.C.PANGGJSIN != confirmResult.intgCsNmCd && psp.C.GYULJUNGGJSIN != confirmResult.intgCsNmCd) {
+    //             let msg = scutilo.getMsg(pspmsg.PSP.W_1042, pspdoc.userCsNo(confirmResult.csNo)); // 선택하신 서류는 해당 사건(<%s>)으로 제출이 불가능합니다.
+    //             await psp.showMsg(scglblo.MSG.WARN, msg);
+    //             return;
+    //         }
+    //     }
+    // }
+
+    // // 집행문류 & 즈기,아,카허 인 경우 소송비용액확정신청서(301)이 아니면 제출불가
+    // // 집행문류 : 집행문(정본포함) , 집행문수통부여신청(정본포함), 집행문재도부여신청(정본포함)
+    // if (psp.C.JPJB_JHM == scwin.dmaDocmt.fstmCondCtt || psp.C.JHM_ST == scwin.dmaDocmt.fstmCondCtt || psp.C.JHM_JD == scwin.dmaDocmt.fstmCondCtt ) {
+    //     if (psp.C.SAGBN_JKI == acp_csDvsCd.getValue() || psp.C.SAGBN_A == acp_csDvsCd.getValue() || psp.C.SAGBN_KAHU == acp_csDvsCd.getValue()) {
+    //         if(psp.C.SOSOUNGSANMCD != confirmResult.intgCsNmCd ){
+    //             let msg = scutilo.getMsg(pspmsg.PSP.W_1042, pspdoc.userCsNo(confirmResult.csNo)); // 선택하신 서류는 해당 사건(<%s>)으로 제출이 불가능합니다.
+    //             await psp.showMsg(scglblo.MSG.WARN, msg);
+    //             return;
+    //         }
+    //     }
+    // }
+
+    // // 결정 정/등본 & 즈기,아,카허  & '301', '310', '311'이 아니면 제출불가
+    // if (psp.C.GJ_JB == scwin.dmaDocmt.fstmCondCtt || psp.C.GJ_DB == scwin.dmaDocmt.fstmCondCtt) {
+    //     if (psp.C.SAGBN_JKI == acp_csDvsCd.getValue() || psp.C.SAGBN_A == acp_csDvsCd.getValue() || psp.C.SAGBN_KAHU == acp_csDvsCd.getValue()) {
+    //         if(psp.C.SOSOUNGSANMCD != confirmResult.intgCsNmCd && psp.C.PANGGJSIN != confirmResult.intgCsNmCd && psp.C.GYULJUNGGJSIN != confirmResult.intgCsNmCd) {
+    //             let msg = scutilo.getMsg(pspmsg.PSP.W_1042, pspdoc.userCsNo(confirmResult.csNo)); // 선택하신 서류는 해당 사건(<%s>)으로 제출이 불가능합니다.
+    //             await psp.showMsg(scglblo.MSG.WARN, msg);
+    //             return;
+    //         }
+    //     }
+    // }
+
+    // 송달증명/확정증명/송달및확정증명인 경우
+    if (confirmResult.crtfcsPveIssuYn != "Y" && (psp.C.SDHJ_JM == scwin.dmaDocmt.fstmCondCtt || psp.C.SD_JM == scwin.dmaDocmt.fstmCondCtt || psp.C.HJ_JM == scwin.dmaDocmt.fstmCondCtt )) {
+        // 수동이 가능한 사건구분형태인 경우에만 혼합형 메시지 적용. 그 외에는 자동발급이기 때문에 자동발급 타도록(java에서 수동발급대상 체크하는 로직와 동일해야함)
+        let mixYn = false;
+        if(psp.C.SO_KIND_PCV == sbx_elctnLwstTaskTypCd.getValue() || psp.C.SO_KIND_PKS == sbx_elctnLwstTaskTypCd.getValue() 
+        || psp.C.SO_KIND_PHS == sbx_elctnLwstTaskTypCd.getValue() || psp.C.SO_KIND_PPT == sbx_elctnLwstTaskTypCd.getValue()
+        || psp.C.SO_KIND_PHG == sbx_elctnLwstTaskTypCd.getValue() || psp.C.SO_KIND_PHY == sbx_elctnLwstTaskTypCd.getValue()
+        || psp.C.SO_KIND_PJG == sbx_elctnLwstTaskTypCd.getValue()) {
+            if (psp.C.SAGBN_MU == acp_csDvsCd.getValue() || psp.C.SAGBN_GD == acp_csDvsCd.getValue()
+                    || psp.C.SAGBN_GH == acp_csDvsCd.getValue() || psp.C.SAGBN_GS == acp_csDvsCd.getValue()
+                    || psp.C.SAGBN_JAEMU == acp_csDvsCd.getValue() || psp.C.SAGBN_JAEGD == acp_csDvsCd.getValue()
+                    || psp.C.SAGBN_JAEGH == acp_csDvsCd.getValue() || psp.C.SAGBN_JAEGS == acp_csDvsCd.getValue()
+                    || psp.C.SAGBN_NA == acp_csDvsCd.getValue() || psp.C.SAGBN_JAENA == acp_csDvsCd.getValue()
+                    || psp.C.SAGBN_DA == acp_csDvsCd.getValue() || psp.C.SAGBN_JAEDA == acp_csDvsCd.getValue()
+                    // 차세대추가
+                    || psp.C.SAGBN_NEO == acp_csDvsCd.getValue() || psp.C.SAGBN_KAWHAK == acp_csDvsCd.getValue()
+                    // || psp.C.SAGBN_KAGYOUNG == acp_csDvsCd.getValue()
+                    // || psp.C.SAGBN_JKI == acp_csDvsCd.getValue() || psp.C.SAGBN_A == acp_csDvsCd.getValue() || psp.C.SAGBN_KAHU == acp_csDvsCd.getValue()
+                    // 가사
+                    || psp.C.SAGBN_DDAN == acp_csDvsCd.getValue() || psp.C.SAGBN_DHAB == acp_csDvsCd.getValue()
+                    || psp.C.SAGBN_JAEDDAN == acp_csDvsCd.getValue() || psp.C.SAGBN_JAEDHAB == acp_csDvsCd.getValue()
+                    || psp.C.SAGBN_REU == acp_csDvsCd.getValue() || psp.C.SAGBN_JAEREU == acp_csDvsCd.getValue()
+                    || psp.C.SAGBN_MEU == acp_csDvsCd.getValue() || psp.C.SAGBN_JAEMEU == acp_csDvsCd.getValue()
+                    // 행정
+                    || psp.C.SAGBN_GUDAN == acp_csDvsCd.getValue() || psp.C.SAGBN_GUHAB == acp_csDvsCd.getValue()
+                    || psp.C.SAGBN_SOO == acp_csDvsCd.getValue() || psp.C.SAGBN_CHOO == acp_csDvsCd.getValue()
+                    || psp.C.SAGBN_JAEGUDAN == acp_csDvsCd.getValue() || psp.C.SAGBN_JAEGUHAB == acp_csDvsCd.getValue()
+                    || psp.C.SAGBN_JAESOO == acp_csDvsCd.getValue() || psp.C.SAGBN_JAECHOO == acp_csDvsCd.getValue()
+                    || psp.C.SAGBN_NOO == acp_csDvsCd.getValue() || psp.C.SAGBN_JAENOO == acp_csDvsCd.getValue()
+                    || psp.C.SAGBN_DOO == acp_csDvsCd.getValue() || psp.C.SAGBN_WOO == acp_csDvsCd.getValue()
+                    || psp.C.SAGBN_JAEDOO == acp_csDvsCd.getValue() || psp.C.SAGBN_JAEWOO == acp_csDvsCd.getValue()
+                    // 특허
+                    || psp.C.SAGBN_HU == acp_csDvsCd.getValue() || psp.C.SAGBN_JAEHU == acp_csDvsCd.getValue()
+                    || psp.C.SAGBN_HOO == acp_csDvsCd.getValue() || psp.C.SAGBN_JAEHOO == acp_csDvsCd.getValue()
+                     //형사
+                    || psp.C.SAGBN_HG_GODAN == acp_csDvsCd.getValue() || psp.C.SAGBN_HG_GOHAB == acp_csDvsCd.getValue()
+                    || psp.C.SAGBN_HG_NO == acp_csDvsCd.getValue() || psp.C.SAGBN_CHOGI == acp_csDvsCd.getValue()
+                    || psp.C.SAGBN_KO == acp_csDvsCd.getValue() || psp.C.SAGBN_GOYAG == acp_csDvsCd.getValue()
+                    ) {
+                mixYn = true;
+            }
+            //[26A-PSP-0070]인터넷제증명 수동발급대상 확대(신청, 집행) - 송달증명/확정증명별 수동발급대상 사건구분 확인 추가 
+            if (psp.C.SD_JM == scwin.dmaDocmt.fstmCondCtt && psp.C.CDTL_PVE_ISSU_CS_DVS_CD_SD_JM.indexOf(acp_csDvsCd.getValue()) > -1) {
+                mixYn = true;
+            } else if (psp.C.HJ_JM == scwin.dmaDocmt.fstmCondCtt && psp.C.CDTL_PVE_ISSU_CS_DVS_CD_HJ_JM.indexOf(acp_csDvsCd.getValue()) > -1) {
+                mixYn = true;
+            }
+        }
+
+        // 수동발급이 가능한 서류인 경우
+        if(mixYn) {
+            let msg = "";
+            let rslt = true;
+            // 송달및확정증명
+            if( psp.C.SDHJ_JM == scwin.dmaDocmt.fstmCondCtt ){
+                if(confirmResult.ntznDvs == "DA") {
+                    //일부당사자에 대해 공증이 있는 경우
+                    if(confirmResult.allBtprtIssuPsblYn != "Y") {
+                        msg = scutilo.getMsg(pspmsg.PSP.C_0445,"당사자중 '공증완료된 당사자'의 송달 및 확정증명", "당사자별 "); // 해당 사건의 <%s>을 자동발급할 수 있습니다. <%s> 자동발급으로 신청하시겠습니까?\n('아니오'를 선택시 수동발급신청으로 처리됩니다.)",
+                        rslt = await psp.showConfirm(scglblo.MSG.CONFIRM, msg);
+                    
+                    //전체당사자에 대해 공증이 있는 경우
+                    } else {
+                        msg = scutilo.getMsg(pspmsg.PSP.C_0445,"'당사자별' 송달 및 확정증명", "당사자별 "); // 해당 사건의 <%s>을 자동발급할 수 있습니다. <%s> 자동발급으로 신청하시겠습니까?\n('아니오'를 선택시 수동발급신청으로 처리됩니다.)",
+                        rslt = await psp.showConfirm(scglblo.MSG.CONFIRM, msg);
+                    }
+                } else if(confirmResult.ntznDvs == "SA") {
+                    msg = scutilo.getMsg(pspmsg.PSP.C_0445,"'사건'에 대한 송달 및 확정증명", "사건 "); // 해당 사건의 <%s>을 자동발급할 수 있습니다. <%s> 자동발급으로 신청하시겠습니까?\n('아니오'를 선택시 수동발급신청으로 처리됩니다.)",
+                    rslt = await psp.showConfirm(scglblo.MSG.CONFIRM, msg);
+                    
+                } else {
+                    //사건/당사자 가능하지만 일부 당사자만 가능한 경우
+                    if(confirmResult.allBtprtIssuPsblYn != "Y") {
+                        msg = scutilo.getMsg(pspmsg.PSP.C_0445,"'사건이나 공증완료된 당사자'의 송달 및 확정증명", ""); // 해당 사건의 <%s>을 자동발급할 수 있습니다. <%s> 자동발급으로 신청하시겠습니까?\n('아니오'를 선택시 수동발급신청으로 처리됩니다.)",
+                        rslt = await psp.showConfirm(scglblo.MSG.CONFIRM, msg);
+                    }
+                }
+            // 송달증명
+            } else if (psp.C.SD_JM == scwin.dmaDocmt.fstmCondCtt) {
+                if(confirmResult.ntznDvs == "DA") {
+                    msg = scutilo.getMsg(pspmsg.PSP.C_0445,"'당사자별' 송달증명", "당사자별 "); // 해당 사건의 <%s>을 자동발급할 수 있습니다. <%s> 자동발급으로 신청하시겠습니까?\n('아니오'를 선택시 수동발급신청으로 처리됩니다.)",
+                    rslt = await psp.showConfirm(scglblo.MSG.CONFIRM, msg);
+                } else if(confirmResult.ntznDvs == "SA") {
+                    msg = scutilo.getMsg(pspmsg.PSP.C_0445,"'사건'에 대한 송달증명", "사건 "); // 해당 사건의 <%s>을 자동발급할 수 있습니다. <%s> 자동발급으로 신청하시겠습니까?\n('아니오'를 선택시 수동발급신청으로 처리됩니다.)",
+                    rslt = await psp.showConfirm(scglblo.MSG.CONFIRM, msg);
+                }
+            // 확정증명
+            } else if (psp.C.HJ_JM == scwin.dmaDocmt.fstmCondCtt) {
+                if(confirmResult.ntznDvs == "DA") {
+                    msg = scutilo.getMsg(pspmsg.PSP.C_0445,"'당사자별' 확정증명", "당사자별 "); // 해당 사건의 <%s>을 자동발급할 수 있습니다. <%s> 자동발급으로 신청하시겠습니까?\n('아니오'를 선택시 수동발급신청으로 처리됩니다.)",
+                    rslt = await psp.showConfirm(scglblo.MSG.CONFIRM, msg);
+                } else if(confirmResult.ntznDvs == "SA") {
+                    msg = scutilo.getMsg(pspmsg.PSP.C_0445,"'사건'에 대한 확정증명", "사건 "); // 해당 사건의 <%s>을 자동발급할 수 있습니다. <%s> 자동발급으로 신청하시겠습니까?\n('아니오'를 선택시 수동발급신청으로 처리됩니다.)",
+                    rslt = await psp.showConfirm(scglblo.MSG.CONFIRM, msg);
+                }
+            }
+            if (false == rslt) { // 수동발급으로 진행하려는 경우
+                confirmResult.crtfcsPveIssuYn = "Y";
+            }
+        }
+    }
+
+    // 자동발급인 경우
+    if (confirmResult.crtfcsPveIssuYn != "Y") {
+        postPage = confirmResult.postPage;
+
+        // 나의 사건에 등록해야 할 경우
+        // 집행문 온라인 발급 관련 신청서는 나의사건 등록에서 제외 처리
+        dma_pageParam.set("elpEcdocLclCd", scwin.dmaDocmt.elpEcdocLclCd);
+        dma_pageParam.set("elpEcdocMclCd", scwin.dmaDocmt.elpEcdocMclCd);
+        dma_pageParam.set("ofdocClCd", scwin.dmaDocmt.ofdocClCd);
+        dma_pageParam.set("elpEcdocLstSeq", scwin.dmaDocmt.elpEcdocLstSeq);
+        dma_pageParam.set("ofdocDvsCd", scwin.dmaDocmt.ofdocDvsCd);
+        dma_pageParam.set("docNm", scwin.dmaDocmt.docNm);
+        // 143테이블의 첫번째조건내용 컬럼추가 (확정증명(채권압류및전부명령)-HJJMSAM 구분하기 위함)
+        dma_pageParam.set("fstmCondCtt", scwin.dmaDocmt.fstmCondCtt);
+
+
+        dma_pageParam.set("ecdocPayTrgtYn", scwin.dmaDocmt.ecdocPayTrgtYn);
+        dma_pageParam.set("elctnLwstTaskTypCd", confirmResult.elctnLwstTaskTypCd);
+        dma_pageParam.set("systmCd", confirmResult.systmCd);
+        dma_pageParam.set("jdcpcOfcwkTaskTypCd", confirmResult.jdcpcOfcwkTaskTypCd);
+        dma_pageParam.set("cortCd", confirmResult.cortCd);
+        dma_pageParam.set("csNo", confirmResult.csNo);
+        dma_pageParam.set("ecazDocSrno", scwin.ecazDocSrno);
+        // 종이소송사건의 경우 처리
+        if ((psp.C.JPJB_JHM == scwin.dmaDocmt.ofdocDvsCd || psp.C.SDJM_GJ == scwin.dmaDocmt.ofdocDvsCd || psp.C.IHJB_JHM == scwin.dmaDocmt.ofdocDvsCd) && psp.C.PAPER_SOSONG == confirmResult.lwstDvsCd) {
+            dma_pageParam.set("dlvrplDvsCd", sbx_lwstRltnrTyp.getValue());
+        } else {
+            dma_pageParam.set("dlvrplDvsCd", confirmResult.dlvrplDvsCd);
+        }
+
+        dma_pageParam.set("ntznDvs", confirmResult.ntznDvs);
+
+        if (scwin.ispveIssu) {
+            dma_pageParam.set("pveIssuYn", "Y");
+        }
+        dma_pageParam.set("thrdptSbmsnYn", confirmResult.thrdptSbmsnYn);
+
+        let pageParam = dma_pageParam.getJSON();
+        psp.loadPage(confirmResult.postPage, pageParam);
+
+    } else {
+        
+        //형사일 경우
+        if (psp.C.CRMCS_TASK_TYP_CD_LIST.includes(sbx_elctnLwstTaskTypCd.getValue())) {
+            if(confirmResult.pveSbmsnPrhb == 'Y'){
+                scutilo.showMsg(scglblo.MSG.WARN, scutilo.getMsg(pspmsg.PSP.I_1000));
+                return;
+            }
+        }
+
+        // 종이사건은 나의사건으로 등록이 되지 않은 건이면 수동발급대상 이외에는 발급 불가
+        // 수동발급 진행 confirm 메시지
+        let msg = scutilo.getMsg(pspmsg.PSP.C_0417); // 해당 사건은 아래 참고 조건을 충족하지 않아, 수동발급으로 진행됩니다. 수동발급시에는 인지액이 발생하며, 발급불가 처리 시 납부한 인지액은 환급되지 않습니다. (확정 이후 신청하실 경우, 사건에 따라 자동발급되어 무상교부가 가능한 경우가 있으므로 사건검색을 통하여 확정 여부를 확인하신 후 신청하는 것을 권장합니다.) 수동발급으로 신청하시겠습니까?
+        let msg2 = scutilo.getMsg(pspmsg.PSP.C_0453); //해당 사건은 아래 참고 조건을 충족하지 않아, 수동발급으로 진행됩니다. 수동발급으로 신청하시겠습니까?
+        let rslt = false;
+
+        let elctnLwstTaskTypCd2 = sbx_elctnLwstTaskTypCd.getValue();
+
+        if (psp.C.THRTM_PVE == scwin.pageparam.thrtmCondCtt) { //수동발급만 가능한 경우 메시지 띄우지 않고 바로 작성화면으로 이동
+                                                               //형사 결정정본,결정등본/ 소계속증명원
+            rslt = true;
+        } else {
+            //송달증명/확정증명/송달및확정증명/판결등본/판결정본일 경우 안내 문구 변경 + 추가 2025.10.16 소계속증명원 
+            //[DEFC-0000155357] 2025.12.26 결정정본/결정정본
+            if((elctnLwstTaskTypCd2 == psp.C.PSP_HG || elctnLwstTaskTypCd2 == psp.C.PSP_HB) && (psp.C.SDHJ_JM == scwin.dmaDocmt.fstmCondCtt || psp.C.SD_JM == scwin.dmaDocmt.fstmCondCtt || psp.C.HJ_JM == scwin.dmaDocmt.fstmCondCtt
+                || psp.C.PG_DB == scwin.dmaDocmt.fstmCondCtt || psp.C.PG_JB == scwin.dmaDocmt.fstmCondCtt || psp.C.SOGYESOK_JM == scwin.dmaDocmt.fstmCondCtt
+                || psp.C.GJ_DB == scwin.dmaDocmt.fstmCondCtt || psp.C.GJ_JB == scwin.dmaDocmt.fstmCondCtt)){
+                rslt = await psp.showConfirm(scglblo.MSG.CONFIRM, msg2);
+            }else{
+                rslt = await psp.showConfirm(scglblo.MSG.CONFIRM, msg);
+            }
+            
+        }
+
+        if (true == rslt) {
+
+            dma_pageParam.set("elpEcdocLclCd", scwin.dmaDocmt.elpEcdocLclCd);
+            dma_pageParam.set("elpEcdocMclCd", scwin.dmaDocmt.elpEcdocMclCd);
+            dma_pageParam.set("ofdocClCd", scwin.dmaDocmt.ofdocClCd);
+            dma_pageParam.set("elpEcdocLstSeq", scwin.dmaDocmt.elpEcdocLstSeq);
+            dma_pageParam.set("ofdocDvsCd", scwin.dmaDocmt.ofdocDvsCd);
+            dma_pageParam.set("docNm", scwin.dmaDocmt.docNm);
+            // 143테이블의 첫번째조건내용 컬럼추가 (확정증명(채권압류및전부명령)-HJJMSAM 구분하기 위함)
+            dma_pageParam.set("fstmCondCtt", scwin.dmaDocmt.fstmCondCtt);
+
+
+            dma_pageParam.set("ecdocPayTrgtYn", scwin.dmaDocmt.ecdocPayTrgtYn);
+            dma_pageParam.set("elctnLwstTaskTypCd", confirmResult.elctnLwstTaskTypCd);
+            dma_pageParam.set("cortCd", sbx_cortCd.getValue());
+            dma_pageParam.set("csNo", pspcase.convCsNo14(sbx_csYear.getValue(), acp_csDvsCd.getValue(), ibx_csSerial.getValue()));
+            dma_pageParam.set("ecazDocSrno", scwin.ecazDocSrno);
+            dma_pageParam.set("ntznDvs", "SU"); // 임의로 셋팅함(수동발급)
+            dma_pageParam.set("pveIssuYn", "Y"); // 수동발급 여부
+            // 종이소송일경우 확인 결과에서 넘겨준 소송관계인 정보 설정
+            if (psp.C.PAPER_SOSONG == confirmResult.lwstDvsCd) {
+                dma_pageParam.set("dlvrplDvsCd", confirmResult.dlvrplDvsCd);
+            }
+            else {
+                dma_pageParam.set("dlvrplDvsCd", scwin.dlvrplDvsCd);
+            }
+            dma_pageParam.set("thrdptSbmsnYn", confirmResult.thrdptSbmsnYn); // 제3자제출여부
+
+            let pageParam = dma_pageParam.getJSON();
+            psp.loadPage(confirmResult.postPage, pageParam);
+        }
+        else {
+            return;
+        }
+    }
+};
+
+
+/**
+* <pre>
+* 취소선택
+* </pre>
+* ============= ============ ==========================
+*  Date          Author       Description
+* ============= ============ ==========================
+*  2023.09.10.   황은관        [NELS]최초 생성
+* ============= ============ ==========================
+*/
+scwin.fnCancel = function () {
+    if (scwin.pageparam.m != undefined && scwin.pageparam.m != "") {
+        psp.loadPage(scwin.pageparam.m, scwin.pageparam); // 이전화면으로 이동
+    } else {
+        window.history.back();
+    }
+};
+
+
+/**
+* <pre>
+* 사건구분 가나다 정렬 체크박스 클릭처리
+* </pre>
+* ============= ============ ==========================
+*  Date          Author       Description
+* ============= ============ ==========================
+*  2023.08.31.   황은관        [NELS]최초 생성
+* ============= ============ ==========================
+*/
+scwin.cbx_sort_onchange = function () {
+    if (cbx_sort.getValue() == "1") { // 체크시
+        dlt_csDvsCd.sort('label', 0);
+    } else {
+        dlt_csDvsCd.clearSort();
+    }
+};
+
+/**
+ * <pre>
+ * 시스템코드 설정에 따른 법원명 변경
+ * </pre>
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.08.31.   황은관        [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.fnSelCortComCdByLwstTaskTyp = function () {
+    // 법원셋팅
+    pspscrn.selMyCortCdLst(dlt_cortCd, sbx_elctnLwstTaskTypCd.getValue(), 'PSPA2HM01', '123', false, 'N'); // 법원셋팅(123심 모두)
+    // 사건구분 셋팅
+    scwin.fnSetCsDvsCd();
+    // 안내문구설정
+    scwin.hgTextList();
+    
+};
+
+/**
+ * <pre>
+ * 제증명 사건확인의 사건구분 설정
+ * </pre>
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.08.31.              [NELS]최초 생성
+ *  2025.05.12.              [CELS]소계속 증명원 사건구분 추가
+ *  2025.10.02.              [CELS][#제증명신청] DEFC-0000007796 : 박현정 계장 요청
+ *  2025.12.08.              [CELS] 보호 - 동처집, 동처, 동커, 동터, 처, 커, 터, 처집 제거 
+ *  2026.05.28.              [26A-PSP-0070]인터넷제증명 수동발급대상 확대(신청, 집행)
+ * ============= ============ ==========================
+ */
+scwin.fnSetCsDvsCd = function () {
+    pspscrn.selCsDvsByLwstTypCortCd2(dlt_csDvsCd, sbx_elctnLwstTaskTypCd.getValue(), sbx_cortCd.getValue(), scwin.dmaDocmt.ofdocDvsCd, "", "");
+    
+    if (scwin.isPaprCs) {
+        scwin.isPaprCs = false;  //초기화
+        scwin.fnChangeInfo("H");
+    }
+    
+    if (psp.C.HJJMSAM == scwin.dmaDocmt.fstmCondCtt) {
+        dlt_csDvsCd.removeAll();
+        pspscrn.autoCompleteInsertData(dlt_csDvsCd, [psp.C.SAGBN_TACHAE, "타채"]);
+
+        sbx_lwstRltnrTyp.removeAll();
+        sbx_lwstRltnrTyp.addItem(psp.C.SAMCHEOMUJA, "제3채무자");
+        sbx_lwstRltnrTyp.setValue(0);
+        // 송달증명(경정결정), 집행문(정본포함), 결정정본, 결정등본, 집행문수통부여신청(정본포함), 집행문재도부여신청(정본포함)
+    } else if (psp.C.JPJB_JHM == scwin.dmaDocmt.fstmCondCtt || psp.C.SDJM_GJ == scwin.dmaDocmt.fstmCondCtt
+        || psp.C.GJ_JB == scwin.dmaDocmt.fstmCondCtt || psp.C.GJ_DB == scwin.dmaDocmt.fstmCondCtt
+        || psp.C.JHM_ST == scwin.dmaDocmt.fstmCondCtt || psp.C.JHM_JD == scwin.dmaDocmt.fstmCondCtt) {
+        // 소송비용액확정결정 사건구분 추가
+        if (psp.C.PSP_CV == sbx_elctnLwstTaskTypCd.getValue()) {
+            pspscrn.autoCompleteInsertData(dlt_csDvsCd, [psp.C.SAGBN_KAWHAK, "카확"]);
+            // if (psp.C.SDJM_GJ == scwin.dmaDocmt.fstmCondCtt || psp.C.GJ_JB == scwin.dmaDocmt.fstmCondCtt || psp.C.GJ_DB == scwin.dmaDocmt.fstmCondCtt){
+            //     pspscrn.autoCompleteInsertData(dlt_csDvsCd, [psp.C.SAGBN_KAGYOUNG, "카경"]);
+            // }
+            //[26A-PSP-0070]인터넷제증명 수동발급대상 확대(신청, 집행)
+            //민사 - 송달증명(경정결정) : (071)카합,(072)카단, 결정정본, 결정등본 : (071)카합,(072)카단,(073)카담 
+            if (psp.C.SDJM_GJ == scwin.dmaDocmt.fstmCondCtt ){
+                pspscrn.autoCompleteInsertData(dlt_csDvsCd, [psp.C.SAGBN_KAHAB, "카합"]);
+                pspscrn.autoCompleteInsertData(dlt_csDvsCd, [psp.C.SAGBN_KADAN, "카단"]);
+            } else if (psp.C.GJ_JB == scwin.dmaDocmt.fstmCondCtt || psp.C.GJ_DB == scwin.dmaDocmt.fstmCondCtt){
+                pspscrn.autoCompleteInsertData(dlt_csDvsCd, [psp.C.SAGBN_KAHAB, "카합"]);
+                pspscrn.autoCompleteInsertData(dlt_csDvsCd, [psp.C.SAGBN_KADAN, "카단"]);
+                pspscrn.autoCompleteInsertData(dlt_csDvsCd, [psp.C.SAGBN_KADAM, "카담"]);
+            }
+        } 
+         else if (psp.C.PSP_KS == sbx_elctnLwstTaskTypCd.getValue()) {
+            //[26A-PSP-0070]인터넷제증명 수동발급대상 확대(신청, 집행) 
+            //가사 - 송달증명(경정결정), 결정정본, 결정등본 : (178)즈합, (177)즈단 
+            if (psp.C.SDJM_GJ == scwin.dmaDocmt.fstmCondCtt || psp.C.GJ_JB == scwin.dmaDocmt.fstmCondCtt || psp.C.GJ_DB == scwin.dmaDocmt.fstmCondCtt){
+                pspscrn.autoCompleteInsertData(dlt_csDvsCd, [psp.C.SAGBN_JHAB, "즈합"]);
+                pspscrn.autoCompleteInsertData(dlt_csDvsCd, [psp.C.SAGBN_JDAN, "즈단"]);
+            }
+        //     pspscrn.autoCompleteInsertData(dlt_csDvsCd, [psp.C.SAGBN_JKI, "즈기"]);
+        } 
+        //else if (psp.C.PSP_HS == sbx_elctnLwstTaskTypCd.getValue()) {
+        //     pspscrn.autoCompleteInsertData(dlt_csDvsCd, [psp.C.SAGBN_A, "아"]);
+        // } else if (psp.C.PSP_PT == sbx_elctnLwstTaskTypCd.getValue()) {
+        //     pspscrn.autoCompleteInsertData(dlt_csDvsCd, [psp.C.SAGBN_KAHU, "카허"]);
+        // }
+
+        //[26A-PSP-0070]인터넷제증명 수동발급대상 확대(신청, 집행)
+        //민사집행 - 결정정본, 결정등본 : (200)타채, (300)타인  / 송달증명(결정경정) : (200)타채, (300)타인 /  집행문(정본포함) : (300)타인
+        else if (psp.C.PSP_JG == sbx_elctnLwstTaskTypCd.getValue()) {
+             if(psp.C.GJ_JB == scwin.dmaDocmt.fstmCondCtt || psp.C.GJ_DB == scwin.dmaDocmt.fstmCondCtt) {
+                 dlt_csDvsCd.removeAll();
+                 pspscrn.autoCompleteInsertData(dlt_csDvsCd, [psp.C.SAGBN_TACHAE, "타채"]);
+                 pspscrn.autoCompleteInsertData(dlt_csDvsCd, [psp.C.SAGBN_TAIN, "타인"]);
+             } else if(psp.C.SDJM_GJ == scwin.dmaDocmt.fstmCondCtt ) {
+                 dlt_csDvsCd.removeAll();
+                 pspscrn.autoCompleteInsertData(dlt_csDvsCd, [psp.C.SAGBN_TACHAE, "타채"]);
+                 pspscrn.autoCompleteInsertData(dlt_csDvsCd, [psp.C.SAGBN_TAIN, "타인"]);
+             } else if(psp.C.JPJB_JHM == scwin.dmaDocmt.fstmCondCtt ) {
+                 dlt_csDvsCd.removeAll();
+                 pspscrn.autoCompleteInsertData(dlt_csDvsCd, [psp.C.SAGBN_TAIN, "타인"]);
+             }
+         }
+        
+    // 사용증명
+    } else if (psp.C.SY_JM == scwin.dmaDocmt.fstmCondCtt) {
+        dlt_csDvsCd.removeAll();
+        pspscrn.autoCompleteInsertData(dlt_csDvsCd, [psp.C.SAGBN_TAGYUNG, "타경"]);
+        pspscrn.autoCompleteInsertData(dlt_csDvsCd, [psp.C.SAGBN_TAGI, "타기"]);
+        pspscrn.autoCompleteInsertData(dlt_csDvsCd, [psp.C.SAGBN_TACHAE, "타채"]);
+        pspscrn.autoCompleteInsertData(dlt_csDvsCd, [psp.C.SAGBN_TAIN, "타인"]);
+        pspscrn.autoCompleteInsertData(dlt_csDvsCd, [psp.C.SAGBN_TABAE, "타배"]);
+    }
+    // 이행권고결정정본(수통,재도), 이행권고결정등본
+    else if (psp.C.IHJB_JHM == scwin.dmaDocmt.fstmCondCtt || psp.C.IHDB_JHM == scwin.dmaDocmt.fstmCondCtt) {
+        dlt_csDvsCd.removeAll();
+        pspscrn.autoCompleteInsertData(dlt_csDvsCd, [psp.C.SAGBN_GS, "가소"]);
+    }
+    // 조서정본, 조서등본
+    // else if (psp.C.JS_JB == scwin.dmaDocmt.fstmCondCtt || psp.C.JS_DB == scwin.dmaDocmt.fstmCondCtt) {
+    //     if (psp.C.PSP_CV == sbx_elctnLwstTaskTypCd.getValue() && sbx_cortCd.getValue() != psp.C.DABUB) {
+    //         pspscrn.autoCompleteInsertData(dlt_csDvsCd, [psp.C.SAGBN_JA, "자"]);
+    //     }
+    // }
+    // 배당표등본
+    else if (psp.C.BDP_DB == scwin.dmaDocmt.fstmCondCtt) {
+        dlt_csDvsCd.removeAll();
+        pspscrn.autoCompleteInsertData(dlt_csDvsCd, [psp.C.SAGBN_TAGYUNG, "타경"]);
+        pspscrn.autoCompleteInsertData(dlt_csDvsCd, [psp.C.SAGBN_TABAE, "타배"]);
+    }
+    // 변제수행납입증명원
+    else if (psp.C.BJSHNI_JM == scwin.dmaDocmt.fstmCondCtt) {
+        dlt_csDvsCd.removeAll();
+        pspscrn.autoCompleteInsertData(dlt_csDvsCd, [psp.C.SAGBN_GAEHOI, "개회"]);
+    }
+    // 소계속증명원
+    else if (psp.C.SOGYESOK_JM == scwin.dmaDocmt.fstmCondCtt) {
+        dlt_csDvsCd.removeAll();
+        pspscrn.autoCompleteInsertData(dlt_csDvsCd, [psp.C.SAGBN_HG_GODAN, "고단"]);
+        pspscrn.autoCompleteInsertData(dlt_csDvsCd, [psp.C.SAGBN_HG_GOHAB, "고합"]);
+        pspscrn.autoCompleteInsertData(dlt_csDvsCd, [psp.C.SAGBN_HG_NO, "노"]);
+    }
+    // 송달증명
+    // else if (psp.C.SD_JM == scwin.dmaDocmt.fstmCondCtt && psp.C.PSP_CV == sbx_elctnLwstTaskTypCd.getValue()) {
+    //     pspscrn.autoCompleteDeleteItemValue(dlt_csDvsCd, psp.C.SAGBN_KAGYOUNG);     // 카경
+    //     pspscrn.autoCompleteDeleteItemValue(dlt_csDvsCd, psp.C.SAGBN_JAEKAGYOUNG);  // 재카경
+    // }
+
+    // - 집행문(정본포함) : 초도/재도/수통,
+    // - 판결 정/등본, 결정 정/등본, 조서 정/등본
+    // 의 제증명 발급신청시 가사사건의 사건범위 중 가사비송류 사건을 모두 삭제("느단/느합/후감/후개/후기/재느단/재느합)
+
+    if(psp.C.PSP_KS == sbx_elctnLwstTaskTypCd.getValue()){
+        if(psp.C.JPJB_JHM == scwin.dmaDocmt.fstmCondCtt || psp.C.JHM_ST == scwin.dmaDocmt.fstmCondCtt || psp.C.JHM_JD == scwin.dmaDocmt.fstmCondCtt
+        || psp.C.PG_JB == scwin.dmaDocmt.fstmCondCtt || psp.C.PG_DB == scwin.dmaDocmt.fstmCondCtt
+        || psp.C.GJ_JB == scwin.dmaDocmt.fstmCondCtt || psp.C.GJ_DB == scwin.dmaDocmt.fstmCondCtt
+        || psp.C.JS_JB == scwin.dmaDocmt.fstmCondCtt || psp.C.JS_DB == scwin.dmaDocmt.fstmCondCtt
+        ){
+            pspscrn.autoCompleteDeleteItemValue(dlt_csDvsCd, psp.C.SAGBN_NEUDAN);  // 느단
+            pspscrn.autoCompleteDeleteItemValue(dlt_csDvsCd, psp.C.SAGBN_NEUHAP);  // 느합
+            pspscrn.autoCompleteDeleteItemValue(dlt_csDvsCd, psp.C.SAGBN_HOOGAM);  // 후감
+            pspscrn.autoCompleteDeleteItemValue(dlt_csDvsCd, psp.C.SAGBN_HOOGAE);  // 후개
+            pspscrn.autoCompleteDeleteItemValue(dlt_csDvsCd, psp.C.SAGBN_HOOGI);  // 후기
+            pspscrn.autoCompleteDeleteItemValue(dlt_csDvsCd, psp.C.SAGBN_JAENEUDAN);  // 재느단
+            pspscrn.autoCompleteDeleteItemValue(dlt_csDvsCd, psp.C.SAGBN_JAENEUHAP);  // 재느합
+        }
+    }
+
+    // [#제증명신청] DEFC-0000007796 : 박현정 계장 요청
+    // 사건번호 입력 콤보에 가능한 사건구분만
+    if( psp.C.PSP_HG === sbx_elctnLwstTaskTypCd.getValue()) {
+        scwin.setPHG_sano();
+    }
+
+    // 소송관계인유형 당사자/대리인만 나오도록 처리
+    if (psp.C.HJJMSAM != scwin.dmaDocmt.fstmCondCtt) {
+        scwin.fnSetLwstRltnrTyp();
+    }
+
+    //[DEFC-0000153949] 2025.12.08 보호 - 동처집, 동처, 동커, 동터, 처, 커, 터, 처집 제거
+    if (psp.C.PSP_HB == sbx_elctnLwstTaskTypCd.getValue()){
+        pspscrn.autoCompleteDeleteItemValue(dlt_csDvsCd, "504");  // 동처집
+        pspscrn.autoCompleteDeleteItemValue(dlt_csDvsCd, "501");  // 동처
+        pspscrn.autoCompleteDeleteItemValue(dlt_csDvsCd, "502");  // 동커
+        pspscrn.autoCompleteDeleteItemValue(dlt_csDvsCd, "503");  // 동터
+        pspscrn.autoCompleteDeleteItemValue(dlt_csDvsCd, "436");  // 처
+        pspscrn.autoCompleteDeleteItemValue(dlt_csDvsCd, "437");  // 커
+        pspscrn.autoCompleteDeleteItemValue(dlt_csDvsCd, "438");  // 터
+        pspscrn.autoCompleteDeleteItemValue(dlt_csDvsCd, "439");  // 처집
+        
+    }
+    
+    //[26A-PSP-0070]인터넷제증명 수동발급대상 확대(신청, 집행) - 대법원인 경우 신청 단독사건구분 제외
+    if(pspdoc.isScort(sbx_cortCd.getValue())){
+        pspscrn.autoCompleteDeleteItemValue(dlt_csDvsCd, psp.C.SAGBN_KADAN);
+        pspscrn.autoCompleteDeleteItemValue(dlt_csDvsCd, psp.C.SAGBN_JDAN);
+    }
+};
+
+/**
+ * <pre>
+ * 추가정보 입력창 Show or Hide
+ * </pre>
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.08.31.   황은관        [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.fnChangeInfo = function (op) {
+    if (op == "S") {
+        grp_lwstRltnrTyp.show();
+        grp_certTyp.show();
+        grp_btPrtNm.show();
+        grp_rno.show();
+    } else {
+        grp_lwstRltnrTyp.hide();
+        grp_certTyp.hide();
+        grp_btPrtNm.hide();
+        grp_rno.hide();
+
+        ibx_rno.setValue(scwin.rrno3);
+        ibx_rno.setDisabled(true);
+    }
+};
+
+/**
+ * <pre>
+ * 소송관계인유형 콤보박스 세팅
+ * </pre>
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.09.01.   황은관        [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.fnSetLwstRltnrTyp = function () {
+    sccdo.loadIntgCdLst(scglblo.SYSTM.PSP + scglblo.DELIMITER.HYPHEN + "LWST_RLTNR_TYP_CD");
+    sccdo.setSystm(scglblo.SYSTM.PSP);
+    sccdo.bindIntgCdLst('sbx_lwstRltnrTyp', 'LWST_RLTNR_TYP_CD').setColumnFilter({
+        type: 'func', colIndex: scglblo.CMPNT_ITEMSET.SCCDO.value, condition: 'and',
+        key: function (cellData) {
+            if (cellData.indexOf(psp.C.LWSTRLTNR_DANGSA) > -1) { // 당사자
+                return true;
+            } else if (cellData.indexOf(psp.C.LWSTRLTNR_DAERI) > -1) { // 대리인
+                return true;
+            }
+            return false;   //return이 true인 경우 적용하고 false인 경우 skip한다.
+        }
+    });
+};
+
+
+/**
+ * <pre>
+ * 사용자 정보 조회 및 셋팅
+ * </pre>
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.09.04.   황은관        [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.fnUserInfo = function () {
+    com.executeSubmission(sbm_selectUserInf);
+}
+
+/**
+ * <pre>
+ *  종이사건 여부에따른 화면처리
+ * </pre>
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.09.04.   황은관        [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.fnViewPaprCs = function () {
+    if (scwin.isPaprCs) {
+        scwin.isPaprCs = false;  //초기화
+        fnChangeInfo("H");
+    }
+}
+
+/**
+ * <pre>
+ *  인증구분 변경에따른 화면처리
+ * </pre>
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.09.04.   황은관        [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.fnViewCertTyp = function () {
+    if (psp.C.SEL_OPT1 == sbx_certTyp.getValue()) {
+        ibx_rno.setValue(scwin.rrno3);
+        ibx_rno.setDisabled(true);
+        ibx_btprtNm.setDisabled(true);
+    } else {
+        ibx_rno.setValue("")
+        ibx_rno.setDisabled(false);
+    }
+    var certTyp = sbx_certTyp.getText();
+    spn_rno.setLabel(certTyp.substr(0, certTyp.length - 4) + " <br/>" + certTyp.substr(certTyp.length - 4));
+}
+
+/**
+ * <pre>
+ * 사건확인 전 유효성 검증
+ * </pre>
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.05.30.   황은관        [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.validate = function () {
+    var formId = "grp_csIdntyBas"; //validation할 그룹(폼) 영역
+    var errInf = psp.validate(formId); //{ "errMsg":null, "errObj":null }; //검증시 오류가 있을 경우, [메시지, 대상객체]를 설정하여 반환
+    var errMsg = null == errInf ? null : errInf.errMsg;
+    if (scutilo.isNotEmpty(errMsg)) {
+        scutilo.showMsg(scglblo.MSG.ERROR, errMsg,
+            function () {
+                errInf.errObj.focus();
+                return false; // 검증 실패
+            }
+        );
+    } else {
+        return true; // 검증 성공
+    }
+
+}
+
+/**
+ * <pre>
+ * PageParam으로 넘어온 변수 셋팅
+ * </pre>
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.08.31.   황은관        [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.setDocmt = function () {
+    //서류기본정보 생성
+    var objs = pspdoc.init_doc_objs({ "initData": scwin.pageparam }, null);
+    com.executeSubmission(objs["sbm"]);
+    scwin.dmaDocmt = dma_docmt.getJSON();
+
+    // 이전 화면에서 넘어온 변수
+    scwin.calnScrnId = psputils.toString(scwin.calnScrnId);    // 호출화면ID
+    scwin.ecazDocSrno = psputils.toString(scwin.ecazDocSrno);  // 결재문서일련번호
+}
+
+/**
+ * 사용자조회(sbm_selectUserInf) 성공 이벤트
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.09.04.   황은관        [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.sbm_selectUserInf_submitdone = function (e) {
+    var resptxtobj = JSON.parse(e.responseText);
+    var dataobj = resptxtobj.data;
+    var userInf = dataobj.scResult;
+    if (null != userInf) {
+        scwin.userNm = userInf.userNm;
+        scwin.rrno3 = userInf.rrno3;
+        scwin.enrrno = userInf.enrrno;
+        ibx_btprtNm.setValue(userInf.userNm);
+        ibx_rno.setValue(scwin.rrno3);
+        ibx_btprtNm.setDisabled(true);
+        ibx_rno.setDisabled(true);
+    }
+};
+
+
+/**
+ * 사건확인_법무사(sbm_excuteCsIdntyCrtfcsByCjs_submitdone) 성공 이벤트
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.09.10.              [NELS]최초 생성
+ *  2026.05.28.              [26A-PSP-0070]인터넷제증명 수동발급대상 확대(신청, 집행)
+ * ============= ============ ==========================
+ */
+scwin.sbm_excuteCsIdntyCrtfcsByCjs_submitdone = async function (e) {
+    var resptxtobj = JSON.parse(e.responseText);
+    var dataobj = resptxtobj.data;
+    var confirmResult = dataobj.scSbmsnInf;
+    if (null == confirmResult) {
+        return;
+    }
+
+    //  송달증명의 가사(즈기), 행정(아),특허(카허) + 사건명부호(310, 판결경정/311, 결정경정)인 경우 [경정결정에 대한 송달증명은 "송달증명(경정결정)"으로 신청가능합니다.]로 알림 팝업을 설정
+    if (psp.C.SD_JM == scwin.dmaDocmt.fstmCondCtt && (psp.C.SAGBN_JKI == acp_csDvsCd.getValue() || psp.C.SAGBN_A == acp_csDvsCd.getValue() || psp.C.SAGBN_KAHU == acp_csDvsCd.getValue())) {
+        if(psp.C.PANGGJSIN == confirmResult.intgCsNmCd || psp.C.GYULJUNGGJSIN == confirmResult.intgCsNmCd){
+            let msg = scutilo.getMsg(pspmsg.PSP.W_1044); // 경정결정에 대한 송달증명은 "송달증명(경정결정)"으로 신청가능합니다.
+            await psp.showMsg(scglblo.MSG.WARN, msg);
+            return;
+        }
+    }
+    
+    // 집행문류 & 즈기,아,카허 인 경우 소송비용액확정신청서(301)이 아니면 제출불가
+    // 집행문류 : 집행문(정본포함) , 집행문수통부여신청(정본포함), 집행문재도부여신청(정본포함)
+    if (psp.C.JPJB_JHM == scwin.dmaDocmt.fstmCondCtt || psp.C.JHM_ST == scwin.dmaDocmt.fstmCondCtt || psp.C.JHM_JD == scwin.dmaDocmt.fstmCondCtt ) {
+        if (psp.C.SAGBN_JKI == acp_csDvsCd.getValue() || psp.C.SAGBN_A == acp_csDvsCd.getValue() || psp.C.SAGBN_KAHU == acp_csDvsCd.getValue()) {
+            if(psp.C.SOSOUNGSANMCD != confirmResult.intgCsNmCd ){
+                let msg = scutilo.getMsg(pspmsg.PSP.W_1042, pspdoc.userCsNo(confirmResult.csNo)); // 선택하신 서류는 해당 사건(<%s>)으로 제출이 불가능합니다.
+                await psp.showMsg(scglblo.MSG.WARN, msg);
+                return;
+            }
+        }
+    }
+
+    // 결정 정/등본 & 즈기,아,카허  & '301', '310', '311'이 아니면 제출불가
+    if (psp.C.GJ_JB == scwin.dmaDocmt.fstmCondCtt || psp.C.GJ_DB == scwin.dmaDocmt.fstmCondCtt) {
+        if (psp.C.SAGBN_JKI == acp_csDvsCd.getValue() || psp.C.SAGBN_A == acp_csDvsCd.getValue() || psp.C.SAGBN_KAHU == acp_csDvsCd.getValue()) {
+            if(psp.C.SOSOUNGSANMCD != confirmResult.intgCsNmCd && psp.C.PANGGJSIN != confirmResult.intgCsNmCd && psp.C.GYULJUNGGJSIN != confirmResult.intgCsNmCd) {
+                let msg = scutilo.getMsg(pspmsg.PSP.W_1042, pspdoc.userCsNo(confirmResult.csNo)); // 선택하신 서류는 해당 사건(<%s>)으로 제출이 불가능합니다.
+                await psp.showMsg(scglblo.MSG.WARN, msg);
+                return;
+            }
+        }
+    }
+
+
+    // 송달증명/확정증명/송달및확정증명 인경우 & 즈기,아,카허,재즈기,재아 인 경우 소송비용액확정신청서(301)이 아니면 제출불가
+    if (psp.C.SD_JM == scwin.dmaDocmt.fstmCondCtt || psp.C.HJ_JM == scwin.dmaDocmt.fstmCondCtt || psp.C.SDHJ_JM == scwin.dmaDocmt.fstmCondCtt ) {
+        if (psp.C.SAGBN_JKI == acp_csDvsCd.getValue() || psp.C.SAGBN_A == acp_csDvsCd.getValue() || psp.C.SAGBN_KAHU == acp_csDvsCd.getValue()
+            || psp.C.SAGBN_JAEJKI == acp_csDvsCd.getValue() || psp.C.SAGBN_JAEA == acp_csDvsCd.getValue()) {
+            if(psp.C.SOSOUNGSANMCD != confirmResult.intgCsNmCd ){
+                let msg = scutilo.getMsg(pspmsg.PSP.W_1042, pspdoc.userCsNo(confirmResult.csNo)); // 선택하신 서류는 해당 사건(<%s>)으로 제출이 불가능합니다.
+                await psp.showMsg(scglblo.MSG.WARN, msg);
+                return;
+            }
+        }
+    }
+
+    // 송달증명(결정경정)인 경우 & 즈기,아,카허  & '310', '311'이 아니면 제출불가
+    if (psp.C.SDJM_GJ == scwin.dmaDocmt.fstmCondCtt ) {
+        if (psp.C.SAGBN_JKI == acp_csDvsCd.getValue() || psp.C.SAGBN_A == acp_csDvsCd.getValue() || psp.C.SAGBN_KAHU == acp_csDvsCd.getValue()) {
+            if( psp.C.PANGGJSIN != confirmResult.intgCsNmCd && psp.C.GYULJUNGGJSIN != confirmResult.intgCsNmCd) {
+                let msg = scutilo.getMsg(pspmsg.PSP.W_1042, pspdoc.userCsNo(confirmResult.csNo)); // 선택하신 서류는 해당 사건(<%s>)으로 제출이 불가능합니다.
+                await psp.showMsg(scglblo.MSG.WARN, msg);
+                return;
+            }
+        }
+    }
+
+    // 송달증명/확정증명/송달및확정증명인 경우
+    //[26A-PSP-0070]인터넷제증명 수동발급대상 확대(신청, 집행) - 신청(카단,카합,카담,즈단,즈합), 집행(타채,타인) 사건구분 추가
+    if (confirmResult.crtfcsPveIssuYn != "Y" && (psp.C.SDHJ_JM == scwin.dmaDocmt.fstmCondCtt || psp.C.SD_JM == scwin.dmaDocmt.fstmCondCtt || psp.C.HJ_JM == scwin.dmaDocmt.fstmCondCtt )) {
+        // 수동이 가능한 사건구분형태인 경우에만 혼합형 메시지 적용. 그 외에는 자동발급이기 때문에 자동발급 타도록(java에서 수동발급대상 체크하는 로직와 동일해야함)
+        if(psp.C.SO_KIND_PCV == sbx_elctnLwstTaskTypCd.getValue() || psp.C.SO_KIND_PKS == sbx_elctnLwstTaskTypCd.getValue() 
+        || psp.C.SO_KIND_PHS == sbx_elctnLwstTaskTypCd.getValue() || psp.C.SO_KIND_PPT == sbx_elctnLwstTaskTypCd.getValue()
+        || psp.C.SO_KIND_PHG == sbx_elctnLwstTaskTypCd.getValue() || psp.C.SO_KIND_PHY == sbx_elctnLwstTaskTypCd.getValue()
+        || psp.C.SO_KIND_PJG == sbx_elctnLwstTaskTypCd.getValue()) {
+            //업무유형이 민가행특일 경우 정의한 사건구분이 아닌경우 발급불가
+            if (!(psp.C.SAGBN_MU == acp_csDvsCd.getValue() || psp.C.SAGBN_GD == acp_csDvsCd.getValue()
+                    || psp.C.SAGBN_GH == acp_csDvsCd.getValue() || psp.C.SAGBN_GS == acp_csDvsCd.getValue()
+                    || psp.C.SAGBN_JAEMU == acp_csDvsCd.getValue() || psp.C.SAGBN_JAEGD == acp_csDvsCd.getValue()
+                    || psp.C.SAGBN_JAEGH == acp_csDvsCd.getValue() || psp.C.SAGBN_JAEGS == acp_csDvsCd.getValue()
+                    || psp.C.SAGBN_NA == acp_csDvsCd.getValue() || psp.C.SAGBN_JAENA == acp_csDvsCd.getValue()
+                    || psp.C.SAGBN_DA == acp_csDvsCd.getValue() || psp.C.SAGBN_JAEDA == acp_csDvsCd.getValue()
+                    // 차세대추가
+                    || psp.C.SAGBN_NEO == acp_csDvsCd.getValue() || psp.C.SAGBN_KAWHAK == acp_csDvsCd.getValue()
+                    //|| psp.C.SAGBN_KAGYOUNG == acp_csDvsCd.getValue()
+                    //|| psp.C.SAGBN_JKI == acp_csDvsCd.getValue() || psp.C.SAGBN_A == acp_csDvsCd.getValue() || psp.C.SAGBN_KAHU == acp_csDvsCd.getValue()
+                    // 가사
+                    || psp.C.SAGBN_DDAN == acp_csDvsCd.getValue() || psp.C.SAGBN_DHAB == acp_csDvsCd.getValue()
+                    || psp.C.SAGBN_JAEDDAN == acp_csDvsCd.getValue() || psp.C.SAGBN_JAEDHAB == acp_csDvsCd.getValue()
+                    || psp.C.SAGBN_REU == acp_csDvsCd.getValue() || psp.C.SAGBN_JAEREU == acp_csDvsCd.getValue()
+                    || psp.C.SAGBN_MEU == acp_csDvsCd.getValue() || psp.C.SAGBN_JAEMEU == acp_csDvsCd.getValue()
+                    // 행정
+                    || psp.C.SAGBN_GUDAN == acp_csDvsCd.getValue() || psp.C.SAGBN_GUHAB == acp_csDvsCd.getValue()
+                    || psp.C.SAGBN_SOO == acp_csDvsCd.getValue() || psp.C.SAGBN_CHOO == acp_csDvsCd.getValue()
+                    || psp.C.SAGBN_JAEGUDAN == acp_csDvsCd.getValue() || psp.C.SAGBN_JAEGUHAB == acp_csDvsCd.getValue()
+                    || psp.C.SAGBN_JAESOO == acp_csDvsCd.getValue() || psp.C.SAGBN_JAECHOO == acp_csDvsCd.getValue()
+                    || psp.C.SAGBN_NOO == acp_csDvsCd.getValue() || psp.C.SAGBN_JAENOO == acp_csDvsCd.getValue()
+                    || psp.C.SAGBN_DOO == acp_csDvsCd.getValue() || psp.C.SAGBN_WOO == acp_csDvsCd.getValue()
+                    || psp.C.SAGBN_JAEDOO == acp_csDvsCd.getValue() || psp.C.SAGBN_JAEWOO == acp_csDvsCd.getValue()
+                    // 특허
+                    || psp.C.SAGBN_HU == acp_csDvsCd.getValue() || psp.C.SAGBN_JAEHU == acp_csDvsCd.getValue()
+                    || psp.C.SAGBN_HOO == acp_csDvsCd.getValue() || psp.C.SAGBN_JAEHOO == acp_csDvsCd.getValue()
+                    //형사
+                    || psp.C.SAGBN_HG_GODAN == acp_csDvsCd.getValue() || psp.C.SAGBN_HG_GOHAB == acp_csDvsCd.getValue()
+                    || psp.C.SAGBN_HG_NO == acp_csDvsCd.getValue() || psp.C.SAGBN_CHOGI == acp_csDvsCd.getValue()
+                    || psp.C.SAGBN_KO == acp_csDvsCd.getValue() || psp.C.SAGBN_GOYAG == acp_csDvsCd.getValue()
+                    //신청
+                     || psp.C.SAGBN_KADAM == acp_csDvsCd.getValue() 
+                    || psp.C.SAGBN_KAHAB == acp_csDvsCd.getValue() || psp.C.SAGBN_KADAN == acp_csDvsCd.getValue()
+                    || psp.C.SAGBN_JHAB == acp_csDvsCd.getValue() || psp.C.SAGBN_JDAN == acp_csDvsCd.getValue()  
+                    //집행 
+                    || psp.C.SAGBN_TACHAE == acp_csDvsCd.getValue() || psp.C.SAGBN_TAIN == acp_csDvsCd.getValue()
+                    )){ 
+                let msg = scutilo.getMsg(pspmsg.PSP.W_1042, pspdoc.userCsNo(confirmResult.csNo)); // 선택하신 서류는 해당 사건(<%s>)으로 제출이 불가능합니다.
+                await psp.showMsg(scglblo.MSG.WARN, msg);
+                return;
+            }
+        } else {
+            //민가행특외 사건구분은 발급불가
+            let msg = scutilo.getMsg(pspmsg.PSP.W_1042, pspdoc.userCsNo(confirmResult.csNo)); // 선택하신 서류는 해당 사건(<%s>)으로 제출이 불가능합니다.
+            await psp.showMsg(scglblo.MSG.WARN, msg);
+            return;
+        }
+    }
+
+    //3자가 아닌 경우 팝업을 띄우고, 아닌경우에는 확인만 한다.
+    if (scwin.etcYnCjs != "Y") {
+        //사건이 존재하고 위임자로 선택할 수 있는 경우에는 위임인 선택 화면을 보여준다.
+        let pageParam = {};
+        pageParam.confirmResult = confirmResult;
+        pageParam.jdcpcOfcwkTaskTypCd = confirmResult.jdcpcOfcwkTaskTypCd;
+        pageParam.systmCd = confirmResult.systmCd;
+        pageParam.elctnLwstTaskTypCd = confirmResult.elctnLwstTaskTypCd;
+        pageParam.cortCd = confirmResult.cortCd;
+        pageParam.csNo = confirmResult.csNo;
+        pageParam.csDvsCd = confirmResult.csDvsCd;
+        pageParam.lwstRltnrTypCd = sbx_lwstRltnrTyp.getValue();
+        pageParam.btprtDvsCd = psp.C.WONGO; // 원고
+
+        pageParam.ofdocDvsCd = scwin.dmaDocmt.ofdocDvsCd;
+        pageParam.ecdocWrtrDvsCd = scwin.dmaDocmt.ecdocWrtrDvsCd; //전자문서작성자구분코드
+        pageParam.docNm = scwin.dmaDocmt.docNm;
+        pageParam.ecdocPayTrgtYn = scwin.dmaDocmt.ecdocPayTrgtYn;
+
+        scwin.thrdptSbmsnYn = confirmResult.thrdptSbmsnYn; // 제3자 제출여부(법무사)
+
+        if (psp.C.PSP_PT != sbx_elctnLwstTaskTypCd.getValue()) { //특허 외
+            psp.open_popup("PSPA0UP03", "위임인선택", pageParam, 850, 700, scwin.fnNextConfirmCjs);
+        } else { //특허
+            psp.open_popup("PSPA0UP04", "위임인선택", pageParam, 550, 600, scwin.fnNextConfirmCjs);
+        }
+    }
+};
+
+/**
+ * 법무사가 서류명의인 확인시 호출되는 함수
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.09.10.   황은관        [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.fnNextConfirmCjs = async function (callbackParam) {
+    // 팝업에서 리턴된 결과 확인
+    if (scutilo.isEmpty(callbackParam)) {
+        return;
+    }
+
+    let pageParam = {};
+    pageParam.lwstTaskTypNm = scwin.dmaDocmt.lwstTaskTypNm;
+    pageParam.elctnLwstTaskTypCd = callbackParam.confirmResult.elctnLwstTaskTypCd;
+    pageParam.jdcpcOfcwkTaskTypCd = callbackParam.confirmResult.jdcpcOfcwkTaskTypCd;
+    pageParam.cortCd = callbackParam.confirmResult.cortCd;
+    pageParam.csNo = callbackParam.confirmResult.csNo;
+
+    pageParam.ofdocDvsCd = scwin.dmaDocmt.ofdocDvsCd;
+    pageParam.docNm = scwin.dmaDocmt.docNm;
+    pageParam.docmtNmnrId = callbackParam.docmtNmnrId;
+    pageParam.ecdocPayTrgtYn = scwin.dmaDocmt.ecdocPayTrgtYn;
+
+    pageParam.ecazDocSrno = scwin.dmaDocmt.ecazDocSrno;
+    pageParam.pksMenuCd = ""; // 가사 소장, 심판청구서, 조정신청서의 경우 홈페이지 사건메뉴코드 추가
+
+    //let postPage = callbackParam.confirmResult.postPage;
+    let postPage = scwin.dmaDocmt.elpFrmlWrtScrnUrl; //제증명은 송달영수인 신고서 작성 필요 없음
+
+    // 법무사 제출 관련 파라미터 추가
+    pageParam.docmtNmnrDlvrplDvsCd = callbackParam.docmtNmnrDlvrplDvsCd;
+    pageParam.docmtNmnrDlvrplDvsNm = callbackParam.docmtNmnrDlvrplDvsNm;
+    pageParam.docmtNmnrPrtcpnDvsCd = callbackParam.docmtNmnrPrtcpnDvsCd;
+    pageParam.docmtNmnrAgntDvsCd = callbackParam.docmtNmnrAgntDvsCd;
+    pageParam.docmtNmnrNm = callbackParam.docmtNmnrNm;
+    pageParam.btprtDvsCd = callbackParam.btprtDvsCd;
+    pageParam.btprtSeq = callbackParam.btprtSeq;
+    pageParam.agntSeq = callbackParam.agntSeq;
+    pageParam.elctnLwstCertNo = callbackParam.elctnLwstCertNo;
+    pageParam.enrrno = callbackParam.enrrno;
+    pageParam.afrmdcSbmsnYn = callbackParam.afrmdcSbmsnYn;
+    pageParam.bChkCjs = callbackParam.bChkCjs; //위임인여부 추가
+
+    pageParam.dlvrplDvsCd = callbackParam.dlvrplDvsCd;
+
+    // // 법무사 수동발급 처리
+    // // 이행권고결정 제증명 추가
+    // if (
+    //     (psp.C.JPJB_JHM == scwin.dmaDocmt.ofdocDvsCd || psp.C.SDJM_GJ == scwin.dmaDocmt.ofdocDvsCd || psp.C.IHJB_JHM == scwin.dmaDocmt.ofdocDvsCd
+    //         || "Y" == scwin.cjsPveIssuYn //법무사 수동발급 여부
+    //     )
+    //     && psp.C.PSP_CV == sbx_elctnLwstTaskTypCd.getValue()
+    // ) {
+    //     pageParam.pveIssuYn = "Y";
+    //     pageParam.ntznDvs = "SU"; // 임의로 셋팅함(수동발급)
+    // }
+    // else {
+    //     pageParam.pveIssuYn = "Y";
+    //     pageParam.ntznDvs = "BM"; // 임의로 셋팅함(수동발급)
+    // }
+
+    // 화면단에서 "BM"으로 처리되는 로직이 없어서 "BM"삭제(차세대)
+    pageParam.pveIssuYn = "Y";
+    pageParam.ntznDvs = "SU";
+
+    pageParam.elpEcdocLclCd = scwin.dmaDocmt.elpEcdocLclCd;
+    pageParam.elpEcdocMclCd = scwin.dmaDocmt.elpEcdocMclCd;
+    pageParam.ofdocClCd = scwin.dmaDocmt.ofdocClCd;
+    pageParam.elpEcdocLstSeq = scwin.dmaDocmt.elpEcdocLstSeq;
+
+    pageParam.thrdptSbmsnYn = scwin.thrdptSbmsnYn; // 제3자제출여부
+
+    psp.loadPage(postPage, pageParam);
+    return;
+}
+
+scwin.sbm_selectElctnLwstTaskTypCd_submitdone = function(e) {
+    var resptxtobj = JSON.parse(e.responseText);
+    var dataobj = resptxtobj.data;
+    var confirmResult = dataobj.scResult;
+    if (null == confirmResult) {
+        return;
+    }
+    scwin.elctnLwstTaskTypCd = confirmResult.elctnLwstTaskTypCd;
+};
+
+/**
+ * <pre>
+ *  안내문구 설정
+ * </pre>
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2025.05.30.   성유진        [CELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.hgTextList = async function() {
+  
+    var taskTypCd =  sbx_elctnLwstTaskTypCd.getValue();
+       if(psp.C.SO_KIND_PHG == taskTypCd){   //형사
+            txtList.setStyle("display", "none");
+            hg_txtList.setStyle("display", "");
+            hgTextbox01.hide();
+            hgTextbox02.hide();
+            hgTextbox03.hide();
+            hgTextbox04.hide();
+            hgTextbox05.hide();
+            hgTextbox06.hide();
+            hgTextbox07.hide();
+            hgTextboxCom01.show();
+            hgTextboxCom02.show();
+            hgTextboxCom03.show();
+            hgTextbox08.hide();
+            //판결등본
+            if(psp.C.PG_DB == scwin.dmaDocmt.fstmCondCtt){      
+                hgTextbox01.show();
+                hgTextbox02.show();
+                textbox10.hide();
+            //판결정본,결정정본,결정등본
+            }else if(psp.C.PG_JB == scwin.dmaDocmt.fstmCondCtt || psp.C.GJ_JB == scwin.dmaDocmt.fstmCondCtt || psp.C.GJ_DB == scwin.dmaDocmt.fstmCondCtt){
+                hgTextbox03.show();
+                textbox10.hide();
+                if(psp.C.PG_JB == scwin.dmaDocmt.fstmCondCtt){
+                    hgTextbox08.show();
+                }
+            //송달,확정,송달및확정증명
+            }else if(psp.C.SD_JM == scwin.dmaDocmt.fstmCondCtt || psp.C.HJ_JM == scwin.dmaDocmt.fstmCondCtt || psp.C.SDHJ_JM == scwin.dmaDocmt.fstmCondCtt ){
+                hgTextbox04.show();
+                hgTextbox05.show();
+                hgTextbox06.show();
+                hgTextboxCom01.hide();
+            }else if(psp.C.SOGYESOK_JM == scwin.dmaDocmt.fstmCondCtt){
+                hgTextbox07.show();
+                textbox10.hide();
+            }
+        }else{
+            textbox_1.hide();
+            textbox_2.hide();
+            textbox_3.hide();
+            textbox_4.hide();
+            textbox_5.hide();
+            textbox7.hide();
+            textbox8.hide();
+            txtList.setStyle("display", "");
+            hg_txtList.setStyle("display", "none");
+           // 안내문구 설정
+            if (psp.C.JPJB_JHM == scwin.dmaDocmt.fstmCondCtt                                                    // 집행문(정본포함)
+                || psp.C.JHM_ST == scwin.dmaDocmt.fstmCondCtt || psp.C.JHM_JD == scwin.dmaDocmt.fstmCondCtt) {  // 집행문수통부여신청(정본포함), 집행문재도부여신청(정본포함)
+                textbox_1.show();
+
+                // 집행문수통부여신청(정본포함) 인 경우 안내메시지 및 팝업 추가
+                if (psp.C.JHM_ST == scwin.dmaDocmt.fstmCondCtt) {
+                    let msg = scutilo.getMsg(pspmsg.PSP.I_0485); // 다시 발급받는 집행문(재도)의 수통신청을 진행합니다. 최초의 집행문(초도)을 수통으로 신청하고자 한다면 관할법원을 방문하여 신청하시기 바랍니다.
+                    await psp.showMsg(scglblo.MSG.INFO, msg);
+                    textbox7.show();
+                // 집행문(정본포함)인 경우
+                } else if (psp.C.JPJB_JHM == scwin.dmaDocmt.fstmCondCtt){
+                    textbox8.show();
+                }
+            }
+            else if (psp.C.PG_JB == scwin.dmaDocmt.fstmCondCtt || psp.C.PG_DB == scwin.dmaDocmt.fstmCondCtt) { // 판결정본, 판결등본
+                textbox_2.show();
+            }
+            else if (psp.C.SD_JM == scwin.dmaDocmt.fstmCondCtt || psp.C.HJ_JM == scwin.dmaDocmt.fstmCondCtt    // 송달증명, 확정증명
+                || psp.C.HJJMSAM == scwin.dmaDocmt.fstmCondCtt || psp.C.SDHJ_JM == scwin.dmaDocmt.fstmCondCtt  // 확정증명(채권압류및전부명령),송달및확정증명
+            ) {
+                if (psp.C.SD_JM == scwin.dmaDocmt.fstmCondCtt || psp.C.SDHJ_JM == scwin.dmaDocmt.fstmCondCtt) {
+                    textbox_5.show();
+                }
+                textbox_3.show();
+                textbox_4.show();
+            } else if (psp.C.SDJM_GJ == scwin.dmaDocmt.fstmCondCtt) { // 송달증명(경정결정)
+                textbox_4.show();
+            }
+        }
+};
+
+/**
+ * <pre>
+ *  소송유형이 형사 인 경우 사건번호 입력 콤보에 가능한 사건구분 만 setting
+ * </pre>
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2025.10.02.   김정순        [CELS][#제증명신청] DEFC-0000007796 : 박현정 계장 요청
+ * ============= ============ ==========================
+ */
+scwin.setPHG_sano = function() {
+
+    // 사건번호 입력 콤보에 가능한 사건구분만
+    let ADJD_SANO     = ["고단","고합","노","도","고정"];        // 판결정본,판결등본- 고단,고합,노,도,고정
+    let DCSN_SANO     = ["고약","초기","코","푸"];               // 결정정본,결정등본-고약,초기,코,푸
+    let SOGYESOK_SANO = ["고단","고합","노"];                    // 소계속증명원-고단,고합,노
+    let DLVR_SANO     = ["고단","고합","노","초기","코","고약"];  // 송달확정증명-고단,고합,노,초기,코,고약
+    
+    let ADJD     = [psp.C.PG_JB, psp.C.PG_DB]; // 판결정본 189, 판결등본 089 
+    let DCSN     = [psp.C.GJ_JB, psp.C.GJ_DB]; // 결정정본 540, psp.C.GJ_DB 
+    let SOGYESOK =  psp.C.SOGYESOK_JM;         // 소계속증명원  092
+    let DLVR     =  psp.C.SDHJ_JM;             // 송달확정증명  100
+    
+    let jsCsDvsCds  = dlt_csDvsCd.getAllJSON();
+    let filtered;
+    
+    // console.log("[KJS] scwin.dmaDocmt.fstmCondCtt :::::::: " + scwin.dmaDocmt.fstmCondCtt);
+    // console.log("sbx_elctnLwstTaskTypCd ======>{}", sbx_elctnLwstTaskTypCd.getValue());
+    // console.log("dlt_csDvsCd 필터적용전 ======>{}", dlt_csDvsCd.getAllJSON());
+
+    if( psp.C.PSP_HG === sbx_elctnLwstTaskTypCd.getValue() ) { // 형사경우 
+
+        if(ADJD.includes(scwin.dmaDocmt.fstmCondCtt)) {
+            filtered = jsCsDvsCds.filter(item => ADJD_SANO.includes(item.label));
+        } 
+        else if(DCSN.includes(scwin.dmaDocmt.fstmCondCtt)){
+            filtered = jsCsDvsCds.filter(item => DCSN_SANO.includes(item.label));
+        } 
+        else if(SOGYESOK === scwin.dmaDocmt.fstmCondCtt){
+            filtered = jsCsDvsCds.filter(item => SOGYESOK_SANO.includes(item.label));
+        }
+        else if(DLVR === scwin.dmaDocmt.fstmCondCtt){
+            filtered = jsCsDvsCds.filter(item => DLVR_SANO.includes(item.label));
+        } 
+        else {
+            filtered = jsCsDvsCds;
+            console.log("dlt_csDvsCd 필터적용X");
+        }
+
+        dlt_csDvsCd.setJSON(filtered, false);
+        // console.log("dlt_csDvsCd 필터적용 후 ======>{}", dlt_csDvsCd.getAllJSON());
+    }
+
+};
+]]></script>
+    </head>
+     <body ev:onpageload="scwin.onpageload">
+        <xf:group class="content PSPA2HM01" id="" style="">
+            <xf:group class="titlearea bg mt0" id="" style="">
+                <w2:textbox class="title" id="tbx_docTitle" label="" style="" tagname="h2"></w2:textbox>
+            </xf:group>
+            <w2:textbox class="con_tit c1 pb10" id="" label="사건확인" style="" tagname="p"></w2:textbox>
+            <w2:textbox class="con_txt" escape="false" id="" label="서류를 제출할 사건기본정보를 입력하시기 바랍니다." style="" tagname="p"></w2:textbox>
+            <xf:group class="application_box" id="">
+                <xf:group class="list " id="grp_csIdntyBas" style="" tagname="ul">
+                	<xf:group class="item" id="grp_elctnLwstTaskTypCd" style="" tagname="li">
+                		<w2:span class="tit" id="spn_elctnLwstTaskTypCd" label="소송유형" style=""></w2:span>
+                		<xf:group class="item_con" id="" style="" tagname="div">
+                			<xf:select1 allOption="" appearance="minimal" chooseOption="" class="sel w360px" direction="auto"
+                				disabled="false" disabledClass="" displayMode="label" id="sbx_elctnLwstTaskTypCd" ref="" renderType="select"
+                				selectedData="true" style="" submenuSize="auto" textAlign="" title="소송유형" ev:onchange="scwin.sbx_elctnLwstTaskTypCd_onchange">
+                				<xf:choices>
+                					<xf:itemset nodeset="data:dlt_lwstTyp">
+                						<xf:label ref="label"></xf:label>
+                						<xf:value ref="lwstTypCd"></xf:value>
+                					</xf:itemset>
+                				</xf:choices>
+                			</xf:select1>
+                		</xf:group>
+                	</xf:group>
+                	<xf:group class="item" id="grp_cortCd" style="" tagname="li">
+                		<w2:span class="tit" id="spn_cortCd" label="법원" style=""></w2:span>
+                		<xf:group class="item_con" id="" style="" tagname="div">
+                			<xf:select1 allOption="" appearance="minimal" chooseOption="" class="sel w360px" direction="auto"
+                				disabled="false" disabledClass="" displayMode="label" id="sbx_cortCd" ref="" renderType="select" selectedData="true"
+                				style="" submenuSize="auto" textAlign="" title="법원">
+                				<xf:choices>
+                					<xf:itemset nodeset="data:dlt_cortCd">
+                						<xf:label ref="label"></xf:label>
+                						<xf:value ref="value"></xf:value>
+                					</xf:itemset>
+                				</xf:choices>
+                			</xf:select1>
+
+                		</xf:group>
+                	</xf:group>
+                	<xf:group class="item" id="grp_csDvsCd" style="" tagname="li">
+                		<w2:span class="tit" id="spn_csNoView" label="사건번호" style="" escape="false"></w2:span>
+                		<xf:group class="item_con" id="" style="" tagname="div">
+                			<xf:group class="mb10" id="grp_csNo">
+                				<xf:select1 allOption="" appearance="minimal" chooseOption="" class="sel mr10" direction="auto"
+                					disabled="false" disabledClass="" displayMode="label" id="sbx_csYear" ref="" renderType="select" selectedData="true"
+                					style="width:100px;" submenuSize="auto" textAlign="" title="사건년도" ev:onchange="scwin.fnViewPaprCs">
+                					<xf:choices></xf:choices>
+                				</xf:select1>
+                				<w2:autoComplete allOption="" chooseOption="" class="sel w90px mr10" delimiter="" displayMode="label"
+                					editType="select" id="acp_csDvsCd" ref="" search="contain" style="" submenuSize="auto" title="사건구분"
+                					useKeywordHighlight="false" searchTarget="label" ev:onchange="scwin.fnViewPaprCs">
+                					<w2:choices>
+                						<w2:itemset nodeset="data:dlt_csDvsCd">
+                							<w2:label ref="label"></w2:label>
+                							<w2:value ref="value"></w2:value>
+                						</w2:itemset>
+                					</w2:choices>
+                				</w2:autoComplete>
+                				<xf:input class="inp w150px" dataType="number" id="ibx_csSerial" minlength="" style="" title="사건일련번호"
+                					maxlength="7" validateOnInput="true" allowChar="0-9" mandatory="true" ev:onchange="scwin.fnViewPaprCs">
+                				</xf:input>
+
+
+                			</xf:group>
+                			<xf:select appearance="full" class="chk" cols="" disabled="" id="cbx_sort" ref="" renderType="checkboxgroup"
+                				rows="" selectedindex="1" style="" falseValue="0" title="사건구분 가나다순 정렬" ev:onchange="scwin.cbx_sort_onchange">
+                				<xf:choices>
+                					<xf:item>
+                						<xf:label><![CDATA[사건구분 가나다순 정렬]]></xf:label>
+                						<xf:value><![CDATA[1]]></xf:value>
+                					</xf:item>
+                				</xf:choices>
+                			</xf:select>
+                		</xf:group>
+                	</xf:group>
+                	<xf:group class="item" id="grp_btprtNmShow" style="" tagname="li">
+                		<w2:span class="tit" id="span1" label="당사자명" style=""></w2:span>
+                		<xf:group class="item_con" id="" style="" tagname="div">
+                			<xf:input class="inp w360px" dataType="" id="ibx_btprtNmShow" mandatory="true" maxByteLength="200" minlength="" style=""
+                				title="당사자명">
+                			</xf:input>
+                		</xf:group>
+                	</xf:group>
+                	<xf:group class="item" id="grp_lwstRltnrTyp" style="" tagname="li">
+                		<w2:span class="tit" id="spn_lwstRltnrTyp" label="소송관계인유형" style=""></w2:span>
+                		<xf:group class="item_con" id="" style="" tagname="div">
+                			<xf:select1 allOption="" appearance="minimal" chooseOption="" class="sel w360px" direction="auto"
+                				disabled="false" disabledClass="" displayMode="label" id="sbx_lwstRltnrTyp" ref="" renderType="select"
+                				selectedData="true" style="" submenuSize="auto" textAlign="" title="소송관계인 유형">
+                				<xf:choices>
+                					<xf:itemset nodeset="data:dlt_lwstRltnrTyp">
+                						<xf:label ref="label"></xf:label>
+                						<xf:value ref="value"></xf:value>
+                					</xf:itemset>
+                				</xf:choices>
+                			</xf:select1>
+                		</xf:group>
+                	</xf:group>
+                	<xf:group class="item" id="grp_certTyp" style="" tagname="li">
+                		<w2:span class="tit" id="spn_certTyp" label="인증 유형" style=""></w2:span>
+                		<xf:group class="item_con" id="" style="" tagname="div">
+                			<xf:select1 allOption="" appearance="minimal" chooseOption="" class="sel w360px" direction="auto"
+                				disabled="false" disabledClass="" displayMode="label" id="sbx_certTyp" ref="" renderType="select" selectedData="true"
+                				style="" submenuSize="auto" textAlign="" title="인증 유형" ev:onchange="scwin.fnViewCertTyp">
+                				<xf:choices>
+                					<xf:item>
+                						<xf:label><![CDATA[주민(사업자)등록번호]]></xf:label>
+                						<xf:value><![CDATA[1]]></xf:value>
+                					</xf:item>
+                					<xf:item>
+                						<xf:label><![CDATA[전자소송인증번호]]></xf:label>
+                						<xf:value><![CDATA[2]]></xf:value>
+                					</xf:item>
+                				</xf:choices>
+                			</xf:select1>
+                		</xf:group>
+                	</xf:group>
+                	<xf:group class="item" id="grp_btPrtNm" style="" tagname="li">
+                		<w2:span class="tit" id="spn_btprtNm" label="이름" style=""></w2:span>
+                		<xf:group class="item_con" id="" style="" tagname="div">
+                			<xf:input class="inp w360px" dataType="" id="ibx_btprtNm" mandatory="true" maxByteLength="200" minlength="2"
+                				style="" title="이름">
+                			</xf:input>
+                		</xf:group>
+                	</xf:group>
+                	<xf:group class="item" id="grp_rno" style="" tagname="li">
+                		<w2:span class="tit" id="spn_rno" label="주민(사업자) &lt;br/&gt;등록번호" style="" escape="false"></w2:span>
+                		<xf:group class="item_con" id="" style="" tagname="div">
+                			<xf:input class="inp w360px" dataType="" id="ibx_rno" mandatory="true" style="" title="주민(사업자) 등록번호"></xf:input>
+                		</xf:group>
+                	</xf:group>
+                </xf:group>
+
+            </xf:group>
+
+            <xf:group class="info_list tybg2 bgIc mb0" id="helpView" style="">
+                <w2:span class="tit " id="" label="참고하세요" style=""></w2:span>
+                <xf:group id="" style="" tagname="ul">
+                	<xf:group class="list" id="txtList" style="" tagname="li">
+                		<w2:textbox class="txt" escape="false" id="textbox1" label="1998년도 이전에 접수된 사건은 사건정보를 확인할 수 없어 제출이 제한됩니다."
+                			style="">
+                		</w2:textbox>
+                		<w2:textbox class="txt" escape="false" id="textbox_1"
+                			label="집행문은 민사,가사,행정,특허 사건과 소송비용액확정 사건에 한해 수동발급이 가능합니다. (단, 승계집행문은 인터넷을 통한 제증명 신청이 불가하므로 해당 관할법원을 방문하여 신청하시기 바랍니다.) "
+                			style="">
+                		</w2:textbox>
+                		<w2:textbox class="txt" escape="false" id="textbox_2"
+                			label="판결 정·등본 자동발급은 발급을 위한 일정조건을 충족한 경우에 한하여  가능합니다. (자동발급조건: 민사사건의 등록된 판결문이 1개이고 원 · 피고 당사자가 각 1명이면서 판결문송달이 완료된 경우)"
+                			style="">
+                		</w2:textbox>
+                		<w2:textbox class="txt" escape="false" id="textbox_3"
+                			label="송달증명, 확정증명은 1심에서 확정 또는 상소심에서 1심으로 반환되어 보존된 경우등 일정 조건을 충족한 경우에 한해 자동발급이 가능합니다. " style="">
+                		</w2:textbox>
+                		<w2:textbox class="txt" escape="false" id="textbox_5"
+                			label='&lt;/span&gt;&lt;span class="fc_green"&gt;경정결정&lt;/span&gt;&lt;span&gt;에 대한 송달증명은 "&lt;/span&gt;&lt;span class="fc_green"&gt;송달증명(경정결정)&lt;/span&gt;&lt;span&gt;"으로 신청하여야 합니다'
+                			style="">
+                		</w2:textbox>
+                		<w2:textbox class="txt" escape="false" id="textbox2"
+                			label="수동발급은 법원의 신청서 검토를 거쳐 발급결과를 전자우편을 통해 통지받게 되며, 발급된 제증명은 전자소송포털을 통해 출력이 가능합니다." style="">
+                		</w2:textbox>
+                		<w2:textbox class="txt" escape="false" id="textbox_4"
+                			label="송달이나 확정 전에 송달증명원 또는 확정증명원을 신청할 경우에는 ‘&lt;b&gt;발급불가&lt;/b&gt;’로 처리될 수 있으니 &lt;b&gt;반드시 송달 또는 확정결과를 확인&lt;/b&gt; 후 신청하시기 바랍니다."
+                			style="">
+                		</w2:textbox>
+                		<w2:textbox class="txt fc_green" escape="false" id="textbox3" label="발급불가 처리 시 납부한 수수료는 환급이 되지 않습니다." style=""></w2:textbox>
+                		<w2:textbox class="txt" escape="false" id="textbox4"
+                			label="발급 대상인 당사자가 수인이면서 발급 대상 당사자별로 집행권원이 분리된 사건에 대한 집행문 신청은 발급 대상 당사자 별로 각각 신청하여야 합니다.&lt;br/&gt;" style="">
+                		</w2:textbox>
+                		<w2:textbox class="txt" escape="false" id="textbox5"
+                			label="발급 대상사건이 나의전자소송에 「전자소송사건」으로 등록 되지 않은 사용자인 경우 &amp;nbsp;당사자는 ‘당사자임을 소명하는 자료’를, 대리인은 ‘위임장’을 반드시 첨부서류로 첨부하여야 합니다."
+                			style="">
+                		</w2:textbox>
+                		<w2:textbox class="txt" escape="false" id="textbox6"
+                			label="인터넷 제증명 신청이 불가능한 경우에는 해당 관할법원을 방문하여 신청하시기 바랍니다.&lt;br/&gt;" style="">
+                		</w2:textbox>
+                		<w2:textbox class="txt" escape="false" id="textbox7"
+                			label="다시 발급받는 집행문(재도)의 수통발급 신청서 제출이 가능하며, 최초의 집행문(초도)을 수통으로 신청하고자 한다면 관할법원을 방문하여 신청하시기 바랍니다." style="">
+                		</w2:textbox>
+                		<w2:textbox class="txt" escape="false" id="textbox8"
+                			label="최초의 집행문 신청은 1통만 가능합니다. 최초의 집행문을 수통으로 신청하고자 한다면 관할법원을 방문하여 신청하시기 바랍니다." style="">
+                		</w2:textbox>
+                		<w2:textbox class="txt fwb" escape="false" id="textbox0" label="문의 02-3480-1715(평일 9시~18시)" style=""></w2:textbox>
+                	</xf:group>
+                	<xf:group class="list" id="hg_txtList" style="" tagname="li">
+                		<w2:textbox class="txt" escape="false" id="hgTextbox01"
+                			label="판결등본 자동발급은 발급을 위한 일정조건을 충족한 경우에 한하여 가능합니다.(자동발급조건:형사사건의 등록된 종국관련 재판서가 
+                                    1개이고 피고인이 1명이면서 판결문송달이 완료된 경우)"
+                			style="">
+                		</w2:textbox>
+                		<w2:textbox class="txt" escape="false" id="hgTextbox02"
+                			label="수동발급은 법원의 신청서 검토를 거쳐 발급결과를 전자우편을 통해 통지받게 되며, 발급된 제증명은 전자소송포털을 통해 출력이 가능합니다." style="">
+                		</w2:textbox>
+                		<w2:textbox class="txt" escape="false" id="hgTextbox03"
+                			label="법원의 신청서 검토를 거쳐 발급결과를 전자우편을 통해 통지받게 되며, 발급된 제증명은 전자소송포털을 통해 출력이 가능합니다." style="">
+                		</w2:textbox>
+                		<w2:textbox class="txt" escape="false" id="hgTextbox04"
+                			label="송달증명,확정증명은 1심 또는 상소심에서 공증완료 등 일정조건을 충족한 경우에 한해 자동발급이 가능합니다." style="">
+                		</w2:textbox>
+                		<w2:textbox class="txt" escape="false" id="hgTextbox05"
+                			label="수동발급은 법원의 신청서 검토를 거쳐 발급결과를 전자우편을 통해 통지받게 되며, 발급된 제증명은 전자소송포털을 통해 출력이 가능합니다." style="">
+                		</w2:textbox>
+                		<w2:textbox class="txt" escape="false" id="hgTextbox08"
+                			label="'나의전자소송'에 사건 등록한 배상신청인에 한하여 판결정본 신청이 가능합니다." style="">
+                		</w2:textbox>
+                		<w2:textbox class="txt fc_green" escape="false" id="textbox10" label="수동발급은 당사자별 1회 발급 가능합니다." style=""></w2:textbox>
+                		<w2:textbox class="txt" escape="false" id="hgTextbox06"
+                			label="송달이나 확정 전에 송달증명원 또는 확정증명원을 신청할 경우에는  ‘&lt;b&gt;발급불가&lt;/b&gt;’로 처리될 수 있으니 &lt;b&gt;반드시 송달 또는 확정결과를 확인&lt;/b&gt; 후 신청하시기 바랍니다."
+                			style="">
+                		</w2:textbox>
+                		<w2:textbox class="txt" escape="false" id="hgTextbox07"
+                			label="법원의 신청서 검토를 거쳐 발급결과를 전자우편을 통해 통지받게 되며, 발급된 제증명은 전자소송포털을 통해 출력이 가능합니다." style="">
+                		</w2:textbox>
+                		<w2:textbox class="txt fc_green" escape="false" id="hgTextboxCom01" label="당사자별 1회 발급 가능합니다." style=""></w2:textbox>
+                		<w2:textbox class="txt" escape="false" id="hgTextboxCom02"
+                			label="인터넷 제증명 신청이 불가능한 경우에는 해당 관할법원을 방문하여 신청하시기 바랍니다.&lt;br/&gt;" style="">
+                		</w2:textbox>
+                		<w2:textbox class="txt fwb" escape="false" id="hgTextboxCom03" label="문의 02-3480-1715(평일 9시~18시)" style=""></w2:textbox>
+                	</xf:group>
+                	<xf:group style="" id="grp_confirmHelp" class=""></xf:group>
+                	
+                </xf:group>
+            </xf:group>
+            <xf:group class="item" id="group6" style="">
+            </xf:group>
+            <xf:group class="btn_group wTy1" id="" style=""><xf:trigger class="btn_cm lg" id="btnCancel" style="" type="button" ev:onclick="scwin.fnCancel" title="취소">
+            		<xf:label><![CDATA[취소]]></xf:label>
+            	</xf:trigger>
+            	<xf:trigger class="btn_cm lg confirm" id="btn_confirm" style="" type="button" title="확인">
+            		<xf:label><![CDATA[확인]]></xf:label>
+            	</xf:trigger>
+
+            </xf:group>
+
+
+        </xf:group>
+     </body>
+</html>

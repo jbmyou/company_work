@@ -1,0 +1,407 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+#PSPC7PF04.xml : 제증명-신청사유
+
+============ ============ ==========================
+ Date         Author       Description
+============ ============ ==========================
+2024.02.16.   승형우       [NELS]최초 생성
+============ ============ ==========================
+-->
+<html xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:ev="http://www.w3.org/2001/xml-events"
+    xmlns:w2="http://www.inswave.com/websquare" xmlns:xf="http://www.w3.org/2002/xforms">
+    <head meta_screenName="제증명-신청사유" meta_vertical_guides="" meta_horizontal_guides="">
+        <w2:type>DEFAULT</w2:type>
+        <w2:buildDate/>
+        <xf:model>
+            <xf:instance>
+                <data xmlns="" />
+            </xf:instance>
+            <w2:dataCollection baseNode="map">
+                <w2:dataMap baseNode="map" id="dma_search">
+                    <w2:keyInfo>
+                        <w2:key id="elpEcdocNo" name="소송포털전자문서번호" dataType="text"></w2:key>
+                        <w2:key id="elpFrmlWrtScrnDtlSeq" name="소송포털서식작성화면명" dataType="text"></w2:key>
+                    </w2:keyInfo>
+                </w2:dataMap>
+                <w2:dataMap baseNode="map" id="dma_save">
+                    <w2:keyInfo>
+                        <w2:key id="elpEcdocNo" name="소송포털전자문서번호" dataType="text"></w2:key>
+                        <w2:key id="elpFrmlWrtScrnDtlSeq" name="소송포털서식작성화면상세순번" dataType="text"></w2:key>
+                        <w2:key id="aplyIntnt" name="신청취지" dataType="text"></w2:key>
+                        <w2:key id="aplyRsn" name="신청사유" dataType="text"></w2:key>
+                        <w2:key id="ntznDvs" name="공증구분코드" dataType="text"></w2:key>
+                        <w2:key id="pveIssuYn" name="수동발급여부" dataType="text"></w2:key>
+                    </w2:keyInfo>
+                </w2:dataMap>
+            </w2:dataCollection>
+            <w2:workflowCollection></w2:workflowCollection>
+            <xf:submission id="sbm_saveAplyCtt" ref='data:json,dma_save' target='' action="/psp/pspC7p/saveAplyCtt.on" method="post" 
+                mediatype="application/json" encoding="UTF-8" instance="" replace="" errorHandler="" customHandler="" mode="asynchronous" 
+                processMsg="저장중입니다." ev:submitdone="scwin.sbm_saveAplyCtt_submitdone" abortTrigger="">
+            </xf:submission>
+            <xf:submission id="sbm_getAplyCtt" ref="data:json,dma_search" target='data:json,{"id":"dma_save","key":"data.dma_save"}' 
+                action="/psp/pspC7p/getAplyCtt.on" method="post" mediatype="application/json" encoding="UTF-8" instance="" replace="" 
+                errorHandler="" customHandler="" mode="asynchronous" processMsg="" ev:submitdone="scwin.sbm_getAplyCtt_submitdone" 
+                abortTrigger="">
+            </xf:submission>
+        </xf:model>
+        <script src="/psp/cm/js/biz/pspdoc.js" scopeExternal="true" cache="false"/>
+        <script type="text/javascript" lazy="false"><![CDATA[
+/**
+ * PSPC7PF04.xml : 제증명-신청사유
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2024.02.16.   승형우       [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+
+/**  ============= 화면 변수/전역변수 ==================== **/
+scwin.pgmId = "PSPC7PF04";  //현재 프레임 ID
+scwin.dmaDocmt = null;      //(현재 서브프레임) 부모창의 "dma_docmt" 데이터맵 참조
+scwin.subparam = null;      //onload 때 서브프레임으로서 가져오는 param
+scwin.txOpts = null;        //호출하는 부모 프레임ID에서 전달하는 옵션값
+scwin.subResult = {         //부모 프레임에 전달할 옵션 값
+    "elpEcdocNo": scutilo.isEmpty(scwin.dmaDocmt) ? "" : scwin.dmaDocmt.get("elpEcdocNo"),
+    "_pgmId": scwin.pgmId,
+    "wfmId": $p.getFrameId(),
+    "txIsTmpr": scutilo.isEmpty(scwin.txOpts) ? "" : scwin.txOpts["txIsTmpr"],
+    "successYn": "",
+    "errorMsg": "",
+};
+
+/**
+ * 화면 pageload 이벤트
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2024.02.16.   승형우       [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.onpageload = function() {
+    // 서브 프레임 기본 설정
+    scwin.subparam = psp.getSubPageInit($p);
+    scwin.pageparam = psp.getPageInit($p);
+    scscrno.setScPgmId(scwin.pageparam.pPgmId);
+
+    scwin.dmaDocmt = psp.componentById("dma_docmt", "pfwork");
+    
+    scwin.initPage();
+
+    // 부모프레임에 dma_docmt를 가져오지 못한다면 에러 처리
+    if(scutilo.isEmpty(scwin.dmaDocmt)) {
+        scutilo.showMsg(scglblo.MSG.ERROR, scutilo.getMsg(pspmsg.PSP.E_0400, '화면 로드')); // E_0400: "<%s> 처리 중 오류가 발생하였습니다."
+        _error(scwin.pgmId, "프레임이 부모프레임의 dma_docmt를 가져오지 못했습니다.");
+        return false;
+    }
+    
+    //재증명 신청사유 조회
+    scwin.getAplyCtt();
+};
+
+/**
+ * 화면 초기화 함수
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2024.02.16.   승형우       [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.initPage = function() {
+    var ofdocDvsCd = scwin.dmaDocmt.get("ofdocDvsCd");
+    txa_aplyIntnt.setValue(scwin.aplyIntntMsgObj[ofdocDvsCd]);
+    
+    //이행권고결정정본(수통,재도)/집행문수통부여신청(정본포함)/집행문재도부여신청(정본포함)/지급명령정본(수통,재도) 신청사유 필수 여부
+    if(psp.C.IHJB_JHM == ofdocDvsCd || psp.C.JHM_ST == ofdocDvsCd || psp.C.JHM_JD == ofdocDvsCd || psp.C.JGMR_JB == ofdocDvsCd) {
+        spn_aplyRsn.changeClass("txt", "txt_point");
+        psp.setValidOpt(txa_aplyRsn, "mandatory", true);
+    }
+};
+
+/**
+ * 재증명 신청사유 조회
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2024.02.16.   승형우       [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.getAplyCtt = function() {
+    var elpEcdocNo = scwin.dmaDocmt.get("elpEcdocNo");
+    if(!scutilo.isEmpty(elpEcdocNo)) {
+        dma_search.set("elpEcdocNo", elpEcdocNo);               //소송포털전자문서번호
+        dma_search.set("elpFrmlWrtScrnDtlSeq", scwin.pgmId);    //소송포털서식작성화면상세순번
+        com.executeSubmission(sbm_getAplyCtt);
+    }
+};
+
+/**
+ * 재증명 신청사유 조회 서브미션 콜백
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2024.02.16.   승형우       [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.sbm_getAplyCtt_submitdone = function(e) {
+    
+};
+
+/**
+ * 제증명 신청사유 저장 버튼 클릭 이벤트
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2024.02.16.   승형우       [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.btn_save_onclick = function(e) {
+    scwin.dsfn_save();
+}
+
+/**
+ * 제증명 신청사유 저장
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2024.02.16.   승형우       [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.dsfn_save = function(txOpts) {
+    if(null != txOpts) {
+        scwin.txOpts = txOpts; //호출하는 부모[형제] 프레임ID에서 전달하는 옵션값 (@see scwin.txOpts)
+    }
+
+    if(!scwin.dsfn_validate()) {
+        return false;
+    }
+
+    if(scutilo.isEmpty(scwin.dmaDocmt.get("elpEcdocNo"))) {
+        //새로운 전자문서번호 채번
+        var elpEcdocNo = pspdoc.selectElpEcdocNo();
+        scwin.dmaDocmt.set("elpEcdocNo", elpEcdocNo);
+    }
+
+    dma_save.set("elpEcdocNo", scwin.dmaDocmt.get("elpEcdocNo"));   //소송포털전자문서번호
+    dma_save.set("elpFrmlWrtScrnDtlSeq", scwin.pgmId);              //소송포털서식작성화면상세순번
+    dma_save.set("ntznDvs", scwin.dmaDocmt.get("ntznDvs"));         //공증구분코드
+    dma_save.set("pveIssuYn", scwin.dmaDocmt.get("pveIssuYn"));     //수동발급여부
+
+    com.executeSubmission(sbm_saveAplyCtt);
+};
+
+/**
+ * 제증명 신청내용 저장 validation check
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2024.02.16.   승형우       [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.dsfn_validate = function() {
+    var formId = "grp_aplyCtt";
+    var frameId = $p.getFrameId();
+
+    var errInf = psp.validate(formId, frameId, false); //{ "errMsg":null, "errObj":null }; //검증시 오류가 있을 경우, [메시지, 대상객체]를 설정하여 반환
+    var errMsg = null == errInf ? null : errInf.errMsg;
+
+    if(scutilo.isNotEmpty(errMsg)) {
+        scutilo.showMsg(scglblo.MSG.WARN, errMsg, function(param) {
+            errInf.errObj.focus();
+            _info("[PSPC7PF04#dsfn_validate] 오류 :", param);
+            return false;
+        });
+        return false; //검증 실패
+    }
+    
+    
+    var curByte = psputils.getByteLength(txa_aplyIntnt.getValue());
+    if(6000 < curByte) {
+        scutilo.showMsg(scglblo.MSG.WARN, scutilo.getMsg(pspmsg.PSP.W_1010, "신청취지", "6000", curByte), function(p){
+            txa_aplyIntnt.focus();
+        }); //"[<%s>] 항목은 최대 <%s> 바이트 이하 입력하세요.\n\n(참고) 현재  <%s> 바이트 입력됨."
+        return false;
+    }
+    
+    curByte = psputils.getByteLength(txa_aplyRsn.getValue());
+    if(6000 < curByte) {
+        scutilo.showMsg(scglblo.MSG.WARN, scutilo.getMsg(pspmsg.PSP.W_1010, "신청사유", "6000", curByte), function(p){
+            txa_aplyRsn.focus();
+        }); //"[<%s>] 항목은 최대 <%s> 바이트 이하 입력하세요.\n\n(참고) 현재  <%s> 바이트 입력됨."
+        return false;
+    }
+    
+    return true;
+};
+
+/**
+ * 제증명 신청사유 저장 서브미션 콜백
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2024.02.16.   승형우       [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.sbm_saveAplyCtt_submitdone = function(e) {
+    //정보가 저장되었으면 패널 색깔 변경
+    var pnlId = "pnl" + $p.getFrameId().substr(13);
+    $p.parent().scwin.changePnlColor(pnlId);
+
+    if(null != scwin.txOpts) {
+        _debug("[제증명 신청사유 저장] 타 프레임에서 호출하였음. 옵션:", scwin.txOpts);
+
+        if(scutilo.isNotEmpty(scwin.txOpts["txCallback"])) {
+            var callbackFnNm = scwin.txOpts["txCallback"];
+            var callbackFn = pspdoc.getFuncByNm(callbackFnNm, null); //부모창의 callbackFnNm를 구함
+            scwin.subResult["successYn"] = "Y";
+            try {
+                callbackFn.call(null, scwin.subResult);
+            } catch(e) {
+                scutilo.showMsg(scglblo.MSG.WARN, scutilo.getMsg(pspmsg.PSP.E_0400, "등록")); //"<%s> 처리중 오류가 발생하였습니다."
+                _debug(e.errorMessage);
+            }
+        }
+        scwin.txOpts = null; //모든 처리후 전역변수를 초기화함.
+    } else {
+        // 현재 창에서만 처리된 경우임.
+        scutilo.showMsg(scglblo.MSG.INFO, pspmsg.PSP.I_0046); //등록되었습니다.
+    }
+};
+
+/**
+ * 신청취지 텍스트에어리어 온키업 이벤트
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2024.03.29.   승형우       [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.txa_aplyIntnt_oneditkeyup = function(info, e) {
+    var nMaxByte = 6000;
+    var curByte = psputils.getByteLength(txa_aplyIntnt.getValue());
+    txt_aplyIntntByte.setValue("( " + curByte + " / " + nMaxByte + " Bytes )");
+};
+
+/**
+ * 신청사유 텍스트에어리어 온키업 이벤트
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2024.02.16.   승형우       [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.txa_aplyRsn_oneditkeyup = function(info, e) {
+    var nMaxByte = 6000;
+    var curByte = psputils.getByteLength(txa_aplyRsn.getValue());
+    txt_aplyRsnByte.setValue("( " + curByte + " / " + nMaxByte + " Bytes )");
+};
+
+//제증명별 신청취지 예시 메세지
+scwin.aplyIntntMsgObj = {
+    //송달증명
+    "080": "위 사건의 송달증명에 대한 아래의 신청에 따른 제증명을 발급하여 주시기 바랍니다.",
+    //송달증명(경정결정)
+    "961": "위 사건의 송달증명(경정결정)에 대한 아래의 신청에 따른 제증명을 발급하여 주시기 바랍니다.",
+    //확정증명
+    "081": "위 사건의 확정증명에 대한 아래의 신청에 따른 제증명을 발급하여 주시기 바랍니다.",
+    //"081C3": "위 사건의 확정증명(채권압류및전부명령)에 대한 아래의 신청에 따른 제증명을 발급하여 주시기 바랍니다.",
+    //이행권고결정정본(수통,재도)
+    "118": "위 사건의 이행권고결정정본(수통,재도)에 대한 아래의 신청에 따른 제증명을 발급하여 주시기 바랍니다.",
+    //집행문(정본포함)
+    "960": "위 사건의 집행문(정본포함)에 대한 아래의 신청에 따른 제증명을 발급하여 주시기 바랍니다.",
+    //송달및확정
+    "100": "위 사건의 송달및확정증명에 대한 아래의 신청에 따른 제증명을 발급하여 주시기 바랍니다.",
+    //판결정본
+    "189": "위 사건의 판결정본에 대한 아래의 신청에 따른 제증명을 발급하여 주시기 바랍니다.",
+    //판결등본
+    "089": "위 사건의 판결등본에 대한 아래의 신청에 따른 제증명을 발급하여 주시기 바랍니다.",
+    //결정정본
+    "540": "위 사건의 결정정본에 대한 아래의 신청에 따른 제증명을 발급하여 주시기 바랍니다.",
+    //결정등본
+    "662": "위 사건의 결정등본에 대한 아래의 신청에 따른 제증명을 발급하여 주시기 바랍니다.",
+    //조서정본
+    "541": "위 사건의 조서정본에 대한 아래의 신청에 따른 제증명을 발급하여 주시기 바랍니다.",
+    //조서등본
+    "088": "위 사건의 조서등본에 대한 아래의 신청에 따른 제증명을 발급하여 주시기 바랍니다.",
+    //배당표등본
+    "206": "위 사건의 배당표등본에 대한 아래의 신청에 따른 제증명을 발급하여 주시기 바랍니다.",
+    //집행문수통부여신청(정본포함)
+    "988": "위 사건의 집행문수통부여신청(정본포함)에 대한 아래의 신청에 따른 제증명을 발급하여 주시기 바랍니다.",
+    //집행문재도부여신청(정본포함)
+    "989": "위 사건의 집행문재도부여신청(정본포함)에 대한 아래의 신청에 따른 제증명을 발급하여 주시기 바랍니다.",
+    //사용증명
+    "227": "채권자가 제출한 아래 집행권원에 대하여 이 사건에 사용하고 있음을 증명하여 주시기 바랍니다.",
+    //지급명령정본(수통,재도)
+    "542": "위 사건의 지급명령정본(수통,재도)에 대한 아래의 신청에 따른 제증명을 발급하여 주시기 바랍니다.",
+    //지급명령등본
+    "663": "위 사건의 지급명령등본에 대한 아래의 신청에 따른 제증명을 발급하여 주시기 바랍니다.",
+    //이행권고결정등본
+    "664": "위 사건의 이행권고결정등본에 대한 아래의 신청에 따른 제증명을 발급하여 주시기 바랍니다.",
+    //변제수행납입증명원
+    "234": "위 사건의 변제수행납입증명원에 대한 아래의 신청에 따른 제증명을 발급하여 주시기 바랍니다.",
+    //소계속증명원
+    "092": "위 사건의 소계속증명에 대한 아래의 신청에 따른 제증명을 발급하여 주시기 바랍니다.",
+};
+]]></script>
+    </head>
+    <body ev:onpageload="scwin.onpageload">
+        <xf:group tagname="table" class="w2tb" id="grp_aplyCtt" style="width:100%;" captionAuto="false">
+            <w2:attributes>
+                <w2:summary></w2:summary>
+            </w2:attributes>
+            <xf:group tagname="caption">신청내용 입력 : 신청취지, 신청사유를 나타낸 표</xf:group>
+            <xf:group tagname="colgroup">
+                <xf:group tagname="col" style="width:16%;"></xf:group>
+                <xf:group tagname="col" style=""></xf:group>
+            </xf:group>
+            <xf:group tagname="tr">
+                <xf:group tagname="th" class="w2tb_th">
+                    <w2:attributes>
+                        <w2:scope>row</w2:scope>
+                    </w2:attributes>
+                    <w2:textbox tagname="label" class="txt_point" label="신청취지" for="txa_aplyIntnt"></w2:textbox>
+                </xf:group>
+                <xf:group tagname="td" class="w2tb_td pb6">
+                    <xf:group class="btn_group pt0 bt0">
+                        <w2:span class="txt_unit fc_gray2" id="txt_aplyIntntByte" label="( 0 / 6000 Bytes )"></w2:span>
+                    </xf:group>
+                    <xf:textarea class="txtarea mt6" id="txa_aplyIntnt" style="width:100%;height:125px;" title="신청취지" mandatory="true" ref="data:dma_save.aplyIntnt" ev:oneditkeyup="scwin.txa_aplyIntnt_oneditkeyup" ev:onchange="scwin.txa_aplyIntnt_oneditkeyup">
+                    </xf:textarea>
+                </xf:group>
+            </xf:group>
+            <xf:group tagname="tr">
+                <xf:group tagname="th" class="w2tb_th">
+                    <w2:attributes>
+                        <w2:scope>row</w2:scope>
+                    </w2:attributes>
+                    <w2:textbox tagname="label" class="txt" id="spn_aplyRsn" label="신청사유" for="txa_aplyRsn"></w2:textbox>
+                </xf:group>
+                <xf:group tagname="td" class="w2tb_td pb6">
+                    <xf:group class="btn_group pt0 bt0">
+                        <w2:span class="txt_unit fc_gray2" id="txt_aplyRsnByte" label="( 0 / 6000 Bytes )"></w2:span>
+                    </xf:group>
+                    <xf:textarea class="txtarea mt6" id="txa_aplyRsn" style="width:100%;height:125px;" title="신청사유" mandatory="false" ref="data:dma_save.aplyRsn" ev:oneditkeyup="scwin.txa_aplyRsn_oneditkeyup" ev:onchange="scwin.txa_aplyRsn_oneditkeyup">
+                    </xf:textarea>
+                </xf:group>
+            </xf:group>
+        </xf:group>
+        <xf:group class="btn_group">
+            <xf:trigger type="button" class="btn_cm btn_icT_yRegister" id="btn_save" title="등록" ev:onclick="scwin.btn_save_onclick">
+                <xf:label><![CDATA[등록]]></xf:label>
+            </xf:trigger>
+        </xf:group>
+    </body>
+</html>

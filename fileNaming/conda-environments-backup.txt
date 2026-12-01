@@ -1,0 +1,4 @@
+C:\Users\DATA\AppData\Local\anaconda3\envs\py_39
+C:\Users\DATA\AppData\Local\anaconda3\envs\py_312
+c:\Users\DATA\AppData\Local\anaconda3\envs\py_312
+C:\Users\DATA\AppData\Local\anaconda3\envs\py_311

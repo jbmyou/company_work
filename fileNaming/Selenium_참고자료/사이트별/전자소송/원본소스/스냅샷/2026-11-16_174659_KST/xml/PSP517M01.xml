@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+가상계좌납부안내 화면 XML
+
+============ ============ ==========================
+ Date         Author       Description
+============ ============ ==========================
+2022.05.16.   전성영       [NELS]최초 생성
+============ ============ ==========================
+-->
+<html xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:ev="http://www.w3.org/2001/xml-events"
+    xmlns:w2="http://www.inswave.com/websquare" xmlns:xf="http://www.w3.org/2002/xforms">
+   <head meta_screenName="소송비용납부_가상계좌납부안내">
+    	<w2:type>DEFAULT</w2:type>
+        <w2:buildDate/>
+        <xf:model>
+        	<xf:instance>
+        		<data xmlns="" />
+        	</xf:instance>
+        	<w2:dataCollection baseNode="map">
+        		<w2:dataMap baseNode="map" id="dma_vtulAcntInfP" style="">
+        			<w2:keyInfo>
+        				<w2:key dataType="text" id="elpPaymDlngNo" name="소송포털지불거래번호"></w2:key>
+        				<w2:key dataType="text" id="calnScrnId" name="호출화면ID"></w2:key>
+        			</w2:keyInfo>
+        		</w2:dataMap>
+        		<w2:dataMap baseNode="map" id="dma_vtulAcntInfR" style="">
+        			<w2:keyInfo>
+        				<w2:key id="elpPaymDlngNo" name="소송포털지불거래번호" dataType="text"></w2:key>
+        				<w2:key id="bankCd" name="은행코드" dataType="text"></w2:key>
+        				<w2:key id="vtulEnacno" name="가상암호화계좌번호" dataType="text"></w2:key>
+        				<w2:key id="jdcpcOfcwkTaskTypCd" name="재판사무업무유형코드" dataType="text"></w2:key>
+        				<w2:key id="cortCd" name="법원코드" dataType="text"></w2:key>
+        				<w2:key id="csNo" name="사건번호" dataType="text"></w2:key>
+        				<w2:key id="pblcnDt" name="발행일시" dataType="text"></w2:key>
+        				<w2:key id="elpUserId" name="소송포털사용자ID" dataType="text"></w2:key>
+        				<w2:key id="payMensKndCd" name="납부수단종류코드" dataType="text"></w2:key>
+        				<w2:key id="stmpGrsAmt" name="인지총금액" dataType="text"></w2:key>
+        				<w2:key id="dlvrfGrsAmt" name="송달료총금액" dataType="text"></w2:key>
+        				<w2:key id="cortStorgAmt" name="법원보관금금액" dataType="text"></w2:key>
+        				<w2:key id="payAmt" name="납부금액" dataType="text"></w2:key>
+        				<w2:key id="elctnPayPaymPrcsStatCd" name="전자납부지불처리상태코드" dataType="text"></w2:key>
+        				<w2:key id="payCstRmk" name="납부비용비고" dataType="text"></w2:key>
+        				<w2:key id="frstInptUserId" name="최초입력사용자ID" dataType="text"></w2:key>
+        				<w2:key id="cortNm" name="법원명" dataType="text"></w2:key>
+        				<w2:key id="csNoNm" name="사건번호명" dataType="text"></w2:key>
+        				<w2:key id="bankNm" name="은행명" dataType="text"></w2:key>
+        				<w2:key id="payMensKndNm" name="납부수단종류명" dataType="text"></w2:key>
+        				<w2:key id="calnScrnId" name="호출화면" dataType="text"></w2:key>
+        				<w2:key id="cortCsNoNm" name="법원사건번호명" dataType="text"></w2:key>
+        			</w2:keyInfo>
+        			<w2:data>
+
+
+
+
+
+
+
+
+
+        			</w2:data>
+        		</w2:dataMap>
+        	</w2:dataCollection>
+        	<w2:workflowCollection></w2:workflowCollection>
+        	<xf:submission id="sbm_selectVtulAcntInf" ref="data:json,dma_vtulAcntInfP"
+        		target='data:json,{"id":"dma_vtulAcntInfR","key":"data.dma_vtulAcntInfR"}' action="/psp/psp517/selectVtulAcntInf.on" method="post"
+        		mediatype="application/json" encoding="UTF-8" instance="" replace="" errorHandler="" customHandler="" mode="asynchronous"
+        		processMsg="" ev:submit="" ev:submitdone="scwin.sbm_selectVtulAcntInf_submitdone" ev:submiterror="" abortTrigger="">
+        	</xf:submission>
+        </xf:model>
+        <script type="text/javascript" lazy="false"><![CDATA[
+/**  ============= 화면 변수/전역변수 ==================== **/
+let wfparam = null;
+var movePage = null;
+/**  ============= 화면 변수/전역변수 ==================== **/
+
+/**
+* 화면 pageload 이벤트
+*
+* ============= ============ ==========================
+*  Date          Author       Description
+* ============= ============ ==========================
+*  2023.05.16.  전성영        [NELS]최초 생성
+* ============= ============ ==========================
+*/
+scwin.onpageload = function () {
+    _debug("[PSP515M01#onpageload] 로드됨. frame ID : " + $p.getFrameId() + " ");
+
+    wfparam = psp.getPageInit($p);
+    movePage = wfparam.m;
+
+    _debug("[PSP515M01#onpageload]", "<page param>", wfparam);
+    if (wfparam.dma_rsltMoveData != null && wfparam.dma_rsltMoveData != "") {
+        dma_vtulAcntInfP.setJSON(wfparam.dma_rsltMoveData);
+
+    } else {
+        window.location.href = "index.on?m=" + movePage;
+    }
+
+    _debug("[PSP515M01#onpageload] 로드됨. frame ID : " + $p.getFrameId() + " ");
+
+    com.executeSubmission(sbm_selectVtulAcntInf); //가상계좌채번결과조회
+
+};
+
+
+scwin.onpageunload = function () {
+
+};
+
+/**
+ * 가상계좌내역 출력
+ * @param	N/A
+ * @return	N/A
+ * @see		ECF710_10.js fnOpenVtYsj()
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.05.16.   전성영        [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.btn_vtulAcntInf_onclick = function (e) {
+    pspscrn.vtulAcntInf(dma_vtulAcntInfP.get("elpPaymDlngNo"));
+};
+
+/**
+ * 가상계좌채번 결과
+ *
+ * @param	N/A
+ * @return	N/A
+ * @see		ECF710_10.js load()
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.05.16.   전성영        [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.sbm_selectVtulAcntInf_submitdone = function(e) {
+
+};
+
+
+/**
+ * 가상계좌내역 화면으로 이동
+ *
+ * @param	N/A
+ * @return	N/A
+ * @see		ECF710_10.js fnGotoPage()
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.06.23.   전성영        [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.btn_confirm_onclick = function(e) {
+    //발급일자 설정
+    var param = {
+        "pblcnYmd": pspdate.cfGetToday()
+    }
+    psp.loadPage('PSP531M01', param);
+};
+]]></script>
+	<style type="text/css"><![CDATA[
+
+		 ]]></style>
+    </head>
+    <body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+    <!--
+    	<xf:group style="" id='' class="poter_wrap ">
+    		<w2:wframe style="" id="" class="header" src="/psp/ui/pspmain/PSPMainFHeader.xml"></w2:wframe>
+    		<w2:wframe class="pg_location" id="" src="/psp/ui/pspmain/PSPMainFLocation.xml" style=""></w2:wframe>
+    		<xf:group style="" id="" class="container inner">
+    		 <w2:wframe style="" id="" class="lnb" src="/psp/ui/pspmain/PSPMainFLnb.xml"></w2:wframe>-->
+    		 <xf:group style="" id="" class="content PSP517M01">
+    		  <xf:group class="titlearea mt0" id="" style="">
+    		   <w2:textbox class="title dsInb" id="" label="소송비용납부" style="" tagname="h2"></w2:textbox>
+    		  </xf:group>
+    		  <w2:span class="con_tit ic" id="" label="가상계좌를 이용한 소송비용 납부안내" style="display:block;"></w2:span>
+    		  <w2:span class="con_stit ic" id="" label="" style="" ref="data:dma_vtulAcntInfR.cortCsNoNm"></w2:span>
+    		  <w2:textbox class="mb10" escape="false" id=""
+    		   label='납부정보를 입력하신 &lt;font class="fc_blue"&gt;소송비용은 즉시 아래 전용 입금계좌로 계좌이체&lt;/font&gt;하시기 바랍니다.&lt;/b&gt;' style="">
+    		  </w2:textbox>
+    		  <xf:group class="w2tb tbl" id="" style="width:100%;" tagname="table">
+    		   <w2:attributes>
+    		    <w2:summary></w2:summary>
+    		   </w2:attributes>
+    		   <xf:group tagname="caption"></xf:group>
+    		   <xf:group tagname="colgroup">
+    		    <xf:group style="width:25.00%;" tagname="col"></xf:group>
+    		    <xf:group style="width:25.00%;" tagname="col"></xf:group>
+    		    <xf:group style="width:25.00%;" tagname="col"></xf:group>
+    		    <xf:group style="width:25.00%" tagname="col"></xf:group>
+    		    <xf:group style="width:25.00%" tagname="col"></xf:group>
+    		    <xf:group style="width:25.00%" tagname="col"></xf:group>
+    		   </xf:group>
+    		   <xf:group style="" tagname="tr">
+    		    <xf:group class="w2tb_th" id="" style="" tagname="th">
+    		     <w2:attributes>
+    		      <w2:scope>row</w2:scope>
+    		     </w2:attributes>
+    		     <w2:span id="" label="납부은행" style=""></w2:span>
+    		    </xf:group>
+    		    <xf:group class="w2tb_td" headers="thr63" tagname="td">
+    		     <w2:attributes></w2:attributes>
+    		     <w2:span id="" label="" style="" ref="data:dma_vtulAcntInfR.bankNm"></w2:span>
+    		    </xf:group>
+    		    <xf:group class="w2tb_th" id="" tagname="th">
+    		     <w2:attributes></w2:attributes>
+    		     <w2:span id="" label="가상계좌번호" style=""></w2:span>
+    		    </xf:group>
+    		    <xf:group class="w2tb_td" headers="thr64" style="" tagname="td">
+    		     <w2:span id="" label="" style="" ref="data:dma_vtulAcntInfR.vtulEnacno"></w2:span>
+    		    </xf:group>
+    		    <xf:group class="w2tb_th" id="" style="" tagname="th">
+    		     <w2:attributes>
+    		      <w2:scope>row</w2:scope>
+    		     </w2:attributes>
+    		     <w2:span id="" label="납부금액" style=""></w2:span>
+    		    </xf:group>
+    		    <xf:group class="w2tb_td" headers="thr65" style="" tagname="td">
+    		     <w2:span id="" label="" style="" ref="data:dma_vtulAcntInfR.payAmt" dataType="number" displayFormat="#,### 원"></w2:span>
+    		    </xf:group>
+    		   </xf:group>
+    		  </xf:group>
+    		  <xf:group class="info_list tybg2" id="" style="">
+    		   <xf:group id="" style="" tagname="ul">
+    		    <xf:group class="list" id="" style="" tagname="li">
+    		     <w2:span class="txt " id="" label="가상계좌 납부는 각 은행별 계좌이체 수수료 이외 별도의 전자결제 수수료가 부과되지 않습니다." style=""></w2:span>
+    		    </xf:group>
+    		   <xf:group class="list" id="" style="" tagname="li">
+    		     <w2:span class="txt " id="" label="가상계좌번호 발급 및 납부내역은 [납부/환급&gt;가상계좌내역] 메뉴에서 다시 확인할 수 있습니다." style=""></w2:span>
+    		    </xf:group></xf:group>
+    		  </xf:group>
+    		  <xf:group class="btn_group " id="" style="">
+    		   <xf:trigger class="btn_cm lg tempSave" id="btn_vtulAcntInf" style="" type="button" ev:onclick="scwin.btn_vtulAcntInf_onclick" title="가상계좌청보출력">
+    		    <xf:label><![CDATA[가상계좌정보출력]]></xf:label>
+    		   </xf:trigger>
+    		   <xf:trigger class="btn_cm lg confirm" id="btn_confirm" style="" type="button" ev:onclick="scwin.btn_confirm_onclick" title="확인">
+    		    <xf:label><![CDATA[확인]]></xf:label>
+    		   </xf:trigger>
+    		  </xf:group>
+    		 </xf:group>
+    		 <xf:group class="content PSP517M02" id="" style="display:none;">
+    		  <xf:group class="titlearea ty1 mt0 mb0 ofh" id="" style="">
+    		   <w2:textbox class="title dsInb" id="" label="소송비용납부" style="" tagname="h2"></w2:textbox>
+    		  </xf:group>
+    		  <w2:span class="con_tit ic" id="" label="가상계좌를 이용한 소송비용 납부안내" style="display:block;"></w2:span>
+    		  <w2:textbox class="fc_green mb10" escape="false" id=""
+    		   label="&lt;b&gt;납부정보를 입력하신 소송비용은 즉시 아래 전용 입금계좌로 계좌이체하시기 바랍니다.&lt;/b&gt;" style="">
+    		  </w2:textbox>
+    		  <w2:gridView autoFit="none" autoFitMinWidth="" captionTitle="가상계좌발급목록:번호,법원,사건번호,납부대상,납부은행,가상계좌번호,납부금액 정보를 제공" class="grid ty1" dataList="data:dataList23"
+    		   defaultCellHeight="" id="grid_c" readOnly="true" rowNumHeaderValue="번호" rowNumVisible="true" rowNumWidth="50" scrollByColumn=""
+    		   scrollByColumnAdaptive="" style="width:100%;height:130px;" tooltipDisplay="false" visibleRowNum="5">
+    		   <w2:caption id="caption1" style="" value="this is a grid caption."></w2:caption>
+    		   <w2:header id="header1" style="">
+    		    <w2:row id="row1" style="">
+    		     <w2:column displayMode="label" id="column6" inputType="text" style="height:20px" value="법원" width="70"></w2:column>
+    		     <w2:column displayMode="label" id="column5" inputType="text" style="height:20px" value="사건번호" width="70"></w2:column>
+    		     <w2:column displayMode="label" id="column4" inputType="text" style="height:20px" value="납부대상" width="70"></w2:column>
+    		     <w2:column displayMode="label" id="column3" inputType="text" style="height:20px" value="납부은행" width="70"></w2:column>
+    		     <w2:column displayMode="label" id="column2" inputType="text" style="height:20px" value="가상계좌번호" width="70"></w2:column>
+    		     <w2:column displayMode="label" id="column1" inputType="text" style="height:20px" value="납부금액" width="70"></w2:column>
+    		    </w2:row>
+    		   </w2:header>
+    		   <w2:gBody id="gBody1" style="">
+    		    <w2:row id="row2" style="">
+    		     <w2:column displayMode="label" id="col2" inputType="text" style="height:20px" value="" width="70"></w2:column>
+    		     <w2:column displayMode="label" id="col3" inputType="text" style="height:20px" value="" width="70"></w2:column>
+    		     <w2:column displayMode="label" id="col4" inputType="text" style="height:20px" value="" width="70"></w2:column>
+    		     <w2:column displayMode="label" id="col5" inputType="text" style="height:20px" value="" width="70"></w2:column>
+    		     <w2:column displayMode="label" id="col6" inputType="text" style="height:20px" value="" width="70"></w2:column>
+    		     <w2:column dataType="number" displayFormat="###,###원" displayMode="label" id="col7" inputType="text" style="height:20px"
+    		      value="" width="70">
+    		     </w2:column>
+    		    </w2:row>
+    		   </w2:gBody>
+    		  </w2:gridView>
+    		  <xf:group class="info_list tybg2" id="" style="">
+    		   <xf:group id="" style="" tagname="ul">
+    		    <xf:group class="list" id="" style="" tagname="li">
+    		     <w2:span class="txt " id="" label="가상계좌 납부는 각 은행별 계좌이체 수수료 이외 별도의 전자결제 수수료가 부과되지 않습니다." style=""></w2:span>
+    		    </xf:group>
+    		   </xf:group>
+    		   <xf:group id="" style="" tagname="ul">
+    		    <xf:group class="list" id="" style="" tagname="li">
+    		     <w2:span class="txt " id="" label="가상계좌번호 발급 및 납부내역은 [납부/환급&gt;가상계좌내역] 메뉴에서 다시 확인할 수 있습니다." style=""></w2:span>
+    		    </xf:group>
+    		   </xf:group>
+    		  </xf:group>
+    		  <xf:group class="btn_group " id="" style="">
+    		   <xf:trigger class="btn_cm lg tempSave" ev:onclick="scwin.vir_acc_onclick" id="trigger1" style="" type="button" title="가상계좌정보출력">
+    		    <xf:label><![CDATA[가상계좌정보출력]]></xf:label>
+    		   </xf:trigger>
+    		   <xf:trigger class="btn_cm lg confirm" id="" style="" type="button" title="확인">
+    		    <xf:label><![CDATA[확인]]></xf:label>
+    		   </xf:trigger>
+    		  </xf:group>
+    		 </xf:group>
+    		 <!--
+    		</xf:group>
+
+    		<xf:group class="right_cnts" id="" style="">
+<w2:wframe class="right_menus" id="" src="/psp/ui/pspmain/PSPMainFQuick.xml" style=""></w2:wframe>
+<w2:wframe class="topBtn_guick" id="" src="/psp/ui/pspmain/PSPMainFChatBot.xml" style=""></w2:wframe>
+</xf:group>
+    		<w2:wframe style="" id="" class="footer" src="/psp/ui/pspmain/PSPMainFFooter.xml"></w2:wframe>
+
+
+    	</xf:group>-->
+    </body>
+</html>

@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!--
+#PSPC7PP02.xml : 사건공증정보 선택
+
+============ ============ ==========================
+ Date         Author       Description
+============ ============ ==========================
+2023.08.25.   승형우       [NELS]최초 생성
+============ ============ ==========================
+-->
+<html xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:ev="http://www.w3.org/2001/xml-events"
+    xmlns:w2="http://www.inswave.com/websquare" xmlns:xf="http://www.w3.org/2002/xforms">
+    <head meta_screenName="사건공증정보 선택">
+        <w2:type>DEFAULT</w2:type>
+        <w2:buildDate/>
+        <xf:model>
+            <xf:instance>
+                <data xmlns=""/>
+            </xf:instance>
+            <w2:dataCollection baseNode="map">
+                <w2:dataMap baseNode="map" id="dma_search" dataType="text">
+                    <w2:keyInfo>
+                        <w2:key id="systmCd" name="시스템코드" dataType="text"></w2:key>
+                        <w2:key id="cortCd" name="법원코드" dataType="text"></w2:key>
+                        <w2:key id="csNo" name="사건번호" dataType="text"></w2:key>
+                        <w2:key id="jdcpcOfcwkTaskTypCd" name="재판사무유형코드" dataType="text"></w2:key>
+                        <w2:key id="ofdocDvsCd" name="문건구분코드" dataType="text"></w2:key>
+                        <w2:key id="ntznPrcsUnitTypCd" name="공증처리단위유형코드" dataType="text"></w2:key>
+                    </w2:keyInfo>
+                </w2:dataMap>
+                <w2:dataList baseNode="list" repeatNode="map" id="dlt_csNtznList" saveRemovedData="true">
+                    <w2:columnInfo>
+                        <w2:column id="rdo" name="선택" dataType="text"></w2:column>
+                        <w2:column id="systmCd" name="시스템코드" dataType="text"></w2:column>
+                        <w2:column id="cortCd" name="법원코드" dataType="text"></w2:column>
+                        <w2:column id="csNo" name="사건번호" dataType="text"></w2:column>
+                        <w2:column id="jdcpcOfcwkTaskTypCd" name="재판사무유형코드" dataType="text"></w2:column>
+                        <w2:column id="btprtDvsCd" name="당사자구분코드" dataType="text"></w2:column>
+                        <w2:column id="btprtDvsCdNm" name="당사자구분코드명" dataType="text"></w2:column>
+                        <w2:column id="btprtNm" name="당사자명" dataType="text"></w2:column>
+                        <w2:column id="btprtSeq" name="당사자일련번호" dataType="text"></w2:column>
+                        <w2:column id="ntznDvsCd" name="공증구분코드" dataType="text"></w2:column>
+                        <w2:column id="ntznDvsCdNm" name="공증구분코드명" dataType="text"></w2:column>
+                        <w2:column id="ntznTrgtYmd" name="공증대상일자" dataType="text"></w2:column>
+                        <w2:column id="ntznPrcsUserPstnCd" name="공증처리사용자직위코드" dataType="text"></w2:column>
+                        <w2:column id="ntznPrtcpoNm" name="공증참여관명" dataType="text"></w2:column>
+                        <w2:column id="ntznRmk" name="공증비고" dataType="text"></w2:column>
+                        <w2:column id="ntznPrcsStatCd" name="공증처리상태코드" dataType="text"></w2:column>
+                        <w2:column id="ntznPrcsUnitTypCd" name="공증처리단위유형코드" dataType="text"></w2:column>
+                    </w2:columnInfo>
+                </w2:dataList>
+            </w2:dataCollection>
+            <w2:workflowCollection></w2:workflowCollection>
+            <xf:submission id="sbm_getCsNtznList" ref='data:json,[{"id":"dma_search"}]' target='data:json,{"id":"dlt_csNtznList","key":"data.dlt_csNtznList"}' 
+                action="/psp/pspC7p/getCsNtznList.on" method="post" mediatype="application/json" encoding="UTF-8" instance="" replace="" errorHandler="" 
+                customHandler="" mode="asynchronous" processMsg="사건공증목록 조회중입니다." ev:submit="" ev:submitdone="scwin.sbm_getCsNtznList_submitdone" 
+                ev:submiterror="" abortTrigger="">
+            </xf:submission>
+        </xf:model>
+        <script src="/psp/cm/js/biz/pspdoc.js" scopeExternal="true" cache="false"/>
+        <script src="/psp/cm/js/pspcom.js"/>
+        <script type="text/javascript" lazy="false"><![CDATA[
+/**
+ * PSPC7PP02.xml : 사건공증정보 선택
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.08.25.   승형우       [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+
+/* 화면 변수 */
+var _w_param = null;
+
+/**
+ * 화면 pageload 이벤트
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.08.25.   승형우       [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.onpageload = function() {
+    var pageparam = psp.getPageInit($p); // $p == scwin.$w
+    _w_param = $p.getParameter("paramData"); //scwin.$w
+    
+    psp.init_popup();
+    
+    scwin.getCsNtznList();
+};
+
+/**
+ *  사건공증목록 조회
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.08.25.   승형우       [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.getCsNtznList = function() {
+    dma_search.set("systmCd", _w_param.systmCd);
+    dma_search.set("cortCd", _w_param.cortCd);
+    dma_search.set("csNo", _w_param.csNo);
+    dma_search.set("jdcpcOfcwkTaskTypCd", _w_param.jdcpcOfcwkTaskTypCd);
+    dma_search.set("ofdocDvsCd", _w_param.ofdocDvsCd);
+    dma_search.set("ntznPrcsUnitTypCd", "2");
+    
+    com.executeSubmission(sbm_getCsNtznList);
+}
+
+/**
+ *  사건공증목록 조회 서브미션 콜백
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.08.25.   승형우       [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.sbm_getCsNtznList_submitdone = function(e) {
+    if(_w_param.ntznDvsCd) {
+        for(var i=0; i<dlt_csNtznList.getRowCount(); i++) {
+            var ntznDvsCd = dlt_csNtznList.getCellData(i, "ntznDvsCd");
+            if(_w_param.ntznDvsCd == ntznDvsCd) {
+                grd_csNtznList.setCellChecked(i, "rdo", true);
+                break;
+            }
+        }
+    }
+};
+
+/**
+ * 취소 버튼 클릭 이벤트
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.08.25.   승형우       [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.btn_cancel_onclick = function(e) {
+    com.win.closePopup(_w_param.callbackFn, {result:false});
+};
+
+/**
+ * 확인 버튼 클릭 이벤트
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.08.25.   승형우       [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.btn_confirm_onclick = function(e) {
+    var rows = grd_csNtznList.getCheckedIndex(0);
+    if(0 == rows.length || 1 < rows.length) {
+        scutilo.showMsg(scglblo.MSG.WARN, scutilo.getMsg(pspmsg.PSP.W_0002)); //"한건을 선택해 주세요"
+        return false;
+    }
+    com.win.closePopup(_w_param.callbackFn, {result:true, data:dlt_csNtznList.getRowJSON(rows[0])});
+};
+]]></script>
+    </head>
+    <body ev:onpageload="scwin.onpageload">
+        <xf:group class="popup_wrap">
+            <xf:group class="popup_content PSPC7PP02">
+                <w2:gridView checkAllType="include" dataList="data:dlt_csNtznList" defaultCellHeight="36" id="grd_csNtznList"
+                    readOnly="true" scrollByColumn="false" scrollByColumnAdaptive="false" style="width:100%;height:197px;"
+                    autoFit="none" noResultMessageVisibleAlways="true" captionAuto="false">
+                    <w2:caption value="사건공증목록 : 선택, 공증항목, 공증대상을 나타낸 표"></w2:caption>
+                    <w2:header>
+                        <w2:row>
+                            <w2:column width="50" inputType="text" style="height:36px" id="" value="선택" displayMode="label"></w2:column>
+                            <w2:column width="200" inputType="text" style="height:36px" id="column2" value="공증항목" displayMode="label"></w2:column>
+                            <w2:column width="80" inputType="text" style="height:36px" id="column3" value="공증대상" displayMode="label"></w2:column>
+                        </w2:row>
+                    </w2:header>
+                    <w2:gBody>
+                        <w2:row>
+                            <w2:column width="50" inputType="radio" style="height:36px" id="rdo" value="" displayMode="label" readOnly="false" class="pl20" radioLabelColumn="ntznDvsCdNm,ntznTrgtYmd"></w2:column>
+                            <w2:column width="200" id="ntznDvsCdNm" textAlign="center"></w2:column>
+                            <w2:column width="80" id="ntznTrgtYmd" textAlign="center" displayFormat="####.##.##"></w2:column>
+                        </w2:row>
+                    </w2:gBody>
+                </w2:gridView>
+                <xf:group class="btn_group">
+                    <xf:trigger type="button" class="btn_cm pop" id="btn_cancel" ev:onclick="scwin.btn_cancel_onclick" title="취소">
+                        <xf:label><![CDATA[취소]]></xf:label>
+                    </xf:trigger>
+                    <xf:trigger type="button" class="btn_cm pop confirm" id="btn_confirm" ev:onclick="scwin.btn_confirm_onclick" title="확인">
+                        <xf:label><![CDATA[확인]]></xf:label>
+                    </xf:trigger>
+                </xf:group>
+            </xf:group>
+        </xf:group>
+    </body>
+</html>

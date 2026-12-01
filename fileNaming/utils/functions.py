@@ -34,6 +34,8 @@ deposit_dtype = {'채무자키':str, '입금키':str, '계좌키':str, '계좌�
 reduction_dtype = {'채무자키':str, '계좌키':str, '감면키':str}
 installment_dtype = {'채무자키':str, '계좌키':str, '분납키':str}
 memo_dtype = {'채무자키':str, '메모키':str}
+work_log_dtype = {'채무자키':str, '업무기록키':str}
+print_log_dtype = {'채무자키':str, '인쇄기록키':str}
 
 통합_dtype = {**debt_dtype, **account_dtype, **grt_dtype, **rehabilitation_dtype, **credit_dtype, **nauri_credit_dtype, 
             **event_dtype, **deposit_dtype, **reduction_dtype, **installment_dtype, **memo_dtype}

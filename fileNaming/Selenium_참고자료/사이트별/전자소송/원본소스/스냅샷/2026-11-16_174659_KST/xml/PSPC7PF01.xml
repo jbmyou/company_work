@@ -1,0 +1,924 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+#PSPC7PF01.xml : 제증명-신청정보
+
+============ ============ ==========================
+ Date         Author       Description
+============ ============ ==========================
+2023.05.09.   서인호       [NELS]최초 생성
+2023.08.23.   승형우       소스 수정 및 보완
+2026.05.28.   김상미       [26A-PSP-0070]인터넷제증명 수동발급대상 확대(신청, 집행)
+2026.06.04.   김상미       [26A-PSP-0079]법무사 인터넷제증명 수동발급가능 제증명 종류 적용
+============ ============ ==========================
+-->
+<html xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:ev="http://www.w3.org/2001/xml-events"
+    xmlns:w2="http://www.inswave.com/websquare" xmlns:xf="http://www.w3.org/2002/xforms">
+    <head meta_screenName="제증명-신청정보" meta_vertical_guides="" meta_horizontal_guides="">
+        <w2:type>DEFAULT</w2:type>
+        <w2:buildDate/>
+        <xf:model>
+            <xf:instance>
+                <data xmlns="" />
+            </xf:instance>
+            <w2:dataCollection baseNode="map">
+                <w2:dataMap baseNode="map" id="dma_search">
+                    <w2:keyInfo>
+                        <w2:key id="elpEcdocNo" name="소송포털전자문서번호" dataType="text"></w2:key>
+                        <w2:key id="elpFrmlWrtScrnDtlSeq" name="소송포털서식작성화면명" dataType="text"></w2:key>
+                        <w2:key id="elpFrmlWrtScrnDtlSeqSub" name="소송포털서식작성화면명" dataType="text"></w2:key>
+                    </w2:keyInfo>
+                </w2:dataMap>
+                <w2:dataMap baseNode="map" id="dma_ntznSearch" dataType="text">
+                    <w2:keyInfo>
+                        <w2:key id="systmCd" name="시스템코드" dataType="text"></w2:key>
+                        <w2:key id="cortCd" name="법원코드" dataType="text"></w2:key>
+                        <w2:key id="csNo" name="사건번호" dataType="text"></w2:key>
+                        <w2:key id="jdcpcOfcwkTaskTypCd" name="재판사무유형코드" dataType="text"></w2:key>
+                        <w2:key id="ofdocDvsCd" name="문건구분코드" dataType="text"></w2:key>
+                        <w2:key id="ntznPrcsUnitTypCd" name="공증처리단위유형코드" dataType="text"></w2:key>
+                    </w2:keyInfo>
+                </w2:dataMap>
+                <w2:dataMap baseNode="map" id="dma_save">
+                    <w2:keyInfo>
+                        <w2:key id="elpEcdocNo" name="소송포털전자문서번호" dataType="text"></w2:key>
+                        <w2:key id="elpFrmlWrtScrnDtlSeq" name="소송포털서식작성화면상세순번" dataType="text"></w2:key>
+                        <w2:key id="ofdocDvsCd" name="문건구분코드" dataType="text"></w2:key>
+                        <w2:key id="aplyDvs" name="신청구분" dataType="text"></w2:key>
+                        <w2:key id="issuLttCnt" name="발급통수" dataType="text"></w2:key>
+                        <w2:key id="pveIssuYn" name="수동발급여부" dataType="text"></w2:key>
+                        <w2:key id="ntznDvs" name="공증구분코드" dataType="text"></w2:key>
+                        <w2:key id="ntznDvsCd" name="공증코드" dataType="text"></w2:key>
+                        <w2:key id="ntznDvsCdNm" name="공증코드명" dataType="text"></w2:key>
+                        <w2:key id="regCrtrcSeq" name="등록재판서순번" dataType="text"></w2:key>
+                        <w2:key id="crtrcSeq" name="재판서순번" dataType="text"></w2:key>
+                        <w2:key id="dlvrblNm" name="송달물명" dataType="text"></w2:key>
+                        <w2:key id="dlvrRgstNo" name="송달처구분코드" dataType="text"></w2:key>
+                    </w2:keyInfo>
+                </w2:dataMap>
+            </w2:dataCollection>
+            <w2:workflowCollection></w2:workflowCollection>
+            <xf:submission id="sbm_saveAplyInf" ref='data:json,["dma_save","dma_ntznSearch"]'
+                target='' action="/psp/pspC7p/saveAplyInf.on" method="post" mediatype="application/json"
+                encoding="UTF-8" instance="" replace="" errorHandler="" customHandler="" mode="asynchronous" processMsg="저장중입니다."
+                ev:submit="" ev:submitdone="scwin.sbm_saveAplyInf_submitdone" ev:submiterror="scwin.sbm_saveAplyInf_submiterror" abortTrigger="">
+            </xf:submission>
+            <xf:submission id="sbm_getAplyInf" ref="data:json,dma_search" target='data:json,{"id":"dma_save","key":"data.dma_save"}' 
+                action="/psp/pspC7p/getAplyInf.on" method="post" mediatype="application/json" encoding="UTF-8" instance="" replace="" 
+                errorHandler="" customHandler="" mode="asynchronous" processMsg="" ev:submit="" ev:submitdone="scwin.sbm_getAplyInf_submitdone" 
+                ev:submiterror="" abortTrigger="">
+            </xf:submission>
+        </xf:model>
+        <script src="/psp/cm/js/biz/pspdoc.js" scopeExternal="true" cache="false"/>
+        <script type="text/javascript" lazy="false"><![CDATA[
+/**
+ * PSPC7PF01.xml : 제증명-신청정보
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.06.13.   서인호       [NELS]최초 생성
+ *  2023.08.23.   승형우       소스 수정 및 보완
+ * ============= ============ ==========================
+ */
+
+/**  ============= 화면 변수/전역변수 ==================== **/
+scwin.pgmId = "PSPC7PF01";  //현재 프레임 ID
+scwin.dmaDocmt = null;      //(현재 서브프레임) 부모창의 "dma_docmt" 데이터맵 참조
+scwin.subparam = null;      //onload 때 서브프레임으로서 가져오는 param
+scwin.txOpts = null;        //호출하는 부모 프레임ID에서 전달하는 옵션값
+scwin.subResult = {         //부모 프레임에 전달할 옵션 값
+    "elpEcdocNo": scutilo.isEmpty(scwin.dmaDocmt) ? "" : scwin.dmaDocmt.get("elpEcdocNo"),
+    "_pgmId": scwin.pgmId,
+    "wfmId": $p.getFrameId(),
+    "txIsTmpr": scutilo.isEmpty(scwin.txOpts) ? "" : scwin.txOpts["txIsTmpr"],
+    "successYn": "",
+    "errorMsg": "",
+    "isPveIssu": ""
+};
+scwin.isPveIssu = true; //ASIS 화면구분 (true : ecf630.jsp / false : ecf610.jsp)
+scwin.isCdtlPveIssu = false; //조건부 수동발급여부 (수동발급확대대상 신청,집행 사건구분은 송달/확정공증완료 항목에 대해서만 수동발급 신청가능)   
+
+/**
+ * 화면 pageload 이벤트
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.06.13.   서인호       [NELS]최초 생성
+ *  2023.08.23.   승형우       소스 수정 및 보완
+ * ============= ============ ==========================
+ */
+scwin.onpageload = function() {
+    // 서브 프레임 기본 설정
+    scwin.subparam = psp.getSubPageInit($p);
+    scwin.pageparam = psp.getPageInit($p);
+    scscrno.setScPgmId(scwin.pageparam.pPgmId);
+
+    scwin.dmaDocmt = psp.componentById("dma_docmt", "pfwork");
+
+    // 부모프레임에 dma_docmt를 가져오지 못한다면 에러 처리
+    if(scutilo.isEmpty(scwin.dmaDocmt)) {
+        scutilo.showMsg(scglblo.MSG.ERROR, scutilo.getMsg(pspmsg.PSP.E_0400, '화면 로드')); // E_0400: "<%s> 처리 중 오류가 발생하였습니다."
+        _error(scwin.pgmId, "프레임이 부모프레임의 dma_docmt를 가져오지 못했습니다.");
+        return false;
+    }
+    
+    //ASIS 페이지 유형을 판단
+    scwin.getPveIssuYn();
+    scwin.initPage();
+    
+    scwin.setEcdocPayTrgtYn();
+
+    //재증명 신청정보 조회
+    scwin.getAplyInf();
+};
+
+/**
+ * ASIS 화면 분기를 판단하는 함수 - 임시작성
+ * 진입화면 PSPA2HM01.xml 작성되면 추후 수정 필요
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.08.24.             [NELS]최초 생성
+ *  2026.05.28.             [26A-PSP-0070]인터넷제증명 수동발급대상 확대(신청, 집행)
+ * ============= ============ ==========================
+ */
+scwin.getPveIssuYn = function() {
+    /*
+    var ofdocDvsCd = scwin.dmaDocmt.get("ofdocDvsCd");
+    var ntznDvs = scwin.dmaDocmt.get("ntznDvs");
+    scwin.isPveIssu = getPveIssuYn(ofdocDvsCd, ntznDvs);
+    */
+    var ofdocDvsCd = scwin.dmaDocmt.get("ofdocDvsCd");
+    //자동이 불가한 제증명 수동발급 강제 처리
+    if(psp.C.SD_JM != ofdocDvsCd        //송달증명
+        && psp.C.HJ_JM != ofdocDvsCd    //확정증명
+        && psp.C.SDHJ_JM != ofdocDvsCd  //송달및확정증명
+        && psp.C.PG_JB != ofdocDvsCd    //판결정본증명
+        && psp.C.PG_DB != ofdocDvsCd    //판결등본증명
+    ) {
+        scwin.dmaDocmt.set("pveIssuYn", "Y");
+    }
+    scwin.isPveIssu = getPveIssuYn(scwin.dmaDocmt.get("pveIssuYn"));
+    
+    //[26A-PSP-0070]사건구분에 따른 송달/확정증명 조건부 수동발급대상여부 설정  
+    var sCsDvsCd = scwin.dmaDocmt.get("csNo").substring(4,7);
+    if(psp.C.SD_JM == ofdocDvsCd && psp.C.CDTL_PVE_ISSU_CS_DVS_CD_SD_JM.indexOf(sCsDvsCd) > -1) {
+        scwin.isCdtlPveIssu =  true;
+    } else if(psp.C.HJ_JM == ofdocDvsCd && psp.C.CDTL_PVE_ISSU_CS_DVS_CD_HJ_JM.indexOf(sCsDvsCd) > -1) {
+        scwin.isCdtlPveIssu =  true;
+    }
+
+};
+//var getPveIssuYn = function(ofdocDvsCd, ntznDvs) {
+var getPveIssuYn = function(pveIssuYn) {
+    /*
+    var isPveIssu = false;
+    //송달증명, 확정증명일 경우
+    //조건에 따라 ECF630.jsp 호출
+    if(psp.C.SD_JM == ofdocDvsCd || psp.C.HJ_JM == ofdocDvsCd){
+        
+        //jjmSuBalgYN == "Y" or 법무사 / ECF630.jsp
+        //SU : 수동발급, BM : 법무사
+        if("SU" == ntznDvs || "BM" == ntznDvs) {
+            isPveIssu = true;
+        
+        //jjmSuBalgYN != "Y" / ECF610.jsp
+        //SA : 사건공증, DS : 당사자별공증, ALL : 둘다
+        //"" : 테스트데이터 정합성 문제인지 모르겠으나 값 없이 들어오는 경우 있음
+        } else {
+            isPveIssu = false;
+        }
+    
+    //집행문, 송달증명(경정결정) / ECF630.jsp
+    } else if(psp.C.JPJB_JHM == ofdocDvsCd || psp.C.SDJM_GJ == ofdocDvsCd) {
+        isPveIssu = true;
+    }
+    return isPveIssu;
+    */
+    return ("Y" == pveIssuYn ? true: false);
+};
+
+/**
+ * ASIS 화면 분기에 따른 처리
+ * 공증완료된 신청구분만 보여주기(ALL, DA, SA)
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.08.23.             [NELS]최초 생성
+ *  2026.05.28.             [26A-PSP-0070]인터넷제증명 수동발급대상 확대(신청, 집행)
+ *  2026.06.04.             [26A-PSP-0079]법무사 인터넷제증명 수동발급가능 제증명 종류 적용
+ * ============= ============ ==========================
+ */
+scwin.initPage = function() {
+    var ofdocDvsCd = scwin.dmaDocmt.get("ofdocDvsCd");
+    var ntznDvs = scwin.dmaDocmt.get("ntznDvs");
+    
+    grp_ntznItm.hide();
+    //grp_adjdoc.hide();
+    //grp_dcsnst.hide();
+    //grp_invrcd.hide();
+    
+    //ecf630.jsp
+    if(scwin.isPveIssu) {
+        var ssUserTyp    = psp.session('elpUserTypCd'); //사용자유형코드
+        var ssMstUserTyp = psp.session('uprUserTypCd'); //상위사용자유형코드
+        
+        //사용증명/배당표등본/이행권고결정등본/지급명령등본 당사자별 X 
+        if(psp.C.SY_JM == ofdocDvsCd || psp.C.BDP_DB == ofdocDvsCd || psp.C.IHDB_JHM == ofdocDvsCd || psp.C.JGMR_DB == ofdocDvsCd) {
+            rad_aplyDvs.setValue(psp.C.JJM_GBN_SA);
+            rad_aplyDvs.setDisabled(true);
+        
+        //집행문(정본포함)/송달증명(경정결정)/집행문수통부여신청(정본포함)/집행문제도부여신청(정본포함)/변제수행납입증명 사건별 X
+        } else if(psp.C.JPJB_JHM == ofdocDvsCd || psp.C.SDJM_GJ == ofdocDvsCd || psp.C.BJSHNI_JM == ofdocDvsCd) {
+            rad_aplyDvs.setValue(psp.C.JJM_GBN_DS);
+            rad_aplyDvs.setDisabled(true);
+        } else {
+            //법무사 사건별 X (일부 신청, 집행사건구분의 확정증명 신청만 사건별도 가능) 
+            //[26A-PSP-0070]수동발급확대대상 신청, 집행사건의 확정증명은 법무사도 사건별도 신청 가능하도록 처리
+            if((ssMstUserTyp == psp.C.BUBMUSA || ssMstUserTyp == psp.C.BUBMUSAHAP) || (ssUserTyp == psp.C.BUBMUSA || ssUserTyp == psp.C.BUBMUSAHAP)){
+                if(scwin.isCdtlPveIssu && psp.C.HJ_JM == ofdocDvsCd){
+                    rad_aplyDvs.setValue(psp.C.JJM_GBN_SA);
+                    rad_aplyDvs.setDisabled(false);
+                } else {
+                    rad_aplyDvs.setValue(psp.C.JJM_GBN_DS);
+                    rad_aplyDvs.setDisabled(true);
+                }
+            } else {
+                rad_aplyDvs.setValue(psp.C.JJM_GBN_SA);
+                rad_aplyDvs.setDisabled(false);
+            }
+        }
+
+        //판결정본/판결등본
+        if(psp.C.PG_JB == ofdocDvsCd || psp.C.PG_DB == ofdocDvsCd) {
+            //grp_adjdoc.show("");
+        
+        //결정정본/결정등본
+        } else if(psp.C.GJ_JB == ofdocDvsCd || psp.C.GJ_DB == ofdocDvsCd) {
+            //grp_dcsnst.show("");
+        
+        //조서정본/조서등본
+        } else if(psp.C.JS_JB == ofdocDvsCd || psp.C.JS_DB == ofdocDvsCd) {
+            //grp_invrcd.show("");
+        }
+        
+    //ecf610.jsp
+    } else {
+        //사건공증
+        if("SA" == ntznDvs) {
+            rad_aplyDvs.setValue(psp.C.JJM_GBN_SA);
+            rad_aplyDvs.setDisabled(true);
+        //당사자별공증
+        } else if("DA" == ntznDvs) {
+            rad_aplyDvs.setValue(psp.C.JJM_GBN_DS);
+            rad_aplyDvs.setDisabled(true);
+        } else {
+            rad_aplyDvs.setValue(psp.C.JJM_GBN_SA);
+            rad_aplyDvs.setDisabled(false);
+        }
+        
+        //송달증명/확정증명/송달및확정증명 시에만 공증정보 팝업이 보이도록 처리
+        //2024.08.12 송달및확정증명의 경우 공증이 쌍으로 존재해야 하므로 선택이 필요없어 제외 처리
+        if(psp.C.SD_JM == ofdocDvsCd || psp.C.HJ_JM == ofdocDvsCd) {
+            grp_ntznItm.show("");
+        }
+        
+        //자동발급의 경우 발급통수 1통만 가능하게 처리
+        grp_issuLttCnt.hide();
+        ibx_issuLttCnt.setReadOnly(true);
+    }
+    
+    //수통 가능 여부에 따른 발급통수 처리
+    if(psp.C.JPJB_JHM == ofdocDvsCd || psp.C.SY_JM == ofdocDvsCd || psp.C.JHM_JD == ofdocDvsCd) {
+        grp_issuLttCnt.hide();
+        ibx_issuLttCnt.setDisabled(true);
+    }
+    
+    ibx_aplyKnd.setValue(scwin.dmaDocmt.get("docNm"));
+    ibx_aplyKnd.setDisabled(true);
+    ibx_aplyKnd.setStyle("border", "0px");
+    scwin.rad_aplyDvs_onchange();
+};
+
+/**
+ * 재증명 신청정보 조회
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.08.23.   승형우       [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.getAplyInf = function() {
+    var elpEcdocNo = scwin.dmaDocmt.get("elpEcdocNo");
+    if(!scutilo.isEmpty(elpEcdocNo)) {
+        dma_search.set("elpEcdocNo", elpEcdocNo);               //소송포털전자문서번호
+        dma_search.set("elpFrmlWrtScrnDtlSeq", scwin.pgmId);    //소송포털서식작성화면상세순번
+        dma_search.set("elpFrmlWrtScrnDtlSeqSub", "PSPC7PF02");
+        com.executeSubmission(sbm_getAplyInf);
+    }
+};
+
+/**
+ * 재증명 신청정보 조회 서브미션 콜백
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.06.13.   서인호       [NELS]최초 생성
+ *  2023.08.23.   승형우       소스 수정
+ * ============= ============ ==========================
+ */
+scwin.sbm_getAplyInf_submitdone = function(e) {
+    //조회된 정보가 있으면 패널 색깔 변경
+    var resptxtobj = JSON.parse(e.responseText);
+    var dataObj = resptxtobj.data;
+    if(!scutilo.isEmpty(dataObj) && !scutilo.isEmpty(dataObj.dma_save)){
+        var pnlId = "pnl"+$p.getFrameId().substr(13);
+        $p.parent().scwin.changePnlColor(pnlId);
+        
+        scwin.initPage();
+        
+        dma_save.setJSON(dataObj.dma_save);
+        
+        //자동발급이 가능한 경우
+        var ofdocDvsCd = scwin.dmaDocmt.get("ofdocDvsCd");
+        if(psp.C.SD_JM == ofdocDvsCd        //송달증명
+            || psp.C.HJ_JM == ofdocDvsCd    //확정증명
+            || psp.C.SDHJ_JM == ofdocDvsCd  //송달및확정증명
+            || psp.C.PG_JB == ofdocDvsCd    //판결정본증명
+            || psp.C.PG_DB == ofdocDvsCd    //판결등본증명
+        ) {
+            //부모창 화면 그리기
+            $p.parent().scwin.getPveIssuYn();
+            $p.parent().scwin.initFramesByPveIssuYn();
+        }
+    }
+};
+
+/**
+ * [신청구분] 라디오 버튼 온체인지 이벤트
+ * 
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.08.24.             [NELS]최초 생성
+ *  2026.05.28.             [26A-PSP-0070]인터넷제증명 수동발급대상 확대(신청, 집행)
+ * ============= ============ ==========================
+ */
+scwin.rad_aplyDvs_onchange = function(info) {
+    var aplyDvs = rad_aplyDvs.getValue();
+    var ofdocDvsCd = scwin.dmaDocmt.get("ofdocDvsCd");
+
+    //사건
+    if(psp.C.JJM_GBN_SA == aplyDvs) {
+        $p.parent().scwin.panelsDisplayControl("pnl_issuBtprt", false);
+        //ECF610.jsp 페이지만 공증항목 구현
+        if(!scwin.isPveIssu) {
+            //송달증명/확정증명/송달및확정증명 시에만 공증정보 팝업이 보이도록 처리
+            //2024.08.12 송달및확정증명 제외 처리
+            if(psp.C.SD_JM == ofdocDvsCd || psp.C.HJ_JM == ofdocDvsCd) {
+                grp_ntznItm.show("");
+            }
+        }
+        if(scwin.isPveIssu) {
+            if(psp.C.PG_JB == ofdocDvsCd || psp.C.PG_DB == ofdocDvsCd) {
+                //grp_adjdoc.show("");
+            } else if(psp.C.GJ_JB == ofdocDvsCd || psp.C.GJ_DB == ofdocDvsCd) {
+                //grp_dcsnst.show("");
+            } else if(psp.C.JS_JB == ofdocDvsCd || psp.C.JS_DB == ofdocDvsCd) {
+                //grp_invrcd.show("");
+            }
+            
+            //[26A-PSP-0070]신청,집행 소송유형의 송달증명/확정증명은 수동도 공증완료대상에서 선택가능하도록 처리
+            if(scwin.isCdtlPveIssu) {
+                grp_ntznItm.show("");
+            }
+        }
+        
+        grp_btnArea.show("");
+    //당사자별
+    } else if(psp.C.JJM_GBN_DS == aplyDvs) {
+        // 신청구분이 당사자별이면 발급대상자 패널을 활성화 한다.
+        $p.parent().scwin.panelsDisplayControl("pnl_issuBtprt", true);
+        grp_ntznItm.hide();
+        //grp_adjdoc.hide();
+        //grp_dcsnst.hide();
+        //grp_invrcd.hide();
+        
+        //당사자 선택시 당사자 화면(PSPC7PF02.xml)에서 저장 호출하도록 함
+        grp_btnArea.hide();
+    }
+    
+    //좌측 서류단계를 다시 표시함
+    psp.redisplayDocSteps();
+};
+
+/**
+ * 공증항목 [선택] 버튼 클릭 이벤트
+ * 
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.08.24.   승형우       [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.btn_findNtzn_onclick = function(e) {
+    var paramInfo = {
+        systmCd             : scwin.dmaDocmt.get("systmCd"),
+        cortCd              : scwin.dmaDocmt.get("cortCd"),
+        csNo                : scwin.dmaDocmt.get("csNo"),
+        jdcpcOfcwkTaskTypCd : scwin.dmaDocmt.get("jdcpcOfcwkTaskTypCd"),
+        ofdocDvsCd          : scwin.dmaDocmt.get("ofdocDvsCd"),
+        ntznDvsCd           : dma_save.get("ntznDvsCd")
+    }
+    var callback = scwin.findNtzn_callback;
+    psp.open_popup("PSPC7PP02", "사건공증정보 선택", paramInfo, 700, 390, callback);
+};
+
+/**
+ * 공증항목 [선택] 팝업 콜백 함수
+ * 
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.08.24.   승형우       [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.findNtzn_callback = function(p) {
+    if(scutilo.isEmpty(p)) {
+        return;
+    }
+    var p = JSON.parse(JSON.stringify(p));
+    if(p.result) {
+        dma_save.set("ntznDvsCd", p.data.ntznDvsCd);
+        dma_save.set("ntznDvsCdNm", p.data.ntznDvsCdNm);
+    }
+};
+
+/**
+ * 제증명 신청정보 저장 버튼 클릭 이벤트
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.06.13.   서인호       [NELS]최초 생성
+ *  2023.08.25.   승형우       내용 수정
+ * ============= ============ ==========================
+ */
+scwin.btn_save_onclick = function(e) {
+    scwin.dsfn_save();
+}
+
+/**
+ * 제증명 신청정보 저장
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.06.13.             [NELS]최초 생성
+ *  2023.08.25.             내용 수정
+ *  2026.05.28.             [26A-PSP-0070]인터넷제증명 수동발급대상 확대(신청, 집행)
+ * ============= ============ ==========================
+ */
+scwin.dsfn_save = function(txOpts) {
+    var aplyDvs = rad_aplyDvs.getValue();
+    
+    scwin.txOpts = null;
+    if(null != txOpts) {
+        scwin.txOpts = txOpts; //호출하는 부모[형제] 프레임ID에서 전달하는 옵션값 (@see scwin.txOpts)
+
+        if(psp.C.JJM_GBN_DS == aplyDvs) {
+            if(scutilo.isNotEmpty(scwin.txOpts["txCallback"])) {
+               var callbackFnNm = scwin.txOpts["txCallback"];
+               var callbackFn = pspdoc.getFuncByNm(callbackFnNm, null); //부모창의 callbackFnNm를 구함
+               scwin.subResult["successYn"] = "Y";
+               try {
+                   callbackFn.call(null, scwin.subResult);
+               } catch(e) {
+                   scutilo.showMsg(scglblo.MSG.WARN, scutilo.getMsg(pspmsg.PSP.E_0400, "등록")); //"<%s> 처리중 오류가 발생하였습니다."
+                   _debug(e.errorMessage);
+               }
+            }
+            scwin.txOpts = null; //모든 처리후 전역변수를 초기화함.
+            return;
+        }
+    }
+
+    if(!scwin.dsfn_validate()) {
+        return false;
+    }
+
+    if(scutilo.isEmpty(scwin.dmaDocmt.get("elpEcdocNo"))) {
+        //새로운 전자문서번호 채번
+        var elpEcdocNo = pspdoc.selectElpEcdocNo();
+        scwin.dmaDocmt.set("elpEcdocNo", elpEcdocNo);
+    }
+
+    dma_save.set("elpEcdocNo", scwin.dmaDocmt.get("elpEcdocNo"));  //소송포털전자문서번호
+    dma_save.set("elpFrmlWrtScrnDtlSeq", scwin.pgmId);             //소송포털서식작성화면상세순번
+    dma_save.set("ofdocDvsCd", scwin.dmaDocmt.get("ofdocDvsCd"));  //문건구분코드
+    dma_save.set("ntznDvs", scwin.dmaDocmt.get("ntznDvs"));        //공증구분
+    if(scwin.isPveIssu) {
+        scwin.dmaDocmt.set("pveIssuYn", "Y");                      //강제수동처리
+        if(dma_save.get("ntznDvsCd") == "" || dma_save.get("ntznDvsCd") == "000"){ //공증대상 선택하지 않는 경우만 설정 
+            dma_save.set("ntznDvsCd", "000");
+            dma_save.set("ntznDvsCdNm", "신청구분 사건");        
+        }
+    }
+    dma_save.set("pveIssuYn", scwin.dmaDocmt.get("pveIssuYn"));    //수동발급여부
+    
+    //송달및확정증명이 자동일 경우 공증정보 조회를 위한 정보 세팅
+    if(psp.C.SDHJ_JM == scwin.dmaDocmt.get("ofdocDvsCd") && !scwin.isPveIssu) {
+        dma_ntznSearch.set("systmCd", scwin.dmaDocmt.get("systmCd"));
+        dma_ntznSearch.set("cortCd", scwin.dmaDocmt.get("cortCd"));
+        dma_ntznSearch.set("csNo", scwin.dmaDocmt.get("csNo"));
+        dma_ntznSearch.set("jdcpcOfcwkTaskTypCd", scwin.dmaDocmt.get("jdcpcOfcwkTaskTypCd"));
+        dma_ntznSearch.set("ofdocDvsCd", scwin.dmaDocmt.get("ofdocDvsCd"));
+        dma_ntznSearch.set("ntznPrcsUnitTypCd", "2");
+    }
+
+    com.executeSubmission(sbm_saveAplyInf);
+};
+
+/**
+ * 제증명 신청정보 저장 validation check
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.06.13.             [NELS]최초 생성
+ *  2023.08.25.             내용 수정
+ *  2026.05.28.             [26A-PSP-0070]인터넷제증명 수동발급대상 확대(신청, 집행)
+ * ============= ============ ==========================
+ */
+scwin.dsfn_validate = function() {
+    var formId = "grp_aplyInf";
+    var frameId = $p.getFrameId();
+
+    //[26A-PSP-0070]조건부 수동발급인 경우는 공증항목 선택여부 체크 
+    var errInf = psp.validate(formId, frameId, (scwin.isPveIssu && !scwin.isCdtlPveIssu ? false : true)); //{ "errMsg":null, "errObj":null }; //검증시 오류가 있을 경우, [메시지, 대상객체]를 설정하여 반환
+    var errMsg = null == errInf ? null : errInf.errMsg;
+
+    if(scutilo.isNotEmpty(errMsg)) {
+        scutilo.showMsg(scglblo.MSG.WARN, errMsg, function(param) {
+            errInf.errObj.focus();
+            _info("[PSPC7PF01#dsfn_validate] 오류 :", param);
+            return false;
+        });
+        return false; //검증 실패
+    }
+    return true;
+};
+
+/**
+ * 제증명 신청정보 저장 서브미션 콜백
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.06.13.   서인호       [NELS]최초 생성
+ *  2023.08.25.   승형우       내용 수정
+ * ============= ============ ==========================
+ */
+scwin.sbm_saveAplyInf_submitdone = function(e) {
+    //정보가 저장되었으면 패널 색깔 변경
+    var pnlId = "pnl" + $p.getFrameId().substr(13);
+    $p.parent().scwin.changePnlColor(pnlId);
+
+    if(null != scwin.txOpts) {
+        _debug("[제증명 신청정보 저장] 타 프레임에서 호출하였음. 옵션:", scwin.txOpts);
+
+        if(scutilo.isNotEmpty(scwin.txOpts["txCallback"])) {
+            var callbackFnNm = scwin.txOpts["txCallback"];
+            var callbackFn = pspdoc.getFuncByNm(callbackFnNm, null); //부모창의 callbackFnNm를 구함
+            scwin.subResult["successYn"] = "Y";
+            try {
+                callbackFn.call(null, scwin.subResult);
+            } catch(e) {
+                scutilo.showMsg(scglblo.MSG.WARN, scutilo.getMsg(pspmsg.PSP.E_0400, "등록")); //"<%s> 처리중 오류가 발생하였습니다."
+                _debug(e.errorMessage);
+            }
+        }
+        scwin.txOpts = null; //모든 처리후 전역변수를 초기화함.
+    } else {
+        // 현재 창에서만 처리된 경우임.
+        scutilo.showMsg(scglblo.MSG.INFO, pspmsg.PSP.I_0046); //등록되었습니다.
+    }
+};
+
+/**
+ * 제증명 납부여부 세팅
+ *
+ * @see ecf600Biz.selJchulConfirmBySamJJM, ecf600Biz.selJchulConfirmByJJM, ECF600.js-fnConfirm
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2024.02.06.   승형우       [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.setEcdocPayTrgtYn = function() {
+    var ofdocDvsCd = scwin.dmaDocmt.get("ofdocDvsCd");
+    
+    //자동발급
+    if(!scwin.isPveIssu) {
+        //제증명 수수료에 대한 규칙 계정에 따른 판결정본/판결등본 자동발급 수수료 추가
+        if(psp.C.PG_JB == ofdocDvsCd || psp.C.PG_DB == ofdocDvsCd) {
+            scwin.dmaDocmt.set("ecdocPayTrgtYn", "Y");
+        } else {
+            scwin.dmaDocmt.set("ecdocPayTrgtYn", "N");
+        }
+        
+    //수동발급
+    } else {
+        scwin.dmaDocmt.set("ecdocPayTrgtYn", "Y");
+    }
+};
+
+/**
+ * 판결문 [선택] 버튼 클릭 이벤트
+ * 
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2024.02.22.   승형우       [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.btn_findAdjdoc_onclick = function(e) {
+    var paramInfo = {
+        systmCd             : scwin.dmaDocmt.get("systmCd"),
+        cortCd              : scwin.dmaDocmt.get("cortCd"),
+        csNo                : scwin.dmaDocmt.get("csNo"),
+        jdcpcOfcwkTaskTypCd : scwin.dmaDocmt.get("jdcpcOfcwkTaskTypCd"),
+        ofdocDvsCd          : scwin.dmaDocmt.get("ofdocDvsCd"),
+        regCrtrcSeq         : dma_save.get("regCrtrcSeq"),
+        crtrcSeq            : dma_save.get("crtrcSeq")
+    }
+    var callback = scwin.findAdjdoc_callback;
+    psp.open_popup("PSPC7PP03", "판결문정보 선택", paramInfo, 700, 390, callback);
+};
+
+/**
+ * 판결문 [선택] 팝업 콜백 함수
+ * 
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2024.02.22.   승형우       [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.findAdjdoc_callback = function(p) {
+    if(scutilo.isEmpty(p)) {
+        return;
+    }
+    var p = JSON.parse(JSON.stringify(p));
+    if(p.result) {
+        dma_save.set("ntznDvsCd", p.data.dlvrblDvsCd);
+        dma_save.set("dlvrblNm", p.data.dlvrblNm);
+        dma_save.set("regCrtrcSeq", p.data.regCrtrcSeq);
+        dma_save.set("crtrcSeq", p.data.crtrcSeq);
+    }
+};
+
+/**
+ * 결정문 [선택] 버튼 클릭 이벤트
+ * 
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2024.02.22.   승형우       [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.btn_findDcsnst_onclick = function(e) {
+    var paramInfo = {
+        systmCd             : scwin.dmaDocmt.get("systmCd"),
+        cortCd              : scwin.dmaDocmt.get("cortCd"),
+        csNo                : scwin.dmaDocmt.get("csNo"),
+        jdcpcOfcwkTaskTypCd : scwin.dmaDocmt.get("jdcpcOfcwkTaskTypCd"),
+        ofdocDvsCd          : scwin.dmaDocmt.get("ofdocDvsCd"),
+        dlvrblDvsCd         : dma_save.get("ntznDvsCd"),
+        dlvrRgstNo          : dma_save.get("dlvrRgstNo")
+    }
+    var callback = scwin.findDcsnst_callback;
+    psp.open_popup("PSPC7PP04", "결정문정보 선택", paramInfo, 700, 390, callback);
+};
+
+/**
+ * 결정문 [선택] 팝업 콜백 함수
+ * 
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2024.02.22.   승형우       [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.findDcsnst_callback = function(p) {
+    if(scutilo.isEmpty(p)) {
+        return;
+    }
+    var p = JSON.parse(JSON.stringify(p));
+    if(p.result) {
+        dma_save.set("ntznDvsCd", p.data.dlvrblDvsCd);
+        dma_save.set("dlvrblNm", p.data.dlvrblNm);
+        dma_save.set("dlvrRgstNo", p.data.dlvrRgstNo);
+    }
+};
+
+/**
+ * 조서 [선택] 버튼 클릭 이벤트
+ * 
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2024.02.22.   승형우       [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.btn_findInvrcd_onclick = function(e) {
+    var paramInfo = {
+        systmCd             : scwin.dmaDocmt.get("systmCd"),
+        cortCd              : scwin.dmaDocmt.get("cortCd"),
+        csNo                : scwin.dmaDocmt.get("csNo"),
+        jdcpcOfcwkTaskTypCd : scwin.dmaDocmt.get("jdcpcOfcwkTaskTypCd"),
+        ofdocDvsCd          : scwin.dmaDocmt.get("ofdocDvsCd"),
+        dlvrblDvsCd         : dma_save.get("ntznDvsCd"),
+        dlvrRgstNo          : dma_save.get("dlvrRgstNo")
+    }
+    var callback = scwin.findInvrcd_callback;
+    psp.open_popup("PSPC7PP05", "조서정보 선택", paramInfo, 700, 390, callback);
+};
+
+/**
+ * 조서 [선택] 팝업 콜백 함수
+ * 
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2024.02.22.   승형우       [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.findInvrcd_callback = function(p) {
+    if(scutilo.isEmpty(p)) {
+        return;
+    }
+    var p = JSON.parse(JSON.stringify(p));
+    if(p.result) {
+        dma_save.set("ntznDvsCd", p.data.dlvrblDvsCd);
+        dma_save.set("dlvrblNm", p.data.dlvrblNm);
+        dma_save.set("dlvrRgstNo", p.data.dlvrRgstNo);
+    }
+};
+
+/**
+ * 신청통수 최대 30통으로 제한
+ * 
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2025.03.05.   황은관       [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.issuLttCntValid = function(e) {
+    if(ibx_issuLttCnt.getValue() > 30) {
+        scutilo.showMsg(scglblo.MSG.WARN, scutilo.getMsg(pspmsg.PSP.W_1052)); // 신청통수는 최대 30통 입니다.
+        ibx_issuLttCnt.setValue(1);
+    }
+};
+]]></script>
+    </head>
+    <body ev:onpageload="scwin.onpageload">
+        <xf:group tagname="table" class="w2tb tbl" id="grp_aplyInf" captionAuto="false">
+            <w2:attributes>
+                <w2:summary></w2:summary>
+            </w2:attributes>
+            <xf:group tagname="caption">신청정보 입력 : 신청종류, 신청구분, 발급통수, 공증항목을 나타낸 표</xf:group>
+            <xf:group tagname="colgroup">
+                <xf:group tagname="col" style="width:15%;"></xf:group>
+                <xf:group tagname="col"></xf:group>
+            </xf:group>
+            <xf:group tagname="tr">
+                <xf:group tagname="th" class="w2tb_th">
+                    <w2:attributes>
+                        <w2:scope>row</w2:scope>
+                    </w2:attributes>
+                    <w2:textbox tagname="label" class="txt_point" label="신청종류" for="ibx_aplyKnd"></w2:textbox>
+                </xf:group>
+                <xf:group tagname="td" class="w2tb_td">
+                    <w2:attributes></w2:attributes>
+                    <xf:input class="inp w50" id="ibx_aplyKnd" title="신청종류 입력" readOnly="true" style="background-color: #ffffff !important;" mandatory="true"></xf:input>
+                </xf:group>
+            </xf:group>
+            <xf:group tagname="tr">
+                <xf:group tagname="th" class="w2tb_th">
+                    <w2:attributes>
+                        <w2:scope>row</w2:scope>
+                    </w2:attributes>
+                    <w2:textbox tagname="label" class="txt_point" label="신청구분" for="rad_aplyDvs"></w2:textbox>
+                </xf:group>
+                <xf:group tagname="td" class="w2tb_td">
+                    <xf:select1 class="rdo rdo_cols" id="rad_aplyDvs" selectedIndex="0" appearance="full" cols="" rows="1"
+                        ref="data:dma_save.aplyDvs" ev:onchange="scwin.rad_aplyDvs_onchange" renderType="radiogroup" mandatory="true">
+                        <xf:choices>
+                            <xf:item>
+                                <xf:label><![CDATA[사건]]></xf:label>
+                                <xf:value><![CDATA[11]]></xf:value>
+                            </xf:item>
+                            <xf:item>
+                                <xf:label><![CDATA[당사자별]]></xf:label>
+                                <xf:value><![CDATA[12]]></xf:value>
+                            </xf:item>
+                        </xf:choices>
+                    </xf:select1>
+                </xf:group>
+            </xf:group>
+            <xf:group tagname="tr" id="grp_issuLttCnt">
+                <xf:group tagname="th" class="w2tb_th">
+                    <w2:attributes>
+                        <w2:scope>row</w2:scope>
+                    </w2:attributes>
+                    <w2:textbox tagname="label" class="txt_point" label="발급통수" for="ibx_issuLttCnt"></w2:textbox>
+                </xf:group>
+                <xf:group tagname="td" class="w2tb_td">
+                    <w2:attributes></w2:attributes>
+                    <xf:input class="inp w160px ar" id="ibx_issuLttCnt" title="발급통수 입력" dataType="number" displayFormat="#,###"
+                        ref="data:dma_save.issuLttCnt" allowChar="0-9" maxlength="4" initValue="1" mandatory="true" validateOnInput="true" ev:onblur="scwin.issuLttCntValid">
+                    </xf:input>
+                </xf:group>
+            </xf:group>
+            <xf:group tagname="tr" id="grp_ntznItm">
+                <xf:group tagname="th" class="w2tb_th">
+                    <w2:attributes>
+                        <w2:scope>row</w2:scope>
+                    </w2:attributes>
+                    <w2:textbox tagname="label" class="txt_point" label="공증항목" for="ibx_ntznItm"></w2:textbox>
+                </xf:group>
+                <xf:group tagname="td" class="w2tb_td">
+                    <xf:input class="inp w50 mr10" id="ibx_ntznItm" title="공증항목 입력" disabled="true" ref="data:dma_save.ntznDvsCdNm" mandatory="true"></xf:input>
+                    <xf:trigger type="button" class="btn_fcm arwr" id="btn_findNtzn" ev:onclick="scwin.btn_findNtzn_onclick" title="선택">
+                        <xf:label><![CDATA[선택]]></xf:label>
+                    </xf:trigger>
+                </xf:group>
+            </xf:group>
+            <!-- 
+            <xf:group tagname="tr" id="grp_adjdoc">
+                <xf:group tagname="th" class="w2tb_th">
+                    <w2:attributes>
+                        <w2:scope>row</w2:scope>
+                    </w2:attributes>
+                    <w2:span class="txt_point" escape="true" label="판결문"></w2:span>
+                </xf:group>
+                <xf:group tagname="td" class="w2tb_td">
+                    <xf:input class="inp w50 mr10" id="ibx_adjdoc" title="판결문" disabled="true" ref="data:dma_save.ultmtDvsCdNm" mandatory="true"></xf:input>
+                    <xf:trigger type="button" class="btn_fcm arwr" id="btn_findAdjdoc" ev:onclick="scwin.btn_findAdjdoc_onclick">
+                        <xf:label><![CDATA[선택]]></xf:label>
+                    </xf:trigger>
+                </xf:group>
+            </xf:group>
+             -->
+            <!-- 
+            <xf:group tagname="tr" id="grp_dcsnst">
+                <xf:group tagname="th" class="w2tb_th">
+                    <w2:attributes>
+                        <w2:scope>row</w2:scope>
+                    </w2:attributes>
+                    <w2:span class="txt_point" escape="true" label="결정문"></w2:span>
+                </xf:group>
+                <xf:group tagname="td" class="w2tb_td">
+                    <xf:input class="inp w50 mr10" id="ibx_dcsnst" title="결정문" disabled="true" ref="data:dma_save.dlvrblNm" mandatory="true"></xf:input>
+                    <xf:trigger type="button" class="btn_fcm arwr" id="btn_findDcsnst" ev:onclick="scwin.btn_findDcsnst_onclick">
+                        <xf:label><![CDATA[선택]]></xf:label>
+                    </xf:trigger>
+                </xf:group>
+            </xf:group>
+             -->
+            <!-- 
+            <xf:group tagname="tr" id="grp_invrcd">
+                <xf:group tagname="th" class="w2tb_th">
+                    <w2:attributes>
+                        <w2:scope>row</w2:scope>
+                    </w2:attributes>
+                    <w2:span class="txt_point" escape="true" label="조서"></w2:span>
+                </xf:group>
+                <xf:group tagname="td" class="w2tb_td">
+                    <xf:input class="inp w50 mr10" id="ibx_invrcd" title="조서" disabled="true" ref="data:dma_save.dlvrblNm" mandatory="true"></xf:input>
+                    <xf:trigger type="button" class="btn_fcm arwr" id="btn_findInvrcd" ev:onclick="scwin.btn_findInvrcd_onclick">
+                        <xf:label><![CDATA[선택]]></xf:label>
+                    </xf:trigger>
+                </xf:group>
+            </xf:group>
+             -->
+        </xf:group>
+        <xf:group tagname="ul">
+            <xf:group tagname="li" class="list">
+                <w2:span class="txt_unit" label='- 신청구분이 당사자별일 때 발급대상자 선택 후 임시저장을 하지 않으면 발급대상자 정보가 저장되지 않습니다.'></w2:span>
+            </xf:group>
+        </xf:group>
+        <xf:group class="btn_group" id="grp_btnArea">
+            <xf:trigger type="button" class="btn_cm btn_icT_yRegister ty1" id="btn_save" title="등록" ev:onclick="scwin.btn_save_onclick">
+                <xf:label><![CDATA[등록]]></xf:label>
+            </xf:trigger>
+        </xf:group>
+    </body>
+</html>

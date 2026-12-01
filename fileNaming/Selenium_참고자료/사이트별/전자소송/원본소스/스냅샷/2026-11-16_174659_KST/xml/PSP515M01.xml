@@ -1,0 +1,576 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+전자납부결과 화면 XML
+
+============ ============ ==========================
+ Date         Author       Description
+============ ============ ==========================
+2023.05.16.   전성영       [NELS]최초 생성
+2026.08.27.   김다솔       [26A-PSP-0104]2025년도 보안컨설팅 취약점진단 결과 시정조치 
+============ ============ ==========================
+-->
+<html xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:ev="http://www.w3.org/2001/xml-events"
+    xmlns:w2="http://www.inswave.com/websquare" xmlns:xf="http://www.w3.org/2002/xforms">
+   <head meta_screenName="소송비용납부_전자납부결과">
+    	<w2:type>DEFAULT</w2:type>
+        <w2:buildDate/>
+        <xf:model>
+            <xf:instance>
+                <data xmlns="" />
+            </xf:instance>
+            <w2:dataCollection baseNode="map">
+                <w2:dataMap baseNode="map" id="dma_lwstCstPayInfR" style="">
+                    <w2:keyInfo>
+                        <w2:key dataType="text" id="elpPaymDlngNo" name="소송포털지불거래번호"></w2:key>
+                        <w2:key dataType="text" id="elpPaymDlngNoEn" name="암호화소송포털지불거래번호"></w2:key>
+                        <w2:key dataType="text" id="lwstCstPaymDlngYmd" name="소송비용지불거래일자"></w2:key>
+                        <w2:key dataType="text" id="payMensKndNm" name="납부수단종류명"></w2:key>
+                        <w2:key dataType="text" id="elctnPayDlngAprvNo" name="전자납부거래승인번호"></w2:key>
+                        <w2:key dataType="text" id="cortNm" name="법원명"></w2:key>
+                        <w2:key dataType="text" id="csNoNm" name="사건번호명"></w2:key>
+                        <w2:key dataType="text" id="stmpGrsAmt" name="인지총금액"></w2:key>
+                        <w2:key dataType="text" id="dlvrfGrsAmt" name="송달료총금액"></w2:key>
+                        <w2:key dataType="text" id="stlmActprxCmmsGrsAmt" name="결제대행수수료총금액"></w2:key>
+                        <w2:key id="payAmt" name="납부금액" dataType="text"></w2:key>
+                        <w2:key id="payMensKndCd" name="납부수단종류코드" dataType="text"></w2:key>
+                        <w2:key id="elctnPayPaymPrcsStatCd" name="전자납부지불처리상태코드" dataType="text"></w2:key>
+                        <w2:key id="cortCd" name="cortCd" dataType="text"></w2:key>
+                    </w2:keyInfo>
+                    <w2:data>
+                        <elpPaymDlngNo><![CDATA[]]></elpPaymDlngNo>
+                        <lwstCstPaymDlngYmd><![CDATA[서울중앙지법]]></lwstCstPaymDlngYmd>
+                        <payMensKndNm><![CDATA[2021차전100002]]></payMensKndNm>
+                        <elctnPayDlngAprvNo><![CDATA[접수증명]]></elctnPayDlngAprvNo>
+                        <cortNm><![CDATA[2021.03.23]]></cortNm>
+                        <csNoNm><![CDATA[2021.03.25]]></csNoNm>
+                        <stmpGrsAmt><![CDATA[1]]></stmpGrsAmt>
+                        <dlvrfGrsAmt><![CDATA[]]></dlvrfGrsAmt>
+                        <stlmActprxCmmsGrsAmt><![CDATA[지정]]></stlmActprxCmmsGrsAmt>
+                    </w2:data>
+                </w2:dataMap>
+                <w2:dataMap baseNode="map" id="dma_lwstCstPayInfP">
+                    <w2:keyInfo>
+                        <w2:key id="elpPaymDlngNo" name="소송포털지불거래번호" dataType="text"></w2:key>
+                        <w2:key id="elpPaymDlngNoEn" name="암호화소송포털지불거래번호" dataType="text"></w2:key>
+                        <w2:key id="calnScrnId" name="호출화면ID" dataType="text"></w2:key>
+                    </w2:keyInfo>
+                </w2:dataMap>
+                <w2:dataList baseNode="list" repeatNode="map" id="dlt_moveData" saveRemovedData="true">
+                    <w2:columnInfo></w2:columnInfo>
+                </w2:dataList>
+                <w2:dataMap baseNode="map" id="dma_moveData">
+                	<w2:keyInfo>
+                		<w2:key id="elpEcdocNo" name="name1" dataType="text"></w2:key>
+                		<w2:key id="cortCd" name="법원코드" dataType="text"></w2:key>
+                		<w2:key id="docStatGbn" name="소장단계구분" dataType="text"></w2:key>
+                		<w2:key id="ecdocWrtrDvsCd" name="전자문서작성자구분코드" dataType="text"></w2:key>
+                		<w2:key id="ofdocDvsCd" name="문건구분코드" dataType="text"></w2:key>
+                		<w2:key id="docNm" name="문서명" dataType="text"></w2:key>
+                		<w2:key id="elctnLwstTaskTypCd" name="소송업무유형코드" dataType="text"></w2:key>
+                		<w2:key id="jdcpcOfcwkTaskTypCd" name="재판사무업무유형코드" dataType="text"></w2:key>
+                		<w2:key id="btnListGbn" name="현재탭" dataType="text"></w2:key>
+                		<w2:key id="currDiv" name="현재탭" dataType="text"></w2:key>
+                		<w2:key id="callPgmId" name="작성중서류 이동할 탭ID" dataType="text"></w2:key>
+                	</w2:keyInfo>
+                </w2:dataMap>
+                <w2:dataMap baseNode="map" id="dma_elcPayInfR">
+                    <w2:keyInfo></w2:keyInfo>
+                </w2:dataMap>
+                <w2:dataMap baseNode="map" id="dma_atInfR">
+                    <w2:keyInfo>
+                        <w2:key id="merchantNo" name="몰번호" dataType="text" length=""></w2:key>
+                        <w2:key id="approveTime" name="승인시간" dataType="text"></w2:key>
+                        <w2:key id="dealNo" name="거래번호" dataType="text"></w2:key>
+                        <w2:key id="pgResult" name="결과" dataType="text"></w2:key>
+                        <w2:key id="resultMsg" name="결과메시지" dataType="text"></w2:key>
+                        <w2:key id="totAmt" name="이체금액" dataType="text"></w2:key>
+                    </w2:keyInfo>
+                </w2:dataMap>
+                <w2:dataMap baseNode="map" id="dma_atInfP">
+                    <w2:keyInfo>
+                        <w2:key id="key" name="키" dataType="text"></w2:key>
+                    </w2:keyInfo>
+                </w2:dataMap>
+                <w2:dataList baseNode="list" repeatNode="map" id="dlt_elcPayInfR" saveRemovedData="true">
+                    <w2:columnInfo>
+                        <w2:column id="elpEcdocNo" name="소송포털전자문서번호" dataType="text"></w2:column>
+                        <w2:column id="docStatGbn" name="소장단계정보" dataType="text"></w2:column>
+                        <w2:column id="ecdocWrtrDvsCd" name="전자문서작성자구분코드" dataType="text"></w2:column>
+                        <w2:column id="ofdocDvsCd" name="문건구분코드" dataType="text"></w2:column>
+                        <w2:column id="docNm" name="문서명" dataType="text"></w2:column>
+                        <w2:column id="cortCd" name="법원코드" dataType="text"></w2:column>
+                        <w2:column id="csNo" name="사건번호" dataType="text"></w2:column>
+                        <w2:column id="elctnLwstTaskTypCd" name="소송업무유형코드" dataType="text"></w2:column>
+                        <w2:column id="jdcpcOfcwkTaskTypCd" name="재판사무업무유형코드" dataType="text"></w2:column>
+                        <w2:column id="calnScrnId" name="요청 페이지" dataType="text"></w2:column>
+                        <w2:column id="prePageId" name="직전페이지" dataType="text"></w2:column>
+                    </w2:columnInfo>
+                </w2:dataList>
+                <w2:dataList baseNode="list" id="dlt_lwstCstPayInfR" style="" repeatNode="map" saveRemovedData="true">
+                    <w2:columnInfo>
+                        <w2:column dataType="text" id="elpPaymDlngNo" name="소송포털지불거래번호"></w2:column>
+                        <w2:column dataType="text" id="lwstCstPaymDlngYmd" name="소송비용지불거래일자"></w2:column>
+                        <w2:column dataType="text" id="payMensKndNm" name="납부수단종류명"></w2:column>
+                        <w2:column dataType="text" id="elctnPayDlngAprvNo" name="전자납부거래승인번호"></w2:column>
+                        <w2:column dataType="text" id="cortNm" name="법원명"></w2:column>
+                        <w2:column dataType="text" id="csNoNm" name="사건번호명"></w2:column>
+                        <w2:column dataType="text" id="stmpGrsAmt" name="인지총금액"></w2:column>
+                        <w2:column dataType="text" id="dlvrfGrsAmt" name="송달료총금액"></w2:column>
+                        <w2:column dataType="text" id="stlmActprxCmmsGrsAmt" name="결제대행수수료총금액"></w2:column>
+                        <w2:column dataType="text" id="payAmt" name="납부금액"></w2:column>
+                        <w2:column dataType="text" id="payMensKndCd" name="납부수단종류코드"></w2:column>
+                        <w2:column dataType="text" id="elctnPayPaymPrcsStatCd" name="전자납부지불처리상태코드"></w2:column>
+                        <w2:column dataType="text" id="cortCd" name="cortCd"></w2:column>
+                    </w2:columnInfo>
+                    <w2:data>
+                        <w2:row>
+                            <elpPaymDlngNo></elpPaymDlngNo>
+                            <lwstCstPaymDlngYmd><![CDATA[서울중앙지법]]></lwstCstPaymDlngYmd>
+                            <payMensKndNm><![CDATA[2021차전100002]]></payMensKndNm>
+                            <elctnPayDlngAprvNo><![CDATA[접수증명]]></elctnPayDlngAprvNo>
+                            <cortNm><![CDATA[2021.03.23]]></cortNm>
+                            <csNoNm><![CDATA[2021.03.25]]></csNoNm>
+                            <stmpGrsAmt><![CDATA[1]]></stmpGrsAmt>
+                            <dlvrfGrsAmt></dlvrfGrsAmt>
+                            <stlmActprxCmmsGrsAmt><![CDATA[지정]]></stlmActprxCmmsGrsAmt>
+                        </w2:row>
+                    </w2:data>
+                </w2:dataList>
+                <w2:dataMap baseNode="map" id="dma_lwstCstPayData">
+                    <w2:keyInfo>
+                        <w2:key id="cortCd" name="법원코드" dataType="text" length="" encYN="false"></w2:key>
+                        <w2:key id="csNo" name="사건번호" dataType="text" length="" encYN="false"></w2:key>
+                        <w2:key id="calnScrnId" name="호출화면ID" dataType="text" length="" encYN="false"></w2:key>
+                        <w2:key id="elpEcdocNo" name="소송포털전자문서번호" dataType="text" length="" encYN="false"></w2:key>
+                        <w2:key id="aplCortCd" name="상소법원코드" dataType="text" length="" encYN="false"></w2:key>
+                        <w2:key id="pveIssuYn" name="수동발급여부" dataType="text" length="" encYN="false"></w2:key>
+                        <w2:key id="prePageId" name="이전페이지ID" dataType="text" length="" encYN="false"></w2:key>
+                    </w2:keyInfo>
+                </w2:dataMap>
+            </w2:dataCollection>
+            <w2:workflowCollection></w2:workflowCollection>
+            <xf:submission id="sbm_selectLwstCstPayInf" ref="data:json,dma_lwstCstPayInfP"
+                target='data:json,{"id":"dma_lwstCstPayInfR","key":"data.dma_lwstCstPayInfR"}' action="/psp/psp515/selectLwstCstPayInf.on"
+                method="post" mediatype="application/json" encoding="UTF-8" instance="" replace="" errorHandler="" customHandler=""
+                mode="asynchronous" processMsg="" ev:submit="" ev:submitdone="scwin.selectLwstCstPayInf_submitdone" ev:submiterror=""
+                abortTrigger="">
+            </xf:submission>
+            <xf:submission id="sbm_getElcPayInfo" ref="data:json,dma_lwstCstPayInfP" target='data:json,{"id":"dlt_elcPayInfR","key":"data.dlt_elcPayInfR"}' action="/psp/psp515/getElcPayInf.on"
+                method="post" mediatype="application/json" encoding="UTF-8" instance="" replace="" errorHandler="" customHandler=""
+                mode="synchronous" processMsg="" ev:submit="" ev:submitdone="scwin.sbm_getElcPayInfo_submitdone" ev:submiterror="" abortTrigger="">
+            </xf:submission>
+        </xf:model>
+        <script type="text/javascript" lazy="false">
+        <![CDATA[/**  ============= 화면 변수/전역변수 ==================== **/
+let wfparam = null;
+var movePage = null;
+/**  ============= 화면 변수/전역변수 ==================== **/
+
+/**
+* 화면 pageload 이벤트
+* ( 2024.10.17 계좌이체 소송비용납부 화면 내 처리 방식으로 변경함으로 미사용 주석 처리)
+*
+* ============= ============ ==========================
+*  Date          Author       Description
+* ============= ============ ==========================
+*  2023.05.16.  전성영        [NELS]최초 생성
+*  2024.01.03.   김기오        납부확인증 호출 원복
+*  2024.10.17.   주인철        계좌이체 처리 부분 주석 처리
+* ============= ============ ==========================
+*/
+scwin.onpageload = function () {
+    _debug("[PSP515M01#onpageload] 로드됨. frame ID : " + $p.getFrameId() + " ");
+
+    wfparam = psp.getPageInit($p);
+    movePage = wfparam.m;
+    spn_atRsltGdnc.hide("");
+    com.executeSubmission(sbm_getElcPayInfo);
+    _debug("[PSP515M01#onpageload]", "<page param>", wfparam);
+    if (wfparam.dma_rsltMoveData != null && wfparam.dma_rsltMoveData != "") {
+        dma_lwstCstPayInfP.setJSON(wfparam.dma_rsltMoveData);
+        com.executeSubmission(sbm_selectLwstCstPayInf); //소송비용납부결과조회
+    } else {
+        psp.loadPage(movePage);
+    }
+    _debug("[PSP515M01#onpageload] 로드됨. frame ID : " + $p.getFrameId() + " ");
+};
+
+scwin.onpageunload = function () {
+
+};
+
+/**
+ * 소송비용납부결과 처리
+ *
+ * @param	N/A
+ * @return	N/A
+ * @see		ECF710_2.js load()
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.05.16.           [NELS]최초 생성
+ *  2026.08.27.           [26A-PSP-0104]2025년도 보안컨설팅 취약점진단 결과 시정조치 
+ * ============= ============ ==========================
+ */
+scwin.selectLwstCstPayInf_submitdone = function (e) {
+    var payMensKndCd = dma_lwstCstPayInfR.get("payMensKndCd"); //납부수단종류코드
+    var elctnPayPaymPrcsStatCd = dma_lwstCstPayInfR.get("elctnPayPaymPrcsStatCd"); //전자납부지불처리상태코드
+
+    //암호화된 거래번호 추가 
+    dma_lwstCstPayInfP.set("elpPaymDlngNoEn", dma_lwstCstPayInfR.get("elpPaymDlngNoEn"));
+    
+    if (psp.C.PAY_PRC_D == elctnPayPaymPrcsStatCd || psp.C.PAY_PRC_F == elctnPayPaymPrcsStatCd) {
+        //scwin.atFailPprcs();
+        return false;
+    }
+    //currDiv
+    if (psp.C.PAY_PRC_N == elctnPayPaymPrcsStatCd) {
+        var calnScrnId = dlt_elcPayInfR.getCellData(0, "calnScrnId");
+        dma_moveData.set("elpEcdocNo", dlt_elcPayInfR.getCellData(0, "elpEcdocNo"));
+        dma_moveData.set("ofdocDvsCd", dlt_elcPayInfR.getCellData(0, "ofdocDvsCd"));
+        dma_moveData.set("docNm", dlt_elcPayInfR.getCellData(0, "docNm"));
+        dma_moveData.set("cortCd", dlt_elcPayInfR.getCellData(0, "cortCd"));
+        dma_moveData.set("jdcpcOfcwkTaskTypCd", dlt_elcPayInfR.getCellData(0, "jdcpcOfcwkTaskTypCd"));
+        dma_moveData.set("elctnLwstTaskTypCd", dlt_elcPayInfR.getCellData(0, "elctnLwstTaskTypCd"));
+        switch (calnScrnId) {
+            case psp.C.MGPREPAGE:
+                dma_moveData.set("lwstRltnrYn", dlt_elcPayInfR.getCellData(0, "lwstRltnrYn"));
+                psp.loadPage(calnScrnId, dma_moveData.getJSON());
+                return false;
+            case psp.C.SjPREPAGE:
+                dma_moveData.set("docStatGbn", dlt_elcPayInfR.getCellData(0, "docStatGbn"));
+                dma_moveData.set("ecdocWrtrDvsCd", dlt_elcPayInfR.getCellData(0, "ecdocWrtrDvsCd"));
+                psp.loadPage(calnScrnId, dma_moveData.getJSON());
+                return false;
+            case psp.C.JgOrdPREPAGE:
+                dma_moveData.set("docStatGbn", dlt_elcPayInfR.getCellData(0, "docStatGbn"));
+                dma_moveData.set("ecdocWrtrDvsCd", dlt_elcPayInfR.getCellData(0, "ecdocWrtrDvsCd"));
+                dma_moveData.set("callPgmId", "PSP236F01");
+                dma_moveData.set("btnListGbn", "J");
+                psp.loadPage('PSP231M01', dma_moveData.getJSON());
+                return false;
+            case psp.C.JgOrdBojungPREPAGE:
+                dma_moveData.set("docStatGbn", dlt_elcPayInfR.getCellData(0, "docStatGbn"));
+                dma_moveData.set("ecdocWrtrDvsCd", dlt_elcPayInfR.getCellData(0, "ecdocWrtrDvsCd"));
+                dma_moveData.set("currDiv", "J");
+                psp.loadPage(calnScrnId, dma_moveData.getJSON());
+                return false;
+
+        }
+    }
+
+    if (psp.C.PAY_PRC_Y == dma_lwstCstPayInfR.get("elctnPayPaymPrcsStatCd")) {
+        tbx_success.show("");
+        tbx_fail.hide("");
+    } else if (psp.C.PAY_PRC_N == dma_lwstCstPayInfR.get("elctnPayPaymPrcsStatCd")) {
+        tbx_success.hide("");
+        tbx_fail.show("");
+        btn_openPayIdntyPrint.hide("");
+    } else {
+        //scwin.atFailPprcs();
+    }
+
+    if (psp.C.PAY_WAY_A == payMensKndCd) {
+        spn_atRsltGdnc.show("");
+    }
+
+    if ("PSP514M01" == dlt_elcPayInfR.getCellData(0, "prePageId")) {
+        grp_rsltLst.show("");
+    }
+};
+
+/**
+ * 납부확인증 팝업
+ *
+ * @param	N/A
+ * @return	N/A
+ * @see		ECF710_2.js load()
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.05.18.          [NELS]최초 생성
+ *  2023.12.26.          납부확인증 호출 팝업 변경에 따른 조치
+ *  2024.01.03.          납부확인증 호출 원복
+ *  2026.08.27.          [26A-PSP-0104]2025년도 보안컨설팅 취약점진단 결과 시정조치 
+ * ============= ============ ==========================
+ */
+scwin.btn_openPayIdntyPrint_onclick = function (e) {
+    var vElpPaymDlngNo = dma_lwstCstPayInfP.get("elpPaymDlngNoEn");// 소송포털지불거래번호
+    var param = {
+        "elpPaymDlngNoEn": vElpPaymDlngNo,
+    }
+    
+    psp.open_popup("PSP2E1P02", "납부확인서", param, 825, 680, scwin.open_PSP2E1P02_callback);
+};
+
+/**
+ * 납부처리/미처리 화면이동
+ *
+ * @param	N/A
+ * @return	N/A
+ * @see		ECF710_2.js fnGotoPage()
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.05.18.   전성영        [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.btn_idnty_onclick = function (e) {
+    if (psp.C.PAY_PRC_Y == dma_lwstCstPayInfR.get("elctnPayPaymPrcsStatCd")) {
+        var param = {
+            "lwstCstPaymDlngYmd": dma_lwstCstPayInfR.get("lwstCstPaymDlngYmd"),
+            "cortCd": dma_lwstCstPayInfR.get("cortCd"),
+            "elctnPayPaymPrcsStatCd": dma_lwstCstPayInfR.get("elctnPayPaymPrcsStatCd")
+        }
+        //psp.loadPage('PSP521M01', param);
+        psp.go_url("PSP521M01", { "s": "PSP521M01" }, param, false); // 호출페이지로 이동
+    } else if (psp.C.PAY_PRC_N == dma_lwstCstPayInfR.get("elctnPayPaymPrcsStatCd")) {
+        var param = {
+            "lwstCstPaymDlngYmd": dma_lwstCstPayInfR.get("lwstCstPaymDlngYmd"),
+            "cortCd": dma_lwstCstPayInfR.get("cortCd"),
+            "elctnPayPaymPrcsStatCd": dma_lwstCstPayInfR.get("elctnPayPaymPrcsStatCd"),
+            "callPgmId": "PSP522M01",
+        }
+        //psp.loadPage('PSP521M01', param);
+        psp.go_url("PSP521M01", { "s": "PSP521M01" }, param, false); // 호출페이지로 이동
+    }
+};
+
+
+/**
+ * 전자납부정보조회 callback Function
+ *
+ * @param	N/A
+ * @return	dma_atInfR
+ * @see		N/A
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.10.26.   김기오        [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.sbm_getElcPayInfo_submitdone = function (e) {
+    //단건납부일시
+    if ("PSP513M01" == dlt_elcPayInfR.getCellData(0, "prePageId")) {
+
+    } else { //다건납부일시
+        grp_detailAmtInfo.hide("");
+        grp_csInfo.hide("");
+    }
+};
+
+
+]]></script>
+	<style type="text/css"><![CDATA[
+
+		 ]]></style>
+    </head>
+    <body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+    <!--
+    	<xf:group style="" id='' class="poter_wrap ">
+    		<w2:wframe style="" id="" class="header" src="/psp/ui/pspmain/PSPMainFHeader.xml"></w2:wframe>
+    		<w2:wframe class="pg_location" id="" src="/psp/ui/pspmain/PSPMainFLocation.xml" style=""></w2:wframe>
+    		<xf:group style="" id="" class="container inner">
+    			<w2:wframe style="" id="" class="lnb" src="/psp/ui/pspmain/PSPMainFLnb.xml"></w2:wframe>-->
+    <xf:group style="" id="" class="content PSP515M01">
+        <xf:group class="titlearea mt0" id="" style="">
+            <w2:textbox class="title dsInb" id="" label="소송비용납부" style="" tagname="h2"></w2:textbox>
+        </xf:group>
+        <w2:span class="con_stit ic" id="" label="전자납부결과" style=""></w2:span>
+        <w2:textbox class="fc_green mb5" id="tbx_success" label='요청하신 &lt;font class="fc_blue fwb"&gt;전자납부 처리가 완료&lt;/font&gt; 되었습니다.' style="display:none;"
+            escape="false">
+        </w2:textbox>
+        <w2:textbox class="fc_green mb5" escape="false" id="tbx_fail" label='요청하신 &lt;font class="fc_blue fwb"&gt;전자납부 처리가 실패&lt;/font&gt; 되었습니다.'
+            style="display:none;">
+        </w2:textbox>
+        <xf:group class="w2tb tbl" id="" style="width:100%;" tagname="table">
+            <w2:attributes>
+                <w2:summary></w2:summary>
+            </w2:attributes>
+            <xf:group tagname="caption"></xf:group>
+            <xf:group tagname="colgroup">
+                <xf:group style="width:15%;" tagname="col"></xf:group>
+                <xf:group style="width:30%" tagname="col"></xf:group>
+                <xf:group style="width:15%" tagname="col"></xf:group>
+                <xf:group style="" tagname="col"></xf:group>
+            </xf:group>
+            <xf:group style="" tagname="tr">
+                <xf:group class="w2tb_th" id="" style="" tagname="th">
+                    <w2:attributes>
+                        <w2:scope>row</w2:scope>
+                    </w2:attributes>
+                    <w2:span id="" label="거래번호" style=""></w2:span>
+                </xf:group>
+                <xf:group class="w2tb_td" headers="thr87" style="" tagname="td">
+                    <w2:span class="" id="" label="" style="" ref="data:dma_lwstCstPayInfR.elpPaymDlngNo"></w2:span>
+                </xf:group>
+                <xf:group class="w2tb_th" id="" style="" tagname="th">
+                    <w2:attributes>
+                        <w2:scope>row</w2:scope>
+                    </w2:attributes>
+                    <w2:span id="" label="납부일자" style=""></w2:span>
+                </xf:group>
+                <xf:group class="w2tb_td" headers="thr88" style="" tagname="td">
+                    <w2:span class="" id="" label="" style="" ref="data:dma_lwstCstPayInfR.lwstCstPaymDlngYmd" dataType="text"
+                        displayFormat="####.##.##">
+                    </w2:span>
+                </xf:group>
+            </xf:group>
+            <xf:group tagname="tr">
+                <xf:group class="w2tb_th" id="" style="" tagname="th">
+                    <w2:attributes>
+                        <w2:scope>row</w2:scope>
+                    </w2:attributes>
+                    <w2:span id="" label="납부방식" style=""></w2:span>
+                </xf:group>
+                <xf:group class="w2tb_td" headers="thr89" style="" tagname="td">
+                    <w2:span class="" id="" label="" style="" ref="data:dma_lwstCstPayInfR.payMensKndNm"></w2:span>
+                </xf:group>
+                <xf:group class="w2tb_th" id="" style="" tagname="th">
+                    <w2:attributes>
+                        <w2:scope>row</w2:scope>
+                    </w2:attributes>
+                    <w2:span id="" label="승인번호" style=""></w2:span>
+                </xf:group>
+                <xf:group class="w2tb_td" headers="thr90" style="" tagname="td">
+                    <w2:span class="" id="" label="" style="" escape="false" ref="data:dma_lwstCstPayInfR.elctnPayDlngAprvNo"></w2:span>
+                </xf:group>
+            </xf:group>
+            <xf:group tagname="tr" id="grp_csInfo">
+                <xf:group class="w2tb_th" id="" style="" tagname="th">
+                    <w2:attributes>
+                        <w2:scope>row</w2:scope>
+                    </w2:attributes>
+                    <w2:span id="" label="법 원" style=""></w2:span>
+                </xf:group>
+                <xf:group class="w2tb_td" headers="thr91" style="" tagname="td">
+                    <w2:span class="" id="" label="" style="" ref="data:dma_lwstCstPayInfR.cortNm"></w2:span>
+                </xf:group>
+                <xf:group class="w2tb_th" id="" style="" tagname="th">
+                    <w2:attributes>
+                        <w2:scope>row</w2:scope>
+                    </w2:attributes>
+                    <w2:span id="" label="사건번호" style=""></w2:span>
+                </xf:group>
+                <xf:group class="w2tb_td" headers="thr92" style="" tagname="td">
+                    <w2:span class="" id="" label="" style="" ref="data:dma_lwstCstPayInfR.csNoNm"></w2:span>
+                </xf:group>
+            </xf:group>
+            <xf:group tagname="tr" style="" id="grp_detailAmtInfo">
+                <xf:group class="w2tb_th" id="" style="" tagname="th">
+                    <w2:attributes>
+                        <w2:scope>row</w2:scope>
+                    </w2:attributes>
+                    <w2:span id="" label="인 지 액" style=""></w2:span>
+                </xf:group>
+                <xf:group class="w2tb_td" headers="thr91" style="" tagname="td">
+                    <w2:span class="" id="" label="" style="" ref="data:dma_lwstCstPayInfR.stmpGrsAmt" dataType="number"
+                        displayFormat="#,### 원">
+                    </w2:span>
+                </xf:group>
+                <xf:group class="w2tb_th" id="" style="" tagname="th">
+                    <w2:attributes>
+                        <w2:scope>row</w2:scope>
+                    </w2:attributes>
+                    <w2:span id="" label="송 달 료" style=""></w2:span>
+                </xf:group>
+                <xf:group class="w2tb_td" headers="thr92" style="" tagname="td">
+                    <w2:span class="" id="" label="" style="" ref="data:dma_lwstCstPayInfR.dlvrfGrsAmt" displayFormat="#,### 원"
+                        dataType="number">
+                    </w2:span>
+                </xf:group>
+            </xf:group>
+            <xf:group tagname="tr" style="">
+                <xf:group class="w2tb_th" id="" style="" tagname="th">
+                    <w2:attributes>
+                        <w2:scope>row</w2:scope>
+                    </w2:attributes>
+                    <w2:span id="" label="전자결제수수료" style=""></w2:span>
+                </xf:group>
+                <xf:group class="w2tb_td" headers="thr91" style="" tagname="td">
+                    <w2:span class="" id="" label="" style="" ref="data:dma_lwstCstPayInfR.stlmActprxCmmsGrsAmt" dataType="number"
+                        displayFormat="#,### 원">
+                    </w2:span>
+                </xf:group>
+                <xf:group class="w2tb_th" id="" style="" tagname="th">
+                    <w2:attributes>
+                        <w2:scope>row</w2:scope>
+                    </w2:attributes>
+                    <w2:span id="" label="총 납부금액" style=""></w2:span>
+                </xf:group>
+                <xf:group class="w2tb_td" headers="thr92" style="" tagname="td">
+                    <w2:span class="" id="" label="" style="" ref="data:dma_lwstCstPayInfR.payAmt" dataType="number"
+                        displayFormat="#,### 원">
+                    </w2:span>
+                </xf:group>
+            </xf:group>
+        </xf:group>
+        <xf:group id="grp_rsltLst" style="display:none;" class="">
+            <w2:span class="con_stit ic mt25" id="" label="납부정보" style=""></w2:span>
+            <w2:gridView autoFit="none" autoFitMinWidth="" captionTitle="납부결과목록:번호,법원,사건번호,인지액,송달료,납부금액 정보를 제공" class="grid " dataList="data:dlt_lwstCstPayInfR"
+                defaultCellHeight="" ev:oncellclick="scwin.grid_bojungList_oncellclick" id="grd_elcPayInfLst" readOnly="true"
+                scrollByColumn="" scrollByColumnAdaptive="" setCellInputTypeCustom="true" style="width:100%;height:270px;"
+                tooltipDisplay="false" visibleRowNum="all" rowNumHeaderValue="번호" rowNumVisible="true">
+                <w2:caption id="caption1" style="" value="this is a grid caption."></w2:caption>
+                <w2:header id="header1" style="">
+                    <w2:row id="row1" style="">
+                        <w2:column displayMode="label" id="column6" inputType="text" style="height:20px;" value="법원" width="82"></w2:column>
+                        <w2:column displayMode="label" id="column5" inputType="text" style="height:20px;" value="사건번호" width="120"></w2:column>
+                        <w2:column displayMode="label" id="column4" inputType="text" style="height:20px;" value="인지액" width="60"></w2:column>
+                        <w2:column displayMode="label" id="column3" inputType="text" style="height:20px;" value="송달료" width="60"></w2:column>
+                        <w2:column displayMode="label" id="column2" inputType="text" style="height:20px;" value="납부금액(인지액+송달료)" width="150" class="pr10"></w2:column>
+                    </w2:row>
+                </w2:header>
+                <w2:gBody id="gBody1" style="">
+                    <w2:row id="row2" style="">
+                        <w2:column displayMode="label" hidden="false" id="cortNm" inputType="text" style="" textAlign="left" value=""
+                            width="82">
+                        </w2:column>
+                        <w2:column displayMode="label" hidden="false" id="csNoNm" inputType="link" style="" textAlign="left" value=""
+                            width="120">
+                        </w2:column>
+                        <w2:column displayMode="label" hidden="false" id="stmpGrsAmt" inputType="text" style="" textAlign="left" value=""
+                            width="60">
+                        </w2:column>
+                        <w2:column displayMode="label" hidden="false" id="dlvrfGrsAmt" inputType="text" style="" textAlign="left" value=""
+                            width="60">
+                        </w2:column>
+                        <w2:column displayMode="label" hidden="false" id="payAmt" inputType="text" style="" textAlign="left" value=""
+                            width="150">
+                        </w2:column>
+                    </w2:row>
+                </w2:gBody>
+            </w2:gridView>
+        </xf:group>
+        <xf:group class="info_list tybg2" id="" style="">
+            <xf:group id="" style="" tagname="ul">
+                <xf:group class="list" id="" style="" tagname="li">
+                    <w2:span class="txt " id="" label="납부내역은 [납부/환급관리 &gt; 전자납부내역] 메뉴에서 다시 확인 할 수 있습니다." style="display:block"></w2:span>
+                </xf:group>
+            <xf:group id="spn_atRsltGdnc" class="list" tagname="li"><w2:span style="" id="" label="금융결제원 계좌이체PG 서비스로 결제된 내역은 BankPay PG(www.bankpay.or.kr)사이트에서 1년간 조회 가능합니다." class="txt ">
+                    </w2:span></xf:group></xf:group>
+        </xf:group>
+        <xf:group class="btn_group" id="" style="">
+            <xf:trigger class="btn_cm lg tempSave" id="btn_openPayIdntyPrint" style="" type="button"
+                ev:onclick="scwin.btn_openPayIdntyPrint_onclick" title="납부확인증출력">
+                <xf:label><![CDATA[납부확인서출력]]></xf:label>
+            </xf:trigger>
+            <xf:trigger class="btn_cm lg confirm" id="btn_idnty" style="" type="button" ev:onclick="scwin.btn_idnty_onclick" title="확인">
+                <xf:label><![CDATA[확인]]></xf:label>
+            </xf:trigger>
+        </xf:group>
+    </xf:group>
+    <!--
+    		</xf:group>
+
+    		<xf:group class="right_cnts" id="" style="">
+<w2:wframe class="right_menus" id="" src="/psp/ui/pspmain/PSPMainFQuick.xml" style=""></w2:wframe>
+<w2:wframe class="topBtn_guick" id="" src="/psp/ui/pspmain/PSPMainFChatBot.xml" style=""></w2:wframe>
+</xf:group>
+    		<w2:wframe style="" id="" class="footer" src="/psp/ui/pspmain/PSPMainFFooter.xml"></w2:wframe>
+
+
+    	</xf:group>-->
+    </body>
+</html>

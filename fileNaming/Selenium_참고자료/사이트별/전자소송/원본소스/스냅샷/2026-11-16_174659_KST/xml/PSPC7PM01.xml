@@ -1,0 +1,558 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!--
+PSPC7PM01.xml(송달증명(제증명)) 화면 XML
+
+============ ============ ==========================
+ Date         Author       Description
+============ ============ ==========================
+2023.05.04.   서인호       [NELS]최초 생성
+2023.08.23.   승형우       소스 수정 및 보완
+============ ============ ==========================
+-->
+<html xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:ev="http://www.w3.org/2001/xml-events"
+    xmlns:w2="http://www.inswave.com/websquare" xmlns:xf="http://www.w3.org/2002/xforms">
+    <head meta_screenName="송달증명(제증명)">
+        <w2:type>DEFAULT</w2:type>
+        <w2:buildDate/>
+        <xf:model>
+            <xf:instance>
+                <data xmlns="" />
+            </xf:instance>
+            <w2:dataCollection>
+            </w2:dataCollection>
+        </xf:model>
+        <script src="/psp/cm/js/biz/pspdoc.js" scopeExternal="true" cache="false"/>
+        <script src="/psp/cm/js/pspcom.js"/>
+        <script src="/psp/cm/scframeo/sccdo.js" scopeExternal="true" />
+        <script src="/psp/cm/js/pspscrn.js" scopeExternal="true" />
+        <script src="/psp/cm/js/biz/pdoc.js" type="text/javascript"/>
+<script type="text/javascript" lazy="false"><![CDATA[
+/**
+* PSPC7PM01.xml(송달증명(제증명) 메인)
+*
+* ============= ============ ==========================
+*  Date          Author       Description
+* ============= ============ ==========================
+*  2023.05.04.   서인호       [NELS]최초 생성
+*  2023.08.23.   승형우       소스 수정 및 보완
+* ============= ============ ==========================
+*/
+
+/**  ============= 화면 변수/전역변수 ==================== **/
+scwin.pgmId     = "PSPC7PM01"; // 프로그램ID
+scwin.pageparam = null; //화면에 전달된 파라미터
+scwin.wfmArr    = null;
+scwin.subparam  = null;
+scwin.smaInfo   = null; //세션메뉴권한 정보
+scwin.txOpts = {
+    "txType"    : "save",       //(옵션)(디폴트 'save')트랜잭션 구분
+    "txReqPid"  : scwin.pgmId,  //(필수) 호출한 부모{형제} 창의 프로그램ID
+    "txIsTmpr"  : "", //scwin.btnParam,     //(옵션)(디폴트 true) 임시저장이면 true
+    "txCallback": "", //"callbackSaveSub0", //(옵션)(디폴트 'dmfn_save_post')트랜잭션 완료후, 호출한 부모{형제} 창에 결과를 전달할 함수명
+};
+scwin.isPveIssu = false; //ASIS 화면구분 (true : ecf630.jsp / false : ecf610.jsp)
+
+/**
+ * 화면 pageload 이벤트
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.05.04.   서인호       [NELS]최초 생성
+ *  2023.08.23.   승형우       공통함수 변경에 따른 소스 수정
+ * ============= ============ ==========================
+ */
+scwin.onpageload = function () {
+    scwin.subparam = psp.getSubPageInit($p);
+    scwin.pageparam = psp.getPageInit($p);
+    scscrno.setScPgmId(scwin.pageparam.viewid);
+};
+
+scwin.dmfn_authed = function(objSmaInfo) {
+    scwin.smaInfo = objSmaInfo; //메뉴권한 체크후 호출되는 콜백함수에 기본정보 포함됨 
+
+    var objs = pspdoc.init_doc_objs({"initData":scwin.pageparam}, null);
+    com.executeSubmission( objs["sbm"] );
+
+    //ASIS 페이지 유형을 판단
+    scwin.getPveIssuYn();
+
+    scwin.initFrames();
+}  //endof scwin.dmfn_authed()
+
+/**
+ * ASIS 화면 구분에 따라 초기 프레임을 세팅 (ecf610.jsp / ecf630.jsp)
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.08.24.   승형우       [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.initFrames = function() {
+    //PSPC7PF01에서 컨트롤
+    //scwin.panelsDisplayControl("pnl_issuBtprt", false);
+    //ecf610.jsp 일때 숨김
+    scwin.initFramesByPveIssuYn();
+
+    psp.displayDocSteps($p);
+}
+
+/**
+ * ASIS 화면 구분에 따라 초기 프레임을 세팅 (ecf610.jsp / ecf630.jsp)
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.11.22.   승형우       [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.initFramesByPveIssuYn = function() {
+    //ecf610.jsp 일때 숨김
+    if(!scwin.isPveIssu) {
+        scwin.panelsDisplayControl("pnl_atch", false);
+        scwin.panelsDisplayControl("pnl_elctnLwstAgre", false);
+    } else {
+        scwin.panelsDisplayControl("pnl_atch", true);
+        scwin.panelsDisplayControl("pnl_elctnLwstAgre", true);
+    }
+}
+
+/**
+ * ASIS 화면 분기를 판단하는 함수 - 임시작성
+ * 진입화면 PSPA2HM01.xml 작성되면 추후 수정 필요
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.08.24.   승형우       [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.getPveIssuYn = function() {
+    /*
+    var ofdocDvsCd = dma_docmt.get("ofdocDvsCd");
+    var ntznDvs = dma_docmt.get("ntznDvs");
+
+    //PSPC7PF01.xml에 선언
+    scwin.isPveIssu = getPveIssuYn(ofdocDvsCd, ntznDvs);
+    */
+    scwin.isPveIssu = getPveIssuYn(dma_docmt.get("pveIssuYn"));
+};
+
+/**
+ * 임시저장 버튼 클릭 이벤트
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.05.04.   서인호       [NELS]최초 생성
+ *  2023.08.24.   승형우       소스 수정
+ * ============= ============ ==========================
+ */
+scwin.btn_tmpSave_onclick = function(e) {
+    scwin.txOpts["txIsTmpr"] = true;
+    scwin.txOpts["txCallback"] = "callbackSaveSub0";
+
+    wfm_aplyInf.scope.scwin.dsfn_save(scwin.txOpts); //신청정보
+};
+
+/**
+ * 작성완료 버튼 클릭 이벤트
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.05.04.   서인호       [NELS]최초 생성
+ *  2023.08.24.   승형우       소스 수정
+ * ============= ============ ==========================
+ */
+scwin.btn_wrtCmptn_onclick = function(e) {
+    scwin.txOpts["txIsTmpr"] = false;
+    scwin.txOpts["txCallback"] = "callbackSaveSub0";
+
+    wfm_aplyInf.scope.scwin.dsfn_save(scwin.txOpts); //신청정보
+};
+
+/**
+ * 자식프레임의 공통정의된 함수를 호출하고, 콜백으로 리턴받음
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.05.04.   서인호       [NELS]최초 생성
+ *  2023.08.24.   승형우       소스 수정
+ * ============= ============ ==========================
+ */
+scwin.callbackSaveSub0 = function(result) {
+    if ("Y"== result.successYn) {
+        var subFrmId = result._pgmId;
+        scwin.txOpts["txCallback"] = "callbackSaveSub0";
+
+        //발급대상자 호출 or 서류명의인 호출
+        if("PSPC7PF01" == subFrmId) {
+            if("none" != scwin.getPanelsDisplay("pnl_issuBtprt")) {
+                wfm_issuBtprt.scope.scwin.dsfn_save(scwin.txOpts);
+            } else {
+                result._pgmId = "PSPC7PF02";
+                scwin.callbackSaveSub0(result);
+            }
+        //신청내용 호출
+        } else if("PSPC7PF02" == subFrmId) {
+            wfm_aplyCtt.scope.scwin.dsfn_save(scwin.txOpts);
+
+        //서류명의인 호출
+        } else if("PSPC7PF04" == subFrmId) {
+            //수동발급일 경우 첨부서류 저장 필요
+            if(!scwin.isPveIssu) {
+                scwin.txOpts["txCallback"] = "callbackSaveSub1";
+            }
+            wfm_docmtNmnr.scope.scwin.dsfn_save(scwin.txOpts);
+        
+        //첨부서류 호출
+        } else if("PSPA0FM01" == subFrmId) {
+            scwin.txOpts["txCallback"] = "callbackSaveSub1";
+            wfm_atch.scope.scwin.dsfn_save(scwin.txOpts);
+        }
+    } else {
+        scutilo.showMsg(scglblo.MSG.WARN, result.errorMsg);
+        return;
+    }
+}
+scwin.callbackSaveSub1 = function(result) {
+    if("N" == result.successYn){
+        scutilo.showMsg(scglblo.MSG.WARN, result.errorMsg);
+        return;
+    }
+
+    if (!scwin.txOpts["txIsTmpr"]){ //작성완료
+        //첨부파일 검증
+        if(!scwin.dmfn_cmpValidate()) {
+            return false;
+        }
+
+        var resultParam = null;
+        //작성완료 submission을 위한 cortCd, csNo 조회
+        com.executeAjax({
+            action: "/psp/pspACom/selectCsInf.on",
+            requestData: JSON.stringify({
+                elpEcdocNo: dma_docmt.get("elpEcdocNo"),
+            }),
+            mode: "synchronous",
+            mediatype: gcm.DEFAULT_OPTIONS_MEDIATYPE,
+            method: "POST",
+            success: function(_data) {
+                resultParam = _data.responseJSON.data.result;
+            },
+            error: function(e) {
+                scutilo.showMsg(scglblo.MSG.WARN, scutilo.getMsg(pspmsg.PSP.E_0400, "작성확인")); //"<%s> 처리중 오류가 발생하였습니다."
+                _debug(e.errorMessage);
+            },
+        });
+
+        dma_docmt.set("cortCd", resultParam.cortCd);
+        dma_docmt.set("csNo", resultParam.csNo);
+
+        pspdoc.makeHtmlToSave(dma_docmt, $p.getFrameId());
+    } else{ //임시저장
+        scutilo.showMsg(scglblo.MSG.INFO, pspmsg.PSP.I_0473); //임시저장이 완료되었습니다.
+    }
+}
+scwin.dmfn_cmpValidate = function() {
+    if(scwin.isPveIssu) {
+        //첨부서류
+        if(!wfm_atch.scope.scwin.dsfn_cmpValidate()) {
+            return false;
+        }
+        //전자소송동의
+        if(!wfm_elctnLwstAgre.scope.scwin.dsfn_validate()) {
+            return false;
+        }
+    }
+    return true;
+};
+
+/**
+ * 패널 스타일 디스플레이 속성을 반환
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.08.31.   승형우       [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.getPanelsDisplay = function(panelId) {
+    var panel = acd_mainDoc.getPanelById(acd_mainDoc.getPanelInfoById(panelId).id);
+    return panel.getStyle("display");
+};
+
+// ################################################################
+// ###################### 공   통 관련 Start ######################
+// ################################################################
+
+/**
+ * 서류기본정보 생성 후 처리
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.05.25.   서인호       [NELS]최초 생성
+ *  2023.08.23.   승형우       공통함수 변경에 따른 소스 수정
+ * ============= ============ ==========================
+ */
+scwin.selectDocmtBasDone = function(e) {
+    //서류명 세팅
+    var docNm = pspdoc.getDocTitle(dma_docmt);
+    tbx_docTitle.setValue(docNm);
+
+    // 사건기본정보여부 세팅
+    //dma_docmt.set("csBasInfYn", "Y");
+
+    // 초기정보 성공후 하위 프레임 로드
+    scwin.initSubFrames();
+};
+
+/**
+ * 하위 프레임 로드 : 메인 데이터맵 조회한 뒤 하위 프레임 로드
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.05.25.   서인호       [NELS]최초 생성
+ *  2023.08.23.   승형우       소송포털전자문서번호 파라미터 추가
+ * ============= ============ ==========================
+ */
+scwin.initSubFrames = function () {
+    var subFrameParam = {
+        "dataObject": {
+            "type": "json",
+            "name": "wframeParam",
+            "data": {"pPgmId":scwin.pgmId,
+                     "elpEcdocNo" : dma_docmt.get("elpEcdocNo")
+                    } //실제 하위 프레임에 전달되는 파라미터 객체
+        }
+    };
+
+    wfm_csBas.setSrc(        "/psp/ui/pspa00/PSPA01M01.xml", subFrameParam); //사건기본정보
+    wfm_aplyInf.setSrc(      "/psp/ui/pspc70/PSPC7PF01.xml", subFrameParam); //신청정보
+    wfm_issuBtprt.setSrc(    "/psp/ui/pspc70/PSPC7PF02.xml", subFrameParam); //발급대상자
+    wfm_aplyCtt.setSrc(      "/psp/ui/pspc70/PSPC7PF04.xml", subFrameParam); //신청내용
+    wfm_docmtNmnr.setSrc(    "/psp/ui/pspa00/PSPA0FM01.xml", subFrameParam); //서류명의인 //서류명의인
+    wfm_atch.setSrc(         "/psp/ui/pspa00/PSPA0MM01.xml", subFrameParam); //첨부파일
+    wfm_elctnLwstAgre.setSrc("/psp/ui/pspc70/PSPC7PF03.xml", subFrameParam); //전자소송동의
+
+    //파일첨부 버튼 설정
+    if(dma_docmt.get("ecdocWrtMeansDvsCd") != "03"){
+        btn_EfromToFile.hide();
+    }
+    //프레임 show/hide와 목록이 맞지 않아 프레임 세팅 후에 실행되도록 실행 위치 변경
+    //psp.displayDocSteps($p);
+
+    pspdoc.createHelpCttAll();
+};
+
+/**
+ * 저장 시 아코디언 색깔 변경
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.05.08.  서인호       [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.changePnlColor = function (pnlId) {
+    var panel_id = acd_mainDoc.getPanelInfoById(pnlId).id; //panels1 패널의 랜더링 ID
+    var panel_win = acd_mainDoc.getPanelById( panel_id ); //panels1 패널의 win
+    if(!panel_win.hasClass("ty1")){ panel_win.addClass(" ty1"); }
+}
+
+/**
+ * 삭제 시 아코디언 색깔 변경
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.04.06.  손수영       [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.removePnlColor = function (pnlId) {
+    var panel_id = acd_mainDoc.getPanelInfoById(pnlId).id; //panels1 패널의 랜더링 ID
+    var panel_win = acd_mainDoc.getPanelById( panel_id ); //panels1 패널의 win
+    if(panel_win.hasClass("ty1")){ panel_win.removeClass("ty1"); }
+}
+
+/**
+ * 아코디언 전체열기
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.05.08.  서인호       [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.btn_openall_onclick = function(e) {
+    pspscrn.openall(acd_mainDoc); //(동일==) pspscrn.openall("acd_mainDoc");
+};
+
+/**
+ * 아코디언 전체닫기
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.05.08.  서인호       [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.btn_closeall_onclick = function(e) {
+    pspscrn.closeall(acd_mainDoc);
+};
+
+// 패널 display 컨트롤(패널ID는 미리 지정되어 있어야 한다)
+scwin.panelsDisplayControl = function(pnl_nm, show){
+    var vPanels = WebSquare.util.getChildren(acd_mainDoc, {includePlugin : "panels", recursive : false});
+    var vShow = show == true?"":"none";
+    for(var i=0;i<vPanels.length;i++){
+        //if(vPanels[i].getOriginalID().endsWith("_panel_"+pnl_nm)){
+        if("acd_mainDoc_panel_"+pnl_nm == vPanels[i].getOriginalID()){
+            vPanels[i].show(vShow);
+        }
+    }
+}
+
+// ################################################################
+// ####################### 공   통 관련 End #######################
+// ################################################################
+
+
+// ################################################################
+// ###################### 첨부파일 관련 Start ######################
+// ################################################################
+
+/**
+ * 첨부파일 정보 저장 후 처리 함수
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.05.28.  손수영        [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.sbm_saveAtchList_submitdone = function (e) {
+
+    var resptxtobj = JSON.parse(e.responseText);
+    var dataobj = resptxtobj.data;
+
+    scutilo.showMsg("등록 완료", "성공적으로 등록되었습니다.");
+    dlt_delAtchList.setJSON(dlt_atchList.getAllJSON(), "true");
+    dlt_atchList.removeAll();
+
+};
+
+/**
+ * 파일첨부방식 작성
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.06.07.  손수영       [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.btn_EfromToFile_onclick = function (e) {
+
+    psp.loadPage("PSPD01M01", {...scwin.pageparam, elpEcdocNo: ""});
+};
+
+// ################################################################
+// ####################### 첨부파일 관련 End #######################
+// ################################################################
+]]></script>
+    </head>
+    <body ev:onpageload="scwin.onpageload">
+        <xf:group class="content PSPC7PM01">
+            <xf:group class="lybox left_fix2 dcmn_area">
+                <xf:group class="titlearea ty1 mb0 pb10">
+                    <w2:textbox tagname="h2" class="title" id="tbx_docTitle"/>
+                    <xf:group class="btn_top_group">
+                        <xf:trigger class="btn_acdn open" id="acc_open" type="anchor" ev:onclick="scwin.btn_openall_onclick" title="전체열기">
+                            <xf:label><![CDATA[전체열기]]></xf:label>
+                        </xf:trigger>
+                        <xf:trigger class="btn_acdn close" id="acc_close" type="anchor" ev:onclick="scwin.btn_closeall_onclick" title="전체닫기">
+                            <xf:label><![CDATA[전체닫기]]></xf:label>
+                        </xf:trigger>
+                        
+                    </xf:group>
+                    <w2:span class="require dsD" escape="true" label="* 필수입력사항"></w2:span>
+                </xf:group>
+                <xf:group class="ly_columnfix_left dcmn_con">
+                    <xf:group class="accordion_box">
+                        <w2:accordion class="accordion" id="acd_mainDoc" collapseAll="false" collapsible="true" unCollapseAll="true" enterKeyPanelToggle="false">
+                            <w2:panels id="pnl_csBas">
+                                <w2:panelTitle id="pnt_csBas" label="사건기본정보"></w2:panelTitle>
+                                <w2:panelContent id="pnc_csBas">
+                                    <w2:wframe id="wfm_csBas" src=""></w2:wframe>
+                                </w2:panelContent>
+                            </w2:panels>
+                            <w2:panels id="pnl_aplyInf">
+                                <w2:panelTitle id="pnt_aplyInf" label="신청정보"></w2:panelTitle>
+                                <w2:panelContent id="pnc_aplyInf">
+                                    <w2:wframe id="wfm_aplyInf" src=""></w2:wframe>
+                                </w2:panelContent>
+                            </w2:panels>
+                            <w2:panels id="pnl_issuBtprt">
+                                <w2:panelTitle id="pnt_issuBtprt" label="발급 대상자"></w2:panelTitle>
+                                <w2:panelContent id="pnc_issuBtprt">
+                                    <w2:wframe id="wfm_issuBtprt" src=""></w2:wframe>
+                                </w2:panelContent>
+                            </w2:panels>
+                            <w2:panels id="pnl_aplyCtt">
+                                <w2:panelTitle id="pnt_aplyCtt" label="신청내용"></w2:panelTitle>
+                                <w2:panelContent id="pnc_aplyCtt">
+                                    <w2:wframe id="wfm_aplyCtt" src=""></w2:wframe>
+                                </w2:panelContent>
+                            </w2:panels>
+                            <w2:panels id="pnl_docmtNmnr">
+                                <w2:panelTitle id="pnt_docmtNmnr" label="서류명의인"></w2:panelTitle>
+                                <w2:panelContent id="pnc_docmtNmnr">
+                                    <w2:wframe id="wfm_docmtNmnr" src=""></w2:wframe>
+                                </w2:panelContent>
+                            </w2:panels>
+                            <w2:panels id="pnl_atch">
+                                <w2:panelTitle id="pnt_atch" label="첨부서류"></w2:panelTitle>
+                                <w2:panelContent id="pnc_atch">
+                                    <w2:wframe id="wfm_atch" src=""></w2:wframe>
+                                </w2:panelContent>
+                            </w2:panels>
+                            <w2:panels id="pnl_elctnLwstAgre">
+                                <w2:panelTitle id="pnt_elctnLwstAgre" label="전자소송동의"></w2:panelTitle>
+                                <w2:panelContent id="pnc_elctnLwstAgre">
+                                    <w2:wframe id="wfm_elctnLwstAgre" src=""></w2:wframe>
+                                </w2:panelContent>
+                            </w2:panels>
+                        </w2:accordion>
+                    </xf:group>
+                    <xf:group class="btn_group">
+                        <xf:trigger class="btn_cm lg tempSave" id="btn_tmpSave" type="button" ev:onclick="scwin.btn_tmpSave_onclick" title="임시저장">
+                            <xf:label><![CDATA[임시저장]]></xf:label>
+                        </xf:trigger>
+                        <xf:trigger class="btn_cm lg confirm" id="btn_wrtCmptn" type="button" ev:onclick="scwin.btn_wrtCmptn_onclick" title="작성완료">
+                            <xf:label><![CDATA[작성완료]]></xf:label>
+                        </xf:trigger>
+                        <xf:trigger class="btn_cm lg fl" id="btn_EfromToFile" type="button" ev:onclick="scwin.btn_EfromToFile_onclick" title="파일첨부방식작성">
+                            <xf:label><![CDATA[파일첨부방식작성]]></xf:label>
+                        </xf:trigger>
+                    </xf:group>
+                </xf:group>
+                <!-- 도움말 영역 S -->
+                <xf:group class="ly_columnfix_right dcmn_help" style="display: none;">
+                    <xf:group class="dcmn_help_inner" id="grp_help">
+                        <w2:textbox class="tit" label="도움말"></w2:textbox>
+                        <xf:trigger class="btn_infcm" id="btn_showAll" type="button" ev:onclick="pspdoc.showAll" title="전체보기">
+                            <xf:label><![CDATA[전체보기]]></xf:label>
+                        </xf:trigger>
+                    </xf:group>
+                </xf:group>
+                <!-- 도움말 영역 E -->
+            </xf:group>
+        </xf:group>
+    </body>
+</html>

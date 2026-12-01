@@ -1,0 +1,1764 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+PSP232F01(나의전자소송_작성중서류-전자서명목록) 화면 XML
+
+============ ============ ==========================
+ Date         Author       Description
+============ ============ ==========================
+2022.04.07.   홍창호       [NELS]최초 생성
+2026.01.30.   김다솔       [26A-PSP-0019]전자서명목록에서 제증명 작성화면 이동 시 수동발급여부 유지 개선
+============ ============ ==========================
+-->
+<html xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:ev="http://www.w3.org/2001/xml-events"
+    xmlns:w2="http://www.inswave.com/websquare" xmlns:xf="http://www.w3.org/2002/xforms">
+   <head meta_screenName="나의전자소송_작성중서류-전자서명목록" >
+    	<w2:type>DEFAULT</w2:type>
+        <w2:buildDate/>
+        <xf:model>
+        	<xf:instance>
+        		<data xmlns="" />
+        	</xf:instance>
+        	<w2:dataCollection baseNode="map">
+        		<w2:dataList baseNode="list" id="dlt_elctnSgntLst" repeatNode="map" saveRemovedData="true" style="">
+        		    <w2:columnInfo>
+        		        <w2:column dataType="text" id="cbx_chk" name="체크박스"></w2:column>
+        		        <w2:column dataType="text" id="elpEcdocNo" name="소송포털전자문서번호"></w2:column>
+        		        <w2:column id="cortCd" name="법원코드" dataType="text"></w2:column>
+        		        <w2:column id="cortNm" name="법원명" dataType="text"></w2:column>
+        		        <w2:column id="elpElctnSgntStatCd" name="전자서명상태코드" dataType="text"></w2:column>
+        		        <w2:column id="elpElctnSgntStat" name="전자서명상태" dataType="text"></w2:column>
+        		        <w2:column id="csCd" name="사건번호" dataType="text"></w2:column>
+        		        <w2:column id="csNo" name="사건번호" dataType="text"></w2:column>
+        		        <w2:column id="saNoHan" name="사건번호한글명" dataType="text"></w2:column>
+        		        <w2:column id="docNm" name="문서명" dataType="text"></w2:column>
+        		        <w2:column id="systmCd" name="시스템" dataType="text"></w2:column>
+        		        <w2:column id="systmNm" name="시스템명" dataType="text"></w2:column>
+        		        <w2:column id="jdcpcOfcwkTaskTypCd" name="재판사무유형코드" dataType="text"></w2:column>
+        		        <w2:column id="ofdocDvsCd" name="문건구코드" dataType="text"></w2:column>
+        		        <w2:column id="orgnDocNm" name="문건구분명" dataType="text"></w2:column>
+        		        <w2:column id="clmntNm" name="원고" dataType="text"></w2:column>
+        		        <w2:column id="acsdNm" name="피고" dataType="text"></w2:column>
+        		        <w2:column id="signReqUser" name="전자서명요청" dataType="text"></w2:column>
+        		        <w2:column id="mySignState" name="나의서명상태" dataType="text"></w2:column>
+        		        <w2:column id="updateButton" name="수정버튼" dataType="text"></w2:column>
+        		        <w2:column id="docStatCd" name="문서상태코드" dataType="text"></w2:column>
+        		        <w2:column id="elpFrmlNo" name="소송포털서식번호" dataType="text"></w2:column>
+        		        <w2:column id="ecdocBndlNo" name="전자문서묶음번호" dataType="text"></w2:column>
+        		        <w2:column id="elpEcdocLclCd" name="소송포털전자문서대분류코드" dataType="text"></w2:column>
+        		        <w2:column id="elpEcdocMclCd" name="소송포털전자문서중분류코드" dataType="text"></w2:column>
+        		        <w2:column id="ofdocClCd" name="문건분류코드" dataType="text" length="" encYN="521"></w2:column>
+        		        <w2:column id="elpEcdocLstSeq" name="소송포털전자문서목록순번" dataType="text" length=""></w2:column>
+        		        <w2:column id="userCnt" name="서명자수" dataType="text"></w2:column>
+        		        <w2:column id="encCsSearchParam" name="사건검색암호시리얼" dataType="text"></w2:column>
+        		        <w2:column id="url" name="소송포털서식작성화면URL" dataType="text"></w2:column>
+        		        <w2:column id="docWrtStepNm" name="소송포털서식작성화면명" dataType="text"></w2:column>
+        		        <w2:column id="elpFrmlWrtScrnUrl" name="소송포털서식작성화면URL" dataType="text"></w2:column>
+        		        <w2:column id="elpFrmlWrtScrnNm" name="소송포털서식작성화면명" dataType="text"></w2:column>
+        		        <w2:column id="pveIssuYn" name="수동발급여부" dataType="text"></w2:column>
+        		        <w2:column id="eformYn" name="전자양식 여부" dataType="text"></w2:column>
+        		        <w2:column id="ecdocChrctrDvsCd" name="전자문서성격구분코드" dataType="text"></w2:column>
+        		        <w2:column id="ecdocMblInstrSbmsnPsblYn" name="전자문서휴대기기제출가능여부" dataType="text"></w2:column>
+        		    </w2:columnInfo>
+        		    <w2:data use="false">
+        		        <w2:row>
+        		            <cbx_chk></cbx_chk>
+        		            <elpEcdocNo><![CDATA[서울중앙지법]]></elpEcdocNo>
+
+
+
+
+
+        		        </w2:row>
+        		        <w2:row>
+        		            <cbx_chk></cbx_chk>
+        		            <elpEcdocNo><![CDATA[서울중앙지법]]></elpEcdocNo>
+
+
+
+
+
+        		        </w2:row>
+        		        <w2:row>
+        		            <cbx_chk></cbx_chk>
+        		            <elpEcdocNo><![CDATA[서울중앙지법]]></elpEcdocNo>
+
+
+
+
+
+        		        </w2:row>
+        		        <w2:row>
+
+
+
+
+
+        		            <elpEcdocNo><![CDATA[서울중앙지법]]></elpEcdocNo>
+        		            <cbx_chk></cbx_chk>
+        		        </w2:row>
+        		        <w2:row>
+        		            <cbx_chk></cbx_chk>
+        		            <elpEcdocNo><![CDATA[서울중앙지법]]></elpEcdocNo>
+
+
+
+
+
+        		        </w2:row>
+        		        <w2:row>
+        		            <cbx_chk></cbx_chk>
+        		            <elpEcdocNo><![CDATA[서울중앙지법]]></elpEcdocNo>
+
+
+
+
+
+        		        </w2:row>
+        		        <w2:row>
+        		            <elpEcdocNo><![CDATA[서울중앙지법]]></elpEcdocNo>
+
+
+
+
+
+        		        </w2:row>
+        		        <w2:row>
+        		            <elpEcdocNo><![CDATA[서울중앙지법]]></elpEcdocNo>
+
+
+
+
+
+        		        </w2:row>
+        		        <w2:row>
+        		            <elpEcdocNo><![CDATA[서울중앙지법]]></elpEcdocNo>
+
+
+
+
+
+        		        </w2:row>
+        		        <w2:row>
+        		            <elpEcdocNo><![CDATA[서울중앙지법]]></elpEcdocNo>
+
+
+
+
+
+        		        </w2:row>
+        		    </w2:data>
+        		</w2:dataList>
+        		<w2:dataMap baseNode="map" id="dma_search" style="">
+        			<w2:keyInfo>
+        				<w2:key dataType="text" id="mySgnt" name="나의서명"></w2:key>
+        				<w2:key id="srchDocNm" name="검색문서명" dataType="text"></w2:key>
+        				<w2:key dataType="number" id="pageNo" name="페이지번호(디폴트1)"></w2:key>
+        				<w2:key dataType="number" id="pageSize" name="페이지당표시행수(디폴트10)"></w2:key>
+        				<w2:key dataType="number" id="bfPageNo" name="이전페이지번호"></w2:key>
+        				<w2:key dataType="number" id="startRowNo" name="시작 행번호"></w2:key>
+        				<w2:key dataType="number" id="totalCnt" name="총건수"></w2:key>
+        				<w2:key dataType="text" id="totalYn" name="총건수여부"></w2:key>
+        			</w2:keyInfo>
+        			<w2:data use="false">
+
+
+        				<pageNo><![CDATA[1]]></pageNo>
+        				<pageSize><![CDATA[10]]></pageSize>
+        				<bfPageNo><![CDATA[1]]></bfPageNo>
+        				<startRowNo><![CDATA[1]]></startRowNo>
+        				<totalCnt><![CDATA[0]]></totalCnt>
+        				<totalYn><![CDATA[Y]]></totalYn>
+        			</w2:data>
+        		</w2:dataMap>
+        		<w2:dataMap baseNode="map" id="dma_docWrtStep" style="">
+        		    <w2:keyInfo>
+        		        <w2:key dataType="text" id="row" name="선택순번"></w2:key>
+        		        <w2:key dataType="text" id="docStatCd" name="문서상태코드"></w2:key>
+        		        <w2:key dataType="text" id="ofdocDvsCd" name="문건구분코드"></w2:key>
+        		        <w2:key dataType="text" id="elpFrmlNo" name="소송포털서식번호"></w2:key>
+        		        <w2:key id="elpEcdocLclCd" name="소송포털전자문서대분류코드" dataType="text"></w2:key>
+        		        <w2:key id="elpEcdocMclCd" name="소송포털전자문서중분류코드" dataType="text"></w2:key>
+        		        <w2:key id="ofdocClCd" name="문건분류코드" dataType="text"></w2:key>
+        		        <w2:key id="elpEcdocLstSeq" name="소송포털전자문서목록순번" dataType="text"></w2:key>
+        		        <w2:key id="elpEcdocNo" name="소송포털전자문서번호" dataType="text"></w2:key>
+        		    </w2:keyInfo>
+        		</w2:dataMap>
+        		<w2:dataList baseNode="list" id="dlt_docWrtStep" repeatNode="map" saveRemovedData="true" style="">
+        			<w2:columnInfo>
+        				<w2:column dataType="text" id="ofdocDvsCd" name="문건구분코드"></w2:column>
+        				<w2:column dataType="text" id="elpFrmlNo" name="소송포털서식번호"></w2:column>
+        				<w2:column dataType="text" id="elpFrmlWrtScrnUrl" name="소송포털서식작성화면URL"></w2:column>
+        				<w2:column dataType="text" id="elpFrmlWrtScrnNm" name="소송포털서식작성화면명"></w2:column>
+        				<w2:column dataType="text" id="url" name="url"></w2:column>
+        				<w2:column dataType="text" id="docWrtStepNm" name="문서작성단계명"></w2:column>
+        				<w2:column dataType="text" id="docStatCd" name="문서상태코드"></w2:column>
+        				<w2:column id="elpEcdocNo" name="소송포털전자문서번호" dataType="text"></w2:column>
+        			</w2:columnInfo>
+        		</w2:dataList>
+        		<w2:dataList baseNode="list" id="dlt_moveMenu" repeatNode="map" saveRemovedData="true" style="">
+        			<w2:columnInfo>
+        				<w2:column dataType="text" id="row" name="행번호"></w2:column>
+        				<w2:column dataType="text" id="btnNm" name="버튼명"></w2:column>
+        				<w2:column dataType="text" id="btnDvs" name="버튼구분"></w2:column>
+        				<w2:column dataType="text" id="useYn" name="사용여부"></w2:column>
+        			</w2:columnInfo>
+        			<w2:data use="false">
+        				<w2:row>
+        					<row><![CDATA[0]]></row>
+        					<btnNm><![CDATA[회신제출]]></btnNm>
+        					<btnDvs><![CDATA[rplySbmsn]]></btnDvs>
+        					<useYn><![CDATA[Y]]></useYn>
+        				</w2:row>
+        				<w2:row>
+        					<row><![CDATA[0]]></row>
+        					<btnNm><![CDATA[이관]]></btnNm>
+        					<btnDvs><![CDATA[trnsf]]></btnDvs>
+        					<useYn><![CDATA[Y]]></useYn>
+        				</w2:row>
+        				<w2:row>
+        					<row><![CDATA[0]]></row>
+        					<btnNm><![CDATA[문서정보]]></btnNm>
+        					<btnDvs><![CDATA[docInf]]></btnDvs>
+        					<useYn><![CDATA[Y]]></useYn>
+        				</w2:row>
+        				<w2:row>
+        					<row><![CDATA[0]]></row>
+        					<btnNm><![CDATA[담당자지정]]></btnNm>
+        					<btnDvs><![CDATA[chargrDsgn]]></btnDvs>
+        					<useYn><![CDATA[Y]]></useYn>
+        				</w2:row>
+        				<w2:row>
+        					<row><![CDATA[0]]></row>
+        					<btnNm><![CDATA[임시저장메뉴]]></btnNm>
+        					<btnDvs><![CDATA[tmprStrgMenu]]></btnDvs>
+        					<useYn><![CDATA[Y]]></useYn>
+        				</w2:row>
+        			</w2:data>
+        		</w2:dataList>
+        		<w2:dataMap baseNode="map" id="dma_initBlcmPdf" style="">
+        			<w2:keyInfo>
+        				<w2:key dataType="text" id="row" name="선택순번"></w2:key>
+        				<w2:key dataType="text" id="elpEcdocNo" name="소송포털전자문서번호"></w2:key>
+        				<w2:key dataType="text" id="ecdocBndlNo" name="전자문서묶음번호"></w2:key>
+        				<w2:key dataType="text" id="gubun" name="클릭구분(문서명클릭, 바로가기클릭)"></w2:key>
+        				<w2:key dataType="text" id="btnDvs" name="바로가기 선택순번"></w2:key>
+        				<w2:key id="pgmId" name="프로그램아이디" dataType="text"></w2:key>
+        			</w2:keyInfo>
+        		</w2:dataMap>
+        	</w2:dataCollection>
+        	<w2:workflowCollection></w2:workflowCollection>
+        	<xf:submission id="sbm_search" ref="data:json,dma_search"
+        		target='data:json,[{"id":"dma_search","key":"data.dma_search"},{"id":"dlt_elctnSgntLst","key":"data.dlt_elctnSgntLst"}]'
+        		action="/psp/psp231/selectElctnSgntLst.on" method="post" mediatype="application/json" encoding="UTF-8" instance="" replace=""
+        		errorHandler="" customHandler="" mode="asynchronous" processMsg="전자서명목록 조회중입니다." ev:submit=""
+        		ev:submitdone="scwin.sbm_search_submitdone" ev:submiterror="" abortTrigger="">
+        	</xf:submission>
+        	<xf:submission id="sbm_docWrtStep" ref="data:json,dma_docWrtStep"
+        		target='data:json,[{"id":"dma_docWrtStep","key":"data.dma_docWrtStep"},{"id":"dlt_docWrtStep","key":"data.dlt_docWrtStep"}]'
+        		action="/psp/psp231/selectDocWrtStepLst.on" method="post" mediatype="application/json" encoding="UTF-8" instance="" replace=""
+        		errorHandler="" customHandler="" mode="asynchronous" processMsg="문서 작성단계목록을 조회중 입니다." ev:submit=""
+        		ev:submitdone="scwin.sbm_docWrtStep_submitdone" ev:submiterror="" abortTrigger="">
+        	</xf:submission>
+        	<xf:submission id="sbm_initBlcmPdf" ref="data:json,dma_initBlcmPdf"
+        		target='data:json,{"id":"dma_initBlcmPdf","key":"data.dma_initBlcmPdf"}' action="/psp/psp231/initBlcmPdf.on" method="post"
+        		mediatype="application/json" encoding="UTF-8" instance="" replace="" errorHandler="" customHandler="" mode="asynchronous"
+        		processMsg="소장PDF초기화중 입니다." ev:submit="" ev:submitdone="scwin.sbm_initBlcmPdf_submitdone" ev:submiterror="" abortTrigger="">
+        	</xf:submission>
+        </xf:model>
+        <script src="/psp/cm/js/biz/pspdoc.js" scopeExternal="true" cache="false"/>
+        <script src="/psp/cm/js/biz/pspndoc.js" scopeExternal="true" cache="false" />
+        <script type="javascript" src="/psp/cm/AnySignPlus/anySign4PCInterface.js"></script>
+        <script type="text/javascript" lazy="false"><![CDATA[/**
+* PSP232F01.xml(전자서명목록)
+* AS-IS ECF210_2.jsp
+* ============= ============ ==========================
+*  Date          Author       Description
+* ============= ============ ==========================
+*  2023.02.13.            [NELS]최초 생성
+*  2026.01.30.            [26A-PSP-0019]전자서명목록에서 제증명 작성화면 이동 시 수동발급여부 유지 개선
+* ============= ============ ==========================
+*/
+
+/**  ============= 화면 변수/전역변수 ==================== **/
+scwin.smaInfo = null; //세션메뉴권한 정보
+scwin.prgmId = "PSP232F01";
+scwin.loginId = psp.session('elpUserId');
+scwin.userTyp = psp.session('elpUserTypCd');
+scwin.uprUserId = psp.session('uprUserId');
+scwin.uprUserTyp = psp.session('uprUserTypCd');
+scwin.loginType = psp.session('loginType');
+scwin.userNm = psp.session('userNm');
+scwin.ssJsokRelCd = psp.session('corpBlgtNpplTypCd');
+scwin.ssAuthSignd = psp.hasAtho(psp.C.AUTH_SGNT);	//전자서명권한
+
+scwin.sGubun = "";
+scwin.sRow = "";
+scwin.sBtnDvs = "";
+scwin.elpUserId = "";
+scwin.tResult = new Object();
+scwin.kind = "";	//'A': 문서명클릭, 'B':문서수정클릭
+
+// 결과내 검색 flag
+scwin.searchChkFlag = false;
+scwin.targetId = []; 	//웹접근성
+
+/**
+ * 화면 pageload 이벤트
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.02.13.   홍창호       [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.onpageload = function () {
+	_debug("[PSP232F01#onpageload] 로드됨. frame ID : " + $p.getFrameId() + " ");
+	var wfparam = psp.getPageInit($p);
+	scscrno.setScPgmId("PSP232F01");
+	_debug("[PSP232F01#onpageload]", "<page param>", wfparam);
+	//전자서명, 서명취소버튼 숨김여부
+	scwin.selectScrnInizn();
+
+	scwin.elpUserId = psp.session('elpUserId');
+
+	//scwin.btn_search_onclick();
+};
+scwin.onpageunload = function () {
+
+};
+
+/**
+* 메뉴 접근권한 체크
+*
+* ============= ============ ==========================
+*  Date          Author       Description
+* ============= ============ ==========================
+*  2023.08.04.   홍창호       [NELS]최초 생성
+* ============= ============ ==========================
+*/
+scwin.dmfn_authed = function (objSmaInfo) {
+	scwin.smaInfo = objSmaInfo; //메뉴권한 체크후 호출되는 콜백함수에 기본정보 포함됨 
+}
+
+/**
+ * 전자서명, 서명취소버튼 숨김여부
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.03.22    홍창호       [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.selectScrnInizn = function () {
+	// 법인,단체,국가,지자체,행정청의 소속직원 여부
+	var bIsBubinSosok = false;
+	if (psp.C.SOSOKSAMU == scwin.ssJsokRelCd && (psp.C.BUBIN == scwin.uprUserId || psp.C.DANCHE == scwin.uprUserId ||
+		psp.C.NATION == scwin.uprUserId || psp.C.JADANCHE == scwin.uprUserId || psp.C.HANGJUNG == scwin.uprUserId)) {
+		bIsBubinSosok = true;
+	}
+
+	if (scwin.ssAuthSignd || bIsBubinSosok) {
+		grp_button.show("inline");
+	} else {
+		grp_button.hide();
+	}
+
+};
+
+
+/**
+ * 조회 이벤트
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.02.13.   홍창호       [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.btn_search_onclick = function (pageNo) {
+	if (undefined == pageNo || null == pageNo) {
+		pageNo = 1;
+	}
+
+	var iSearchDocNm = "";
+	if (scwin.searchChkFlag) {
+		iSearchDocNm = ibx_searchDocNm.getValue().replace(/\s/g,"");
+		if (iSearchDocNm == undefined || iSearchDocNm == "" || iSearchDocNm == null) {
+			scutilo.showMsg(scglblo.MSG.WARN, pspmsg.PSP.W_0151, function() {ibx_searchDocNm.focus();});
+			return false;
+		}
+
+		dma_search.set("srchDocNm", "%"+iSearchDocNm+"%"); //검색문서명
+	} else {
+		dma_search.set("srchDocNm", "%"); //검색문서명
+	}
+
+	dma_search.set("totalYn", "Y");
+	dma_search.set("pageNo", typeof (pageNo) == 'number' || typeof (pageNo) == 'string' ? pageNo : 1);
+	dma_search.set("pageSize", sbx_rows.getValue());
+
+	com.executeSubmission(sbm_search);
+};
+
+/**
+ * 조회 성공 이벤트
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.02.13.   홍창호       [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.sbm_search_submitdone = function (e) {
+	var info = { inputType: "link",
+            	options: {
+					title : "새창 열기"
+				} };
+	var info2 = { inputType: "text" };
+	var info3 = { inputType: "button" };
+	var info4 = { inputType: "link" };
+
+	for (var i = 0; i <= dlt_elctnSgntLst.getRowCount(); i++) {
+		if ("" != dlt_elctnSgntLst.getCellData(i, "csCd")) {
+			// 형사소송 : 영장 사건검색 제외
+        	if ( psp.C.LYJ == dlt_elctnSgntLst.getCellData(i, "systmCd")) {
+				grd_elctnSgntLst.setCellInputType(i,"saNoHan", info2);
+            	grd_elctnSgntLst.setCellReadOnly(i, "saNoHan", true);
+			} else {
+				if (psp.C.SINSA != dlt_elctnSgntLst.getCellData(i, "ofdocDvsCd") && psp.C.JAESIMSIN != dlt_elctnSgntLst.getCellData(i, "ofdocDvsCd")) {
+					grd_elctnSgntLst.setCellInputType(i, "saNoHan", info);
+				}else{
+					grd_elctnSgntLst.setCellInputType(i, "saNoHan", info2);
+				}
+			}
+		} else {
+			grd_elctnSgntLst.setCellInputType(i, "saNoHan", info2);
+		}
+/*
+		if ("" != dlt_elctnSgntLst.getCellData(i, "signReqUser")) {
+			grd_elctnSgntLst.setCellInputType(i, "signReqUser", info4);
+		} else {
+			grd_elctnSgntLst.setCellInputType(i, "signReqUser", info2);
+		}
+*/
+		//01:서명대기, 02:일부서명, 03:서명완료
+		if ("02" == dlt_elctnSgntLst.getCellData(i, "elpElctnSgntStatCd") || "03" == dlt_elctnSgntLst.getCellData(i, "elpElctnSgntStatCd")) {
+			grd_elctnSgntLst.setCellInputType(i, "updateButton", info2);
+			dlt_elctnSgntLst.setCellData(i, "updateButton", "");
+		} else {
+			if (psp.C.JAPANINFOSIN == dlt_elctnSgntLst.getCellData(i, "ofdocDvsCd") && psp.C.BUBMUSA != scwin.userTyp) {
+				grd_elctnSgntLst.setCellInputType(i, "updateButton", info2);
+				dlt_elctnSgntLst.setCellData(i, "updateButton", "");
+			} else {
+				grd_elctnSgntLst.setCellInputType(i, "updateButton", info3);
+				dlt_elctnSgntLst.setCellData(i, "updateButton", "수정");
+				grd_elctnSgntLst.setCellReadOnly(i, "updateButton", "false");
+			}
+		}
+	}
+	$('.docMdfcnes').find('button').attr('title', '문서수정 버튼');
+
+	// 웹접근성을 위한 버튼 id 부여
+    var parent = grd_elctnSgntLst.render;
+    var children = parent.querySelectorAll('.gridBodyDefault');
+    for ( var j = 0; j < children.length; j++ ) {
+        var child = children[j];
+        var target = child.children;
+        if (target[0].tagName === "BUTTON") {
+            target[0].id = "btn"+j;
+        }
+		if(undefined != target[0].children[0] && target[0].children[0].tagName === "A"){
+			target[0].children[0].id = "ahref"+j;
+		}
+    }
+	scutilo.setPagingInfo(dma_search, pgl_elctnSgntLst, grd_elctnSgntLst);
+
+	$p.parent().scwin.tabCntRefresh(); // ecf200의 tab Cnt 조회
+
+	cbx_reSearchYn.setDisabled(false); // 조회 후 결과내 검색 활성화
+
+	pspscrn.pageInqCntYN("sbx_rows");
+
+	if(dlt_elctnSgntLst.getRowCount() == 0){
+		psp.showMsg(scglblo.MSG.WARN, scutilo.getMsg(pspmsg.PSP.W_0403));
+		btn_search.focus();
+		return false;
+	}
+};
+
+
+/**
+ * 페이징 클릭 이벤트
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.02.13.   홍창호       [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.pgl_elctnSgntLst_onviewchange = function (info) {
+	var iSearchDocNm = "";
+	if (scwin.searchChkFlag) {
+		iSearchDocNm = ibx_searchDocNm.getValue().replace(/\s/g,"");
+		if (iSearchDocNm == undefined || iSearchDocNm == "" || iSearchDocNm == null) {
+			scutilo.showMsg(scglblo.MSG.WARN, pspmsg.PSP.W_0151, function() {ibx_searchDocNm.focus();});
+			pgl_elctnSgntLst.setIdxClass(info.oldSelectedIndex);
+			return false;
+		}
+	}
+
+	dma_search.set("pageNo", info.newSelectedIndex);
+	dma_search.set("bfPageNo", info.oldSelectedIndex);
+	scwin.btn_search_onclick(info.newSelectedIndex);
+};
+
+/**
+ * grd_tmprStrgLst의 oncellclick 이벤트
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.02.13.   홍창호       [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.grd_elctnSgntLst_oncellclick = function (row, col, colId) {
+	var nRowData = dlt_elctnSgntLst.getDataRow(row);
+
+	if ("saNoHan" == colId) {	//사건번호클릭시
+		if ("" != nRowData.csCd) {
+			// 형사소송 : 영장 사건검색 제외
+			if ( psp.C.LYJ != nRowData.systmCd) {
+				if (psp.C.SINSA != nRowData.ofdocDvsCd && psp.C.JAESIMSIN != nRowData.ofdocDvsCd) {
+					pspscrn.openCsSearch(dlt_elctnSgntLst.getCellData(row, "encCsSearchParam"));
+				}
+			}
+		}
+
+	} else if ("docNm" == colId) {	//문서명클릭시 작성단계조회
+		// 제출가능여부 판단
+		if (!scwin.validateSbmsnPsblYn(dlt_elctnSgntLst.getRowJSON(row))) {
+			return false;
+		}
+
+		//전자독촉 가상계좌 제출 실패 후 납부상태가 T 인경우 문서 수정 안되게 처리
+		if (psp.C.DC == nRowData.jdcpcOfcwkTaskTypCd) {
+			var chkVtAcctNbStat = scwin.chkVtAcctNbStat(nRowData.elpEcdocNo, nRowData.cortCd, nRowData.systmCd, nRowData.jdcpcOfcwkTaskTypCd);
+			if ("T" == chkVtAcctNbStat) {
+				scutilo.showMsg("경고", scutilo.getMsg(pspmsg.PSP.W_0836), function () { });
+				return false;
+			}
+		}
+		scwin.moveDocNmPage(row);
+
+	} else if ("signReqUser" == colId) {	//서명요청자 클릭시
+		if ("" != nRowData.signReqUser) {
+			var param = {
+				"elpEcdocNo": nRowData.elpEcdocNo, 	// 소송포털전자문서번호
+			}
+			psp.open_popup("PSP233P01", "전자서명 내역 확인", param, 450, 400, scwin.open_PSP233P01_callback);
+		}
+	} else if ("updateButton" == colId) {	//문서수정버튼 클릭시
+		// 제출가능여부 판단
+		if (!scwin.validateSbmsnPsblYn(dlt_elctnSgntLst.getRowJSON(row))) {
+			return false;
+		}
+
+		if ("" != nRowData.updateButton) {		//버튼명이 수정일경우만 아래를 타도록
+			scwin.targetId[0] = row;	//웹접근성
+			scwin.targetId[1] = col;	//웹접근성
+
+			//전자독촉 가상계좌 제출 실패 후 납부상태가 T 인경우 문서 수정 안되게 처리
+			if (psp.C.DC == nRowData.jdcpcOfcwkTaskTypCd) {
+				var chkVtAcctNbStat = scwin.chkVtAcctNbStat(nRowData.elpEcdocNo, nRowData.cortCd, nRowData.systmCd, nRowData.jdcpcOfcwkTaskTypCd);
+				if ("T" == chkVtAcctNbStat) {
+					scutilo.showMsg("경고", scutilo.getMsg(pspmsg.PSP.W_0836), function () { });
+					return false;
+				}
+			}
+
+			dma_docWrtStep.set("row", row);
+			dma_docWrtStep.set("docStatCd", dlt_elctnSgntLst.getCellData(row, "docStatCd"));	//문서상태코드  테스트용:"2"   dlt_elctnSgntLst.getCellData(row, "docStatCd")
+			dma_docWrtStep.set("ofdocDvsCd", dlt_elctnSgntLst.getCellData(row, "ofdocDvsCd"));	//문건구분코드
+			dma_docWrtStep.set("elpFrmlNo", dlt_elctnSgntLst.getCellData(row, "elpFrmlNo"));	//소송포털서식번호
+			dma_docWrtStep.set("elpEcdocLclCd", dlt_elctnSgntLst.getCellData(row, "elpEcdocLclCd"));	//소송포털전자문서대분류코드
+			dma_docWrtStep.set("elpEcdocMclCd", dlt_elctnSgntLst.getCellData(row, "elpEcdocMclCd"));	//소송포털전자문서중분류코드
+			dma_docWrtStep.set("ofdocClCd", dlt_elctnSgntLst.getCellData(row, "ofdocClCd"));			//문건분류코드
+			dma_docWrtStep.set("elpEcdocLstSeq", dlt_elctnSgntLst.getCellData(row, "elpEcdocLstSeq"));//소송포털전자문서목록순번
+			dma_docWrtStep.set("elpEcdocNo", dlt_elctnSgntLst.getCellData(row, "elpEcdocNo")); //소송포털전자문서번호
+			
+			com.executeSubmission(sbm_docWrtStep);
+		}
+	}
+};
+
+
+
+/**
+ * 문서명 이동
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.02.17.   홍창호       [NELS]최초 생성
+ * ============= ============ ==========================
+ * param row:목록순서
+ */
+scwin.moveDocNmPage = function (row) {			//btnDvs은 바로가기클릭시만 사용
+	// 제출가능여부 판단
+	if (!scwin.validateSbmsnPsblYn(dlt_elctnSgntLst.getRowJSON(row))) {
+		return false;
+	}
+
+	var nRowData = dlt_elctnSgntLst.getDataRow(row);
+	var sOfdocDvsCd = nRowData.ofdocDvsCd;
+	var sEcdocBndlNo = nRowData.ecdocBndlNo;
+	var sElpEcdocNo = nRowData.elpEcdocNo;
+	var sJdcpcOfcwkTaskTypCd = nRowData.jdcpcOfcwkTaskTypCd;
+	var url = "";
+	//인증서로그인일경우 화면이동
+	if (psp.isCertLoginTypes()) {
+		//다건으로 작성된 문서의 경우 파라미터에 문서작성묶음번호 추가(증인신청,사실조회,문서송부촉탁,과세정보,금융거래정보) , 신용정보제출명령신청서 추가
+		if ((psp.C.JISIN == sOfdocDvsCd || psp.C.FACTINQCTSIN == sOfdocDvsCd || psp.C.DOCSBCTSIN == sOfdocDvsCd
+			|| psp.C.TAXINFOJMSIN == sOfdocDvsCd || psp.C.KYTRDINFOJMSIN == sOfdocDvsCd || psp.C.SINYONGSIN == sOfdocDvsCd) && "" != sEcdocBndlNo) {
+			sEcdocBndlNo = nRowData.ecdocBndlNo;
+		} else {
+			sEcdocBndlNo = "";
+		}
+
+		// 소송수계신청서, 인수참가신청서 조건 추가 START
+		//(23-10-27 손수영) wrtDocDtlCtt 값 조회하도록 수정
+		if (psp.C.SSGESCSED == sOfdocDvsCd || psp.C.INSUCHAMSCSED == sOfdocDvsCd) {
+			com.executeAjax({
+				action: "/psp/psp231/selectCsInf.on",
+				requestData: JSON.stringify({
+					elpEcdocNo: sElpEcdocNo,
+				}),
+				mode: "synchronous",
+				mediatype: "application/json",
+				method: "POST",
+				success: function (_data) {
+					sagunInfo = _data.responseJSON.data.sagunInfo;
+					if (null != sagunInfo.wrtDocDtlCtt && "" != sagunInfo.wrtDocDtlCtt) {
+						url = "PSPA0XM01";  //전자서명(소제기류)   ECF310t7.jsp
+					} else {
+						url = "PSPA0XM02";	//전자서명(문건류)	ECF320_H
+					}
+				},
+				error: function (e) {
+					cancelYn = true;
+				},
+			});
+
+			var param = {
+				"ofdocDvsCd": sOfdocDvsCd,
+				"elpEcdocNo": sElpEcdocNo,
+				"jdcpcOfcwkTaskTypCd": sJdcpcOfcwkTaskTypCd,
+				"ecdocBndlNo": sEcdocBndlNo,
+				"elpEcdocLclCd": nRowData.elpEcdocLclCd,
+				"elpEcdocMclCd": nRowData.elpEcdocMclCd,
+				"ofdocClCd": nRowData.ofdocClCd,
+				"elpEcdocLstSeq": nRowData.elpEcdocLstSeq,
+				"prePageId": scwin.prgmId
+			}
+			var oparam = {
+				"elpEcdocLclCd": nRowData.elpEcdocLclCd,				//소송포털전자문서대분류코드
+				"elpEcdocMclCd": nRowData.elpEcdocMclCd,				//소송포털전자문서중분류코드
+				"ofdocClCd": nRowData.ofdocClCd,						//문건분류코드
+				"elpEcdocLstSeq": nRowData.elpEcdocLstSeq				//소송포털전자문서목록순번
+			}
+			var mainUrl = psp.docmenu.getMid(oparam);
+			//psp.go_url("PSPA13M01", {"s":url}, param, false);
+			psp.go_url(mainUrl, {"s":url}, param, false);
+			return;
+		}
+
+		//신청사건은 문건이 없으니깐 무조건 PSPA0XM01.xml(ECF310t7.jsp)로 이동
+		/*if (psp.C.CV == sJdcpcOfcwkTaskTypCd) {		// 민사일경우 전자서명 페이지 정보 설정
+			if (psp.C.SO == sOfdocDvsCd || psp.C.BANSO == sOfdocDvsCd || psp.C.JAESO == sOfdocDvsCd || psp.C.SOSONGCHAMSIN == sOfdocDvsCd || psp.C.DOCCHAMSIN == sOfdocDvsCd
+				|| psp.C.GONGDCHAMSIN == sOfdocDvsCd || psp.C.BOJOCHAMSIN == sOfdocDvsCd || psp.C.JUNGGANSO == sOfdocDvsCd || psp.C.JOJUNGSIN == sOfdocDvsCd
+				|| psp.C.SINSA == sOfdocDvsCd || psp.C.JAESIMSIN == sOfdocDvsCd) {
+				if (null != sElpEcdocNo && "" != sElpEcdocNo) {
+					url = "PSPA0XM01";  //전자서명(소제기류)   ECF310t7.jsp
+				}
+			} else {
+				url = "PSPA0XM02";	//전자서명(문건류)	ECF320_H
+			}
+		}
+		else if (psp.C.KS == sJdcpcOfcwkTaskTypCd) {		//가사일경우 전자서명 페이지 정보 설정
+			if (psp.C.SO == sOfdocDvsCd || psp.C.BANSO == sOfdocDvsCd || psp.C.JAESO == sOfdocDvsCd || psp.C.SOSONGCHAMSIN == sOfdocDvsCd || psp.C.DOCCHAMSIN == sOfdocDvsCd
+				|| psp.C.GONGDCHAMSIN == sOfdocDvsCd || psp.C.BOJOCHAMSIN == sOfdocDvsCd || psp.C.JUNGGANSO == sOfdocDvsCd || psp.C.JOJUNGSIN == sOfdocDvsCd
+				|| psp.C.SINSA == sOfdocDvsCd || psp.C.JAESIMSIN == sOfdocDvsCd || psp.C.JUNJAESO == sOfdocDvsCd || psp.C.SIMPANCHUNGGU == sOfdocDvsCd
+				|| psp.C.BANDAECHUNGGU == sOfdocDvsCd || psp.C.CHAMGAINSIN == sOfdocDvsCd) {
+				if (null != sElpEcdocNo && "" != sElpEcdocNo) {
+					url = "PSPA0XM01";  //전자서명(소제기류)   ECF310t7.jsp
+				}
+			} else {
+				url = "PSPA0XM02";	//전자서명(문건류)	ECF320_H
+			}
+		}
+		else if (psp.C.HS == sJdcpcOfcwkTaskTypCd) {		//행정일경우 전자서명 페이지 정보 설정
+			if (psp.C.SO == sOfdocDvsCd || psp.C.BANSO == sOfdocDvsCd || psp.C.JAESO == sOfdocDvsCd || psp.C.SOSONGCHAMSIN == sOfdocDvsCd || psp.C.DOCCHAMSIN == sOfdocDvsCd
+				|| psp.C.GONGDCHAMSIN == sOfdocDvsCd || psp.C.BOJOCHAMSIN == sOfdocDvsCd || psp.C.HJCHUNGCHAMSIN == sOfdocDvsCd || psp.C.ETCUSRCHAMSIN == sOfdocDvsCd
+				|| psp.C.JUNGGANSO == sOfdocDvsCd || psp.C.JUNJAESO == sOfdocDvsCd || psp.C.SINSA == sOfdocDvsCd || psp.C.JAESIMSIN == sOfdocDvsCd) {
+				if (null != sElpEcdocNo && "" != sElpEcdocNo) {
+					url = "PSPA0XM01";  //전자서명(소제기류)   ECF310t7.jsp
+				}
+			} else {
+				url = "PSPA0XM02";	//전자서명(문건류)	ECF320_H
+			}
+		}
+		else if (psp.C.PT == sJdcpcOfcwkTaskTypCd) {		//특허일경우 전자서명 페이지 정보 설정
+			if (psp.C.SO == sOfdocDvsCd || psp.C.BANSO == sOfdocDvsCd || psp.C.JAESO == sOfdocDvsCd || psp.C.SINSA == sOfdocDvsCd || psp.C.JAESIMSIN == sOfdocDvsCd) {
+				if (null != sElpEcdocNo && "" != sElpEcdocNo) {
+					url = "PSPA0XM01";  //전자서명(소제기류)   ECF310t7.jsp
+				}
+			} else {
+				url = "PSPA0XM02";	//전자서명(문건류)	ECF320_H
+			}
+		}
+		else if (psp.C.HJ == sJdcpcOfcwkTaskTypCd) {	//항고재항고경우 전자서명 페이지 정보 설정
+			if (psp.C.JAESIMSIN == sOfdocDvsCd) {		// 준재심신청서
+				if (null != sElpEcdocNo && "" != sElpEcdocNo) {
+					url = "PSPA0XM01";  //전자서명(소제기류)   ECF310t7.jsp
+				}
+			} else {
+				if (null != sElpEcdocNo && "" != sElpEcdocNo) {
+					url = "PSPA0XM02";	//전자서명(문건류)	ECF320_H
+				}
+			}
+		}
+		else if (psp.C.KA == sJdcpcOfcwkTaskTypCd || psp.C.ET == sJdcpcOfcwkTaskTypCd || psp.C.GO == sJdcpcOfcwkTaskTypCd || psp.C.JH == sJdcpcOfcwkTaskTypCd || psp.C.GJ == sJdcpcOfcwkTaskTypCd) { 				//신청, 기타, 공시최고, 강제집행, 기타집행 경우 전자서명 페이지 정보 설정
+			if (psp.C.SINSA == sOfdocDvsCd || psp.C.JAESIMSIN == sOfdocDvsCd || psp.C.JAESANSEARCHSIN == sOfdocDvsCd || psp.C.BOJOCHAMSIN == sOfdocDvsCd) {	//재산조회신청서, 보조참가신청서 추가
+				if (null != sElpEcdocNo && "" != sElpEcdocNo) {
+					url = "PSPA0XM01";  //전자서명(소제기류)   ECF310t7.jsp
+				}
+			}
+			else {
+				if (null != sElpEcdocNo && "" != sElpEcdocNo) {
+					url = "PSPA0XM02";	//전자서명(문건류)	ECF320_H
+				}
+			}
+		}
+		else if (psp.C.HP == sJdcpcOfcwkTaskTypCd) {					//회생파산경우 전자서명 페이지 정보 설정
+			if (psp.C.HSPROCSTARTSIN == sOfdocDvsCd || psp.C.GANHSPROCSTARTSIN == sOfdocDvsCd || psp.C.PSPROCSTARTSIN == sOfdocDvsCd || psp.C.CMPSPROCSTARTSIN == sOfdocDvsCd
+				|| psp.C.CGPSPROCSTARTSIN == sOfdocDvsCd || psp.C.MCSIN == sOfdocDvsCd || psp.C.BGSIN == sOfdocDvsCd || psp.C.LTDDUTYFTPSSIN == sOfdocDvsCd || psp.C.INHERFTPSSIN == sOfdocDvsCd
+				|| psp.C.GBDSSUPPORTSIN == sOfdocDvsCd || psp.C.GBDSAGREESIN == sOfdocDvsCd || psp.C.CGJSHJJPSIN01 == sOfdocDvsCd || psp.C.CGJSHJJPSIN02 == sOfdocDvsCd || psp.C.SBCGJSHJJPSIN == sOfdocDvsCd
+				|| psp.C.BUINCGSIN == sOfdocDvsCd || psp.C.SINSA == sOfdocDvsCd || psp.C.MCCANCELSIN == sOfdocDvsCd
+			) {
+				if (null != sElpEcdocNo && "" != sElpEcdocNo) {
+					url = "PSPA0XM01";  //전자서명(소제기류)   ECF310t7.jsp
+				}
+			} else {
+				if (null != sElpEcdocNo && "" != sElpEcdocNo) {
+					url = "PSPA0XM02";	//전자서명(문건류)	ECF320_H
+				}
+			}
+		}
+		else if (psp.C.DC == sJdcpcOfcwkTaskTypCd) {		//전자독촉경우 전자서명 페이지 정보 설정
+			if (psp.C.JIGUBMYUNGSIN == sOfdocDvsCd || psp.C.SINSA == sOfdocDvsCd) { 			//신청서 소제기류로 분기 추가
+				if (null != sElpEcdocNo && "" != sElpEcdocNo) {
+					url = "PSPA0XM01";  //전자서명(소제기류)   ECF310t7.jsp
+				}
+			} else {
+				if (null != sElpEcdocNo && "" != sElpEcdocNo) {
+					url = "PSPA0XM02";	//전자서명(문건류)	ECF320_H
+				}
+			}
+		}
+		else if (psp.C.GW == sJdcpcOfcwkTaskTypCd) {		//과태료경우 전자서명 페이지 정보 설정
+			if (psp.C.GWBGDSJTB == sOfdocDvsCd) {
+				if (null != sElpEcdocNo && "" != sElpEcdocNo) {
+					url = "PSPA0XM01";  //전자서명(소제기류)   ECF310t7.jsp
+				}
+			} else {
+				if (null != sElpEcdocNo && "" != sElpEcdocNo) {
+					url = "PSPA0XM02";	//전자서명(문건류)	ECF320_H
+				}
+			}
+		}*/
+
+		var eformYn = nRowData.eformYn;
+	    var ofdocDvsCd = nRowData.ofdocDvsCd;
+	    var ecdocChrctrDvsCd = nRowData.ecdocChrctrDvsCd; // 전자문서성격구분코드
+		if (pspdoc.isSbmsnTypeOfLwstPrpnd({eformYn, ofdocDvsCd, ecdocChrctrDvsCd})) {
+			url = "PSPA0XM01";  //전자서명(소제기류)   ECF310t7.jsp
+		} else {
+			url = "PSPA0XM02";	//전자서명(문건류)	ECF320_H
+		}
+
+		var param = {
+			"ofdocDvsCd": sOfdocDvsCd,
+			"elpEcdocNo": sElpEcdocNo,
+			"jdcpcOfcwkTaskTypCd": sJdcpcOfcwkTaskTypCd,
+			"ecdocBndlNo": sEcdocBndlNo,
+			"elpEcdocLclCd": nRowData.elpEcdocLclCd,
+			"elpEcdocMclCd": nRowData.elpEcdocMclCd,
+			"ofdocClCd": nRowData.ofdocClCd,
+			"elpEcdocLstSeq": nRowData.elpEcdocLstSeq,
+			"pveIssuYn": nRowData.pveIssuYn,
+			"prePageId": scwin.prgmId
+		}
+		var oparam = {
+			"elpEcdocLclCd": nRowData.elpEcdocLclCd,				//소송포털전자문서대분류코드
+			"elpEcdocMclCd": nRowData.elpEcdocMclCd,				//소송포털전자문서중분류코드
+			"ofdocClCd": nRowData.ofdocClCd,						//문건분류코드
+			"elpEcdocLstSeq": nRowData.elpEcdocLstSeq				//소송포털전자문서목록순번
+		}
+		var mainUrl = psp.docmenu.getMid(oparam);
+		//psp.go_url("PSPA13M01", {"s":url}, param, false);
+		psp.go_url(mainUrl, {"s":url}, param, false);
+
+	} else {									//일반로그인일경우 인증서로그인으로 유도
+		// 인증서 로그인
+		let toCertLoginAddParamObj = {};
+		toCertLoginAddParamObj["callback"] = function() {return scwin.moveDocNmPage(row);};
+		psp.toCertLogin(true, toCertLoginAddParamObj);
+	}
+};
+
+/**
+ * 단계별 페이지로 이동한다.(다건 문서의 경우 처리)
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.02.23.   홍창호       [NELS]최초 생성
+ * ============= ============ ==========================
+ * param row:목록순서
+ */
+scwin.moveToDetailDagun = function (row, btnDvs) {
+	// 제출가능여부 판단
+	if (!scwin.validateSbmsnPsblYn(dlt_elctnSgntLst.getRowJSON(row))) {
+		return false;
+	}
+
+	var nRowData = dlt_elctnSgntLst.getDataRow(row);
+	var sOfdocDvsCd = nRowData.ofdocDvsCd;
+	var sEcdocBndlNo = nRowData.ecdocBndlNo;
+	var sElpEcdocNo = nRowData.elpEcdocNo;
+	var sElpFrmlNo = nRowData.elpFrmlNo;
+	var sElpEcdocLclCd = nRowData.elpEcdocLclCd;		//소송포털전자문서대분류코드
+	var sElpEcdocMclCd = nRowData.elpEcdocMclCd;		//소송포털전자문서중분류코드
+	var sEfdocClCd = nRowData.ofdocClCd;			//문건분류코드
+	var sElpEcdocLstSeq = nRowData.elpEcdocLstSeq;		//소송포털전자문서목록순번
+
+	//패키지정보로 문서정보조회
+	var result = null;
+	com.executeAjax({
+		action: "/psp/psp231/selectPkgDocInf.on",
+		requestData: JSON.stringify({
+			elpEcdocNo: sElpEcdocNo,
+			ecdocBndlNo: sEcdocBndlNo,
+		}),
+		mode: "synchronous",
+		mediatype: "application/json",
+		method: "POST",
+		success: function (_data) {
+			result = _data.responseJSON.data.result;
+		},
+		error: function (e) {
+		},
+	});
+
+	for (var i = 0; i < result.length; i++) {
+		// 문서의 상태코드를 조회한다.
+		if ("" != result[i].elpEcdocNo) {
+			com.executeAjax({
+				action: "/psp/pspACom/selectDocStatCd.on",
+				requestData: JSON.stringify({
+					"dma_docStatCdReq": { "elpEcdocNo": sElpEcdocNo }
+				}),
+				mode: "synchronous",
+				mediatype: "application/json",
+				method: "POST",
+				success: function (_data) {
+					docStatCd = _data.responseJSON.data.docStat;
+				},
+				error: function (e) {
+				},
+			});
+
+			//일부서명이나 서명완료된 경우에는 이전으로 이동할 수 없다.
+			if (psp.C.PART_ELC_SIGNED == docStatCd.elpElctnSgntStatCd || psp.C.FINISH_ELC_SIGNED == docStatCd.elpElctnSgntStatCd) {
+				scutilo.showMsg("경고", scutilo.getMsg(pspmsg.PSP.W_0043), function () { });
+			}
+			//작성자가 아닌 경우 이전으로 돌아갈지 확인한 후 허가할 경우 updjId를 해당 사용자로 update한다.(서버에서 권한은 체크한다.)
+			if (docStatCd.ecdocMdfcnElpUserId != scwin.loginId) {
+				scutilo.showConfirm('알림', scutilo.getMsg(pspmsg.PSP.C_0058), function (result) {
+					if (!result.clickValue) {
+						return false;
+					}
+				});
+			} else {
+				//전자서명요청 및 취소 리스트가 화면에 있을 경우에는
+				if ("01" == result[i].elpElctnSgntStatCd) {
+					//전자서명요청 정보가 모두 취소됨을 확인
+					scutilo.showConfirm('알림', scutilo.getMsg(pspmsg.PSP.C_0059), function (result) {
+						if (!result.clickValue) {
+							return false;
+						}
+					});
+				}
+			}
+		}
+	}
+
+	var docWrtLastStep = null;
+	//문서 작성 최종 단계 조회
+	com.executeAjax({
+		action: "/psp/psp231/selectDocWrtLastStep.on",
+		requestData: JSON.stringify({
+			elpEcdocLclCd: sElpEcdocLclCd,
+			elpEcdocMclCd: sElpEcdocMclCd,
+			ofdocClCd: sEfdocClCd,
+			elpEcdocLstSeq: sElpEcdocLstSeq,
+		}),
+		mode: "synchronous",
+		mediatype: "application/json",
+		method: "POST",
+		success: function (_data) {
+			docWrtLastStep = _data.responseJSON.data.result;
+		},
+		error: function (e) {
+		},
+	});
+
+	var lastUrl = docWrtLastStep.url;
+	var currentUrl = dlt_docWrtStep.getCellData(btnDvs, "url");
+
+	if (currentUrl != lastUrl) {
+		dma_initBlcmPdf.set("row", row);
+		dma_initBlcmPdf.set("gubun", "");
+		dma_initBlcmPdf.set("btnDvs", btnDvs);	//수정버튼 클릭시 나오는 팝업에서의 순번
+		dma_initBlcmPdf.set("elpEcdocNo", sElpEcdocNo);	//소송포털전자문서번호
+		dma_initBlcmPdf.set("ecdocBndlNo", sEcdocBndlNo);	//전자문서묶음번호
+		dma_initBlcmPdf.set("pgmId", $p.parent().scwin.prgmId);	//프로그램아이디
+		com.executeSubmission(sbm_initBlcmPdf);
+	} else {
+		//전자서명화면에서 이전으로 이동하기 위해 서류상태값을 수정
+		scwin.updateDocmtStatVal(row, btnDvs);
+	}
+};
+
+
+/**
+ * 가상계좌 납부상태를 조회한다.
+ * ecf/ECF210/ECF210_3s02Cmd.ajax
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.02.16.   홍창호       [NELS]최초 생성
+ * ============= ============ ==========================
+ *
+ */
+scwin.chkVtAcctNbStat = function (elpEcdocNo, cortCd, systmCd, jdcpcOfcwkTaskTypCd) {
+	var vtulAcntPayStat = "";
+	com.executeAjax({
+		action: "/psp/psp231/selectVtulAcntPayStat.on",
+		requestData: JSON.stringify({
+			elpEcdocNo: elpEcdocNo,
+			cortCd: cortCd,
+			systmCd: systmCd,
+			jdcpcOfcwkTaskTypCd: jdcpcOfcwkTaskTypCd,
+		}),
+		mode: "synchronous",
+		mediatype: "application/json",
+		method: "POST",
+		success: function (_data) {
+			vtulAcntPayStat = _data.responseJSON.data.result;
+		},
+		error: function (e) {
+		},
+	});
+
+	return vtulAcntPayStat;
+};
+
+/**
+ *문서수정버튼 클릭 성공
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.02.21.   홍창호       [NELS]최초 생성
+ * ============= ============ ==========================
+ * param row:목록순서
+ */
+scwin.sbm_docWrtStep_submitdone = function (e) {
+	var row = dma_docWrtStep.get("row");
+	dlt_moveMenu.removeAll();
+	for (var i = 0; i < dlt_docWrtStep.getRowCount(); i++) {
+		dlt_moveMenu.insertRow(i);
+		dlt_moveMenu.setCellData(i, "row", row);  //datList의 모든 row값 셋팅
+		dlt_moveMenu.setCellData(i, "btnNm", dlt_docWrtStep.getCellData(i, "docWrtStepNm"));	//버튼명
+		dlt_moveMenu.setCellData(i, "btnDvs", i);//버튼구분
+		dlt_moveMenu.setCellData(i, "useYn", "Y");  //사용여부 초기화
+	}
+
+	var param = {
+		"dlvrblNm": "메뉴선택",                                        // 제목
+		"dlt_moveMenu": dlt_moveMenu.getAllJSON()                      // 메뉴버튼 데이터셋
+	}
+
+	// 제출문서 안내 팝업 호출
+	psp.open_popup("PSP261P02", "메뉴선택안내", param, 450, 400, scwin.open_popup_psp232_moveMenu_callback);
+
+};
+
+/**
+* 메뉴 선택 후 처리
+*
+* ============= ============ ==========================
+*  Date          Author       Description
+* ============= ============ ==========================
+*  2023.02.13.  홍창호       [NELS]최초 생성
+* ============= ============ ==========================
+*/
+scwin.open_popup_psp232_moveMenu_callback = function (result) {
+
+	var row = result.row;
+	var btnDvs = result.btnDvs;
+	var nRowData = dlt_elctnSgntLst.getDataRow(row);
+
+	var sOfdocDvsCd = nRowData.ofdocDvsCd;
+	var sEcdocBndlNo = nRowData.ecdocBndlNo;
+	var sElpEcdocNo = nRowData.elpEcdocNo;
+
+	// 제출가능여부 판단
+	if (!scwin.validateSbmsnPsblYn(dlt_elctnSgntLst.getRowJSON(row))) {
+		return false;
+	}
+
+	if("close" == result.resultTyp){
+		grd_elctnSgntLst.setFocusedCell(scwin.targetId[0], scwin.targetId[1]);
+		return false;
+	}
+
+	if (psp.isCertLoginTypes()) {
+		if ((psp.C.JISIN == sOfdocDvsCd || psp.C.FACTINQCTSIN == sOfdocDvsCd || psp.C.DOCSBCTSIN == sOfdocDvsCd
+			|| psp.C.TAXINFOJMSIN == sOfdocDvsCd || psp.C.KYTRDINFOJMSIN == sOfdocDvsCd || psp.C.SINYONGSIN == sOfdocDvsCd) && "" != sEcdocBndlNo) {
+			scwin.moveToDetailDagun(row, btnDvs);
+			return false;
+		}
+
+		//문서의 상태코드를 조회한다.
+		var docStatCd = null;
+		if ("" != sElpEcdocNo) {
+			com.executeAjax({
+				action: "/psp/pspACom/selectDocStatCd.on",
+				requestData: JSON.stringify({
+					"dma_docStatCdReq": { "elpEcdocNo": sElpEcdocNo }
+				}),
+				mode: "synchronous",
+				mediatype: "application/json",
+				method: "POST",
+				success: function (_data) {
+					docStatCd = _data.responseJSON.data.docStat;
+				},
+				error: function (e) {
+					return false;
+				},
+			});
+
+			//일부서명이나 서명완료된 경우에는 이전으로 이동할 수 없다.
+			if (psp.C.PART_ELC_SIGNED == docStatCd.elpElctnSgntStatCd || psp.C.FINISH_ELC_SIGNED == docStatCd.elpElctnSgntStatCd) {
+				scutilo.showMsg("경고", scutilo.getMsg(pspmsg.PSP.W_0043), function () { });
+				return false;
+			}
+
+			//작성자가 아닌 경우 이전으로 돌아갈지 확인한 후 허가할 경우 updjId를 해당 사용자로 update한다.(서버에서 권한은 체크한다.)
+			if (docStatCd.ecdocMdfcnElpUserId != scwin.loginId) {
+				scutilo.showConfirm('알림', scutilo.getMsg(pspmsg.PSP.C_0058), function (result) {
+					if (!result.clickValue) {
+						return false;
+					} else {
+						scwin.open_popup_psp232_moveMenu_2(row, btnDvs);	//메뉴 선택 후 처리 2단계
+					}
+				});
+			} else {
+				//전자서명요청 및 취소 리스트가 화면에 있을 경우에는
+				if ("01" == nRowData.elpElctnSgntStatCd) {
+					//전자서명요청 정보가 모두 취소됨을 확인
+					scutilo.showConfirm('알림', scutilo.getMsg(pspmsg.PSP.C_0059), function (result) {
+						if (!result.clickValue) {
+							return false;
+						} else {
+							scwin.open_popup_psp232_moveMenu_2(row, btnDvs);	//메뉴 선택 후 처리 2단계
+						}
+					});
+				} else {
+					scwin.open_popup_psp232_moveMenu_2(row, btnDvs);		//메뉴 선택 후 처리 2단계
+				}
+			}
+		}
+
+	} else {
+		// 인증서 로그인
+		let toCertLoginAddParamObj = {};
+		toCertLoginAddParamObj["callback"] = function() {return scwin.open_popup_psp232_moveMenu_callback(result);};
+		psp.toCertLogin(true, toCertLoginAddParamObj);
+	}
+
+};
+
+/**
+* 메뉴 선택 후 처리 2단계
+*
+* ============= ============ ==========================
+*  Date          Author       Description
+* ============= ============ ==========================
+*  2023.02.13.  홍창호       [NELS]최초 생성
+* ============= ============ ==========================
+*/
+scwin.open_popup_psp232_moveMenu_2 = function (row, btnDvs) {
+	// 제출가능여부 판단
+	if (!scwin.validateSbmsnPsblYn(dlt_elctnSgntLst.getRowJSON(row))) {
+		return false;
+	}
+
+	var nRowData = dlt_elctnSgntLst.getDataRow(row);
+	var sElpEcdocNo = nRowData.elpEcdocNo;
+	var sEcdocBndlNo = nRowData.ecdocBndlNo;
+	var sElpEcdocLclCd = nRowData.elpEcdocLclCd;		//소송포털전자문서대분류코드
+	var sElpEcdocMclCd = nRowData.elpEcdocMclCd;		//소송포털전자문서중분류코드
+	var sEfdocClCd = nRowData.ofdocClCd;			//문건분류코드
+	var sElpEcdocLstSeq = nRowData.elpEcdocLstSeq;		//소송포털전자문서목록순번
+
+	var docWrtLastStep = null;
+	//문서 작성 최종 단계 조회
+	com.executeAjax({
+		action: "/psp/psp231/selectDocWrtLastStep.on",
+		requestData: JSON.stringify({
+			elpEcdocLclCd: sElpEcdocLclCd,
+			elpEcdocMclCd: sElpEcdocMclCd,
+			ofdocClCd: sEfdocClCd,
+			elpEcdocLstSeq: sElpEcdocLstSeq,
+		}),
+		mode: "synchronous",
+		mediatype: "application/json",
+		method: "POST",
+		success: function (_data) {
+			docWrtLastStep = _data.responseJSON.data.result;
+		},
+		error: function (e) {
+			return false;
+		},
+	});
+
+	var lastUrl = docWrtLastStep.url;
+	var currentUrl = dlt_docWrtStep.getCellData(btnDvs, "url");
+
+	if (currentUrl != lastUrl) {
+		dma_initBlcmPdf.set("row", row);
+		dma_initBlcmPdf.set("gubun", "");
+		dma_initBlcmPdf.set("btnDvs", btnDvs);	//수정버튼 클릭시 나오는 팝업에서의 순번
+		dma_initBlcmPdf.set("elpEcdocNo", sElpEcdocNo);	//소송포털전자문서번호
+		dma_initBlcmPdf.set("ecdocBndlNo", sEcdocBndlNo);	//전자문서묶음번호
+		dma_initBlcmPdf.set("pgmId", $p.parent().scwin.prgmId);	//프로그램아이디
+		com.executeSubmission(sbm_initBlcmPdf);
+	} else {
+		//전자서명화면에서 이전으로 이동하기 위해 서류상태값을 수정
+		scwin.updateDocmtStatVal(row, btnDvs);
+	}
+}
+
+
+/**
+ * 전자서명화면에서 이전으로 이동하기 위해 서류상태값을 수정
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.02.24.   홍창호       [NELS]최초 생성
+ * ============= ============ ==========================
+ * param row:목록순서
+ */
+scwin.updateDocmtStatVal = function (row, btnDvs) {
+	// 제출가능여부 판단
+	if (!scwin.validateSbmsnPsblYn(dlt_elctnSgntLst.getRowJSON(row))) {
+		return false;
+	}
+
+	var nRowData = dlt_elctnSgntLst.getDataRow(row);
+	var sOfdocDvsCd = nRowData.ofdocDvsCd;
+	var sElpEcdocNo = nRowData.elpEcdocNo;
+	var sElpFrmlNo = nRowData.elpFrmlNo;
+	var docmtStatVal = null;
+	com.executeAjax({
+		action: "/psp/psp231/updateDocmtStatVal.on",
+		requestData: JSON.stringify({
+			ofdocDvsCd: sOfdocDvsCd,
+			elpFrmlNo: sElpFrmlNo,
+			elpEcdocNo: sElpEcdocNo,
+		}),
+		mode: "synchronous",
+		mediatype: "application/json",
+		method: "POST",
+		success: function (_data) {
+			docmtStatVal = _data.responseJSON.data.result;
+			var param = {
+				"elpEcdocLclCd": nRowData.elpEcdocLclCd,			//소송포털전자문서대분류코드
+				"elpEcdocMclCd": nRowData.elpEcdocMclCd,			//소송포털전자문서중분류코드
+				"ofdocClCd": nRowData.ofdocClCd,					//문건구분코드
+				"elpEcdocLstSeq": nRowData.elpEcdocLstSeq,		//소송포털서식순번
+				"elpEcdocNo": nRowData.elpEcdocNo,				//소송포털전자문서번호
+				"elpFrmlNo": nRowData.elpFrmlNo,					//소송포털서식번호
+				"elpFrmlWrtScrnUrl": nRowData.elpFrmlWrtScrnUrl,	//소송포털서식작성화면URL
+				"elpFrmlWrtScrnNm": nRowData.elpFrmlWrtScrnNm,	//소송포털서식작성화면명
+				"docWrtStepNm": nRowData.docWrtStepNm,			//소송포털서식작성화면명
+				"docStatCd": nRowData.docStatCd,					//문서상태코드
+				"csNo": nRowData.csNo,					//사건번호
+				"cortCd": nRowData.cortCd,				//법원코드
+				"prePageId": scwin.prgmId
+			}
+			var oparam = {
+				"elpEcdocLclCd": nRowData.elpEcdocLclCd,				//소송포털전자문서대분류코드
+				"elpEcdocMclCd": nRowData.elpEcdocMclCd,				//소송포털전자문서중분류코드
+				"ofdocClCd": nRowData.ofdocClCd,						//문건분류코드
+				"elpEcdocLstSeq": nRowData.elpEcdocLstSeq				//소송포털전자문서목록순번
+			}
+			var mainUrl = psp.docmenu.getMid(oparam);
+			psp.go_url(mainUrl, {"s":dlt_docWrtStep.getCellData(btnDvs, "url")}, param, false);
+			//psp.go_url("PSPA13M01", {"s":dlt_docWrtStep.getCellData(btnDvs, "url")}, param, false);
+		},
+		error: function (e) {
+		},
+	});
+};
+
+/**
+ * 단계별 페이지로 이동(pdf 초기화) 성공
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.02.23.          [NELS]최초 생성
+ *  2026.01.30.          [26A-PSP-0019]전자서명목록에서 제증명 작성화면 이동 시 수동발급여부 유지 개선
+ * ============= ============ ==========================
+ * param row:목록순서
+ */
+scwin.sbm_initBlcmPdf_submitdone = function (e) {
+	var row = dma_initBlcmPdf.get("row");
+	var nRowData = dlt_elctnSgntLst.getDataRow(row);
+	var btnDvs = dma_initBlcmPdf.get("btnDvs");
+	var param = {
+		"elpEcdocLclCd": nRowData.elpEcdocLclCd,			//소송포털전자문서대분류코드
+		"elpEcdocMclCd": nRowData.elpEcdocMclCd,			//소송포털전자문서중분류코드
+		"ofdocClCd": nRowData.ofdocClCd,					//문건구분코드
+		"elpEcdocLstSeq": nRowData.elpEcdocLstSeq,		//소송포털서식순번
+		"elpEcdocNo": nRowData.elpEcdocNo,				//소송포털전자문서번호
+		"elpFrmlNo": nRowData.elpFrmlNo,					//소송포털서식번호
+		"elpFrmlWrtScrnUrl": nRowData.elpFrmlWrtScrnUrl,	//소송포털서식작성화면URL
+		"elpFrmlWrtScrnNm": nRowData.elpFrmlWrtScrnNm,	//소송포털서식작성화면명
+		"docWrtStepNm": nRowData.docWrtStepNm,			//소송포털서식작성화면명
+		"docStatCd": nRowData.docStatCd,					//문서상태코드
+		"csNo": nRowData.csNo,					//사건번호
+		"cortCd": nRowData.cortCd,				//법원코드
+		"prePageId": scwin.prgmId,
+		"pveIssuYn": nRowData.pveIssuYn    //제증명 수동&자등발급 여부값 추가
+	}
+
+	var oparam = {
+		"elpEcdocLclCd": nRowData.elpEcdocLclCd,				//소송포털전자문서대분류코드
+		"elpEcdocMclCd": nRowData.elpEcdocMclCd,				//소송포털전자문서중분류코드
+		"ofdocClCd": nRowData.ofdocClCd,						//문건분류코드
+		"elpEcdocLstSeq": nRowData.elpEcdocLstSeq				//소송포털전자문서목록순번
+	}
+	var mainUrl = psp.docmenu.getMid(oparam);
+	psp.go_url(mainUrl, {"s":dlt_docWrtStep.getCellData(btnDvs, "url")}, param, false);
+	//psp.go_url("PSPA13M01", {"s":dlt_docWrtStep.getCellData(btnDvs, "url")}, param, false);
+};
+
+/**
+* 그리드 조회 갯수(10,20,30..) 선택
+*
+* ============= ============ ==========================
+*  Date          Author       Description
+* ============= ============ ==========================
+*  2023.02.13.  홍창호         [NELS]최초 생성
+* ============= ============ ==========================
+*/
+scwin.sbx_rows_onchange = function (info) {
+	pspscrn.PAGE_INQ_CNT_YN  = true;
+	dma_search.set("pageSize", info.newValue); //추가
+	dma_search.set("pageNo", 1);
+	//com.executeSubmission(sbm_search);
+	scwin.btn_search_onclick(1);
+};
+
+
+
+/**
+* 전자서명자팝업 callback 처리
+*
+* ============= ============ ==========================
+*  Date          Author       Description
+* ============= ============ ==========================
+*  2023.02.24.  홍창호          [NELS]최초 생성
+* ============= ============ ==========================
+*/
+scwin.open_PSP233P01_callback = function (result) {
+	var msg = "팝업화면(" + result.screenId + ")으로부터 반환된 결과\n\n" + JSON.stringify(result);
+
+
+	if (result.resultTyp == "confirm") {
+
+	} else {
+
+	}
+};
+
+/**
+ * 서명취소(일괄) 버튼 클릭시
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.02.27.   홍창호       [NELS]최초 생성
+ * ============= ============ ==========================
+ * param elpEcdocNo 소송포털전자문서번호, mltChcYn 다중선택여부
+ */
+scwin.btn_sgntRtrcn_onclick = async function (e) {
+	if (grd_elctnSgntLst.getCheckedData("cbx_chk").length == 0) {
+		scutilo.showMsg(scglblo.MSG.WARN, scutilo.getMsg(pspmsg.PSP.W_0106), function () {btn_sgntRtrcn.focus(); });
+		return false;
+	}
+
+	// 제출가능여부 판단해서 선택한 것 중 하나라도 false라면 에러 처리
+	for (let i = 0; i < grd_elctnSgntLst.getTotalRow(); i++) {
+		let row = i;
+		if (grd_elctnSgntLst.getCellChecked(i, 'cbx_chk')) {
+			// 제출가능여부 판단
+			if (!scwin.validateSbmsnPsblYn(dlt_elctnSgntLst.getRowJSON(row))) {
+				return false;
+			}
+		}
+	}
+
+	// 서명취소 불가능한 서류 확인
+	let rowCnt = grd_elctnSgntLst.getTotalRow();
+	let allowYnIdxArr = new Array(rowCnt).fill("Y"); // 취소가능여부 판단 인덱스 배열
+	let checkedCnt = 0; // 선택된 수
+	let alreadyBeforeIdxArr = new Array(); // 서명전 문서 인덱스 배열
+	let notMeIdxArr = new Array(); // 본인이 아닌 사용자에게 전자서명 요청된 문서 인덱스 배열
+	for (let i = 0; i < rowCnt; i++) {
+		if (grd_elctnSgntLst.getCellChecked(i, 'cbx_chk')) {
+			checkedCnt++;
+			let nRowData = dlt_elctnSgntLst.getDataRow(i);
+
+			// 서명전 문서인 경우 불가능
+			if ("서명전" == nRowData.mySignState) {
+				alreadyBeforeIdxArr.push(i);
+				allowYnIdxArr[i] = "N";
+				continue;
+			}
+
+			//법무사가 아닌 경우
+			if (!(scwin.uprUserId == psp.C.BUBMUSA || scwin.uprUserId == psp.C.BUBMUSAHAP) && !(scwin.userTyp == psp.C.BUBMUSA || scwin.userTyp == psp.C.BUBMUSAHAP)) {
+				// 본인이 아닌 사용자에게 전자서명 요청된 문서인 경우 불가능
+				if ("서명완료" == nRowData.mySignState && psp.C.PART_ELC_SIGNED == nRowData.elpElctnSgntStatCd && scwin.userNm == nRowData.signReqUser && nRowData.userCnt > 0) {
+					notMeIdxArr.push(i);
+					allowYnIdxArr[i] = "N";
+					continue;
+				}
+			}
+		}
+	}
+
+	// 서명취소 불가능한 서류 제외하고 서명취소 처리
+	let sucCnt = 0; // 처리 성공 수
+	if (await psp.showConfirm(scglblo.MSG.CONFIRM, scutilo.getMsg(pspmsg.PSP.C_0007))) { // 전자서명 취소할 지 확인
+		for (let i = 0; i < rowCnt; i++) {
+			if (grd_elctnSgntLst.getCellChecked(i, 'cbx_chk') && allowYnIdxArr[i] === "Y") {
+				try {
+					// 전자서명취소 호출
+					await scwin.fnCancelElctnSgnt({
+						mltChcYn: "Y",
+						elpEcdocNo: dlt_elctnSgntLst.getCellData(i, "elpEcdocNo"),
+						pgmId: $p.parent().scwin.prgmId,
+					});
+					sucCnt++;
+				} catch(e) {
+					let eMessage = scutilo.isNotEmpty(e.stack) ? e.stack : "";
+					_error("fnCancelElctnSgnt", "호출 중 에러", eMessage);
+
+					// 서명취소 처리 중 오류 발생 알림
+					scutilo.showMsg(scglblo.MSG.WARN, scutilo.getMsg(pspmsg.PSP.W_0264, dlt_elctnSgntLst.getCellData(i, "saNoHan")), function () {btn_sgntRtrcn.focus(); });
+					return false;
+				}
+			}
+		}
+
+	} else { // 확인창에서 취소 클릭한 경우
+		return false;
+	}
+
+	// 완료메시지 만들기
+	let completeMsg = "";
+	if (sucCnt > 0 && checkedCnt == sucCnt) { // 모든 서류 수행한 경우
+		completeMsg = scutilo.getMsg(pspmsg.PSP.I_0029);
+
+	} else { // 그 외의 경우(불가능 서류 존재하는 경우)
+		// 메시지 첫 부분
+		if (sucCnt == 0) { // 모두 불가능한 경우
+			completeMsg = `전자서명 취소를 실패하였습니다.`;
+		} else if (sucCnt > 0 && checkedCnt != sucCnt) { // 일부 불가능한 경우
+			completeMsg = `선택한 ${checkedCnt}건 중 ${sucCnt}건 서명취소 완료되었습니다.`;
+		}
+		
+		// 불가 사유별 출력
+		completeMsg += `<br><br>[ 서명취소 불가 사유 및 관련 사건(문서)번호 ]`;
+		if (alreadyBeforeIdxArr.length > 0) { // 서명 전 문서
+			completeMsg += `<br>- 서명 전 문서`;
+			completeMsg += `<br>: ${alreadyBeforeIdxArr.map(idx => dlt_elctnSgntLst.getCellData(idx, "saNoHan")).join(', ')}`;
+		}
+		if (notMeIdxArr.length > 0) { // 본인이 아닌 사용자에게 전자서명 요청된 문서
+			completeMsg += `<br>- 본인이 아닌 사용자에게 전자서명 요청된 문서`;
+			completeMsg += `<br>: ${notMeIdxArr.map(idx => dlt_elctnSgntLst.getCellData(idx, "saNoHan")).join(', ')}`;			
+		}
+	}	
+
+	// 메시지 만들지 못한 경우 기본메시지로 설정
+	if (scutilo.isEmpty(completeMsg)) {
+		completeMsg = scutilo.getMsg(pspmsg.PSP.I_0084, ""); // 기본메시지
+	}
+
+	// 서명취소 완료 알림
+	scutilo.showMsg(scglblo.MSG.INFO, completeMsg, function () {
+		if (sucCnt > 0) {
+			scwin.btn_search_onclick();
+		}
+	});
+};
+
+/**
+ * 서명취소 서버 호출 async 함수
+ *
+ * 기존에 ajax synchronous였던 부분을 비동기로 변경하면서 async 함수 추가(2025-01-02)
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2025.01.02.  백인호       [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.fnCancelElctnSgnt = async function(reqJson) {
+	return new Promise((resolve, reject) => {
+		WebSquare.layer.showProcessMessage("서명취소 중입니다.");
+		com.executeAjax({
+			action: "/psp/psp231/cancelElctnSgnt.on",
+			requestData: JSON.stringify(reqJson),
+			mode: "asynchronous",
+			mediatype: "application/json",
+			method: "POST",
+			success: function (_data) {
+				resolve();
+			},
+			error: function (e) {
+				WebSquare.layer.hideProcessMessage();
+				reject(e);
+			},
+		});
+	});
+}
+
+/**
+ * 전자서명(일괄) 버튼 클릭시
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.02.28.   홍창호       [NELS]최초 생성
+ * ============= ============ ==========================
+ * param elpEcdocNo 소송포털전자문서번호, mySignState 나의서명상태
+ */
+scwin.btn_elctnSgnt_onclick = function (e) {
+	if (grd_elctnSgntLst.getCheckedData("cbx_chk") == 0) {
+		scutilo.showMsg(scglblo.MSG.WARN, scutilo.getMsg(pspmsg.PSP.W_0106), function () {btn_elctnSgnt.focus(); });
+		return false;
+	}
+
+	// 제출가능여부 판단해서 선택한 것 중 하나라도 false라면 에러 처리
+	for (let i = 0; i < grd_elctnSgntLst.getTotalRow(); i++) {
+		let row = i;
+		if (grd_elctnSgntLst.getCellChecked(i, 'cbx_chk')) {
+			// 제출가능여부 판단
+			if (!scwin.validateSbmsnPsblYn(dlt_elctnSgntLst.getRowJSON(row))) {
+				return false;
+			}
+		}
+	}
+
+	// 전자서명 불가능한 서류 확인
+	let elpEcdocNoList = new Array();
+	let rowCnt = grd_elctnSgntLst.getTotalRow();
+	let allowYnIdxArr = new Array(rowCnt).fill("Y"); // 전자서명 가능여부 판단 인덱스 
+	let alreadySgntIdxArr = new Array(); // 전자서명 문서 인덱스 배열
+	let checkedCnt = 0; // 선택된 수
+	let availableCnt = 0; // 선택된 것 중 전자서명 가능한 수
+	for (var i = 0; i < rowCnt; i++) {
+		if (grd_elctnSgntLst.getCellChecked(i, 'cbx_chk')) {
+			checkedCnt++;
+			let nRowData = dlt_elctnSgntLst.getDataRow(i);
+
+			// 기 서명완료 문서인 경우
+			if ("서명완료" == nRowData.mySignState) {
+				alreadySgntIdxArr.push(i);
+				allowYnIdxArr[i] = "N";
+				continue;
+			}
+
+			// 전자서명 가능한 경우
+			elpEcdocNoList.push(nRowData.elpEcdocNo);
+			availableCnt++;
+		}
+	}
+
+	// 완료메시지 만들기
+	let completeMsg = "";
+	if (availableCnt > 0 && checkedCnt == availableCnt) { // 모든 서류 가능한 경우
+		completeMsg = scutilo.getMsg(pspmsg.PSP.I_0030);
+
+	} else { // 그 외의 경우(불가능 서류 존재하는 경우)
+		// 메시지 첫 부분
+		if (availableCnt == 0) { // 모두 불가능한 경우
+			if (alreadySgntIdxArr.length == checkedCnt) { // 서명완료 문서만 선택한 경우 
+				completeMsg = `전자서명이 불가능합니다.`;
+			} else {
+				completeMsg = `전자서명을 실패하였습니다.`;
+			}
+		} else if (availableCnt > 0 && checkedCnt != availableCnt) { // 일부 불가능한 경우
+			completeMsg = `선택한 ${checkedCnt}건 중 ${availableCnt}건 전자서명 완료되었습니다.`;
+		}
+
+		// 불가 사유별 출력
+		completeMsg += `<br><br>[ 전자서명 불가 사유 및 관련 사건(문서)번호 ]`;
+		if (alreadySgntIdxArr.length > 0) { // 이미 서명완료 문서인 경우
+			completeMsg += `<br>- 기 서명완료 문서`;
+			completeMsg += `<br>: ${alreadySgntIdxArr.map(idx => dlt_elctnSgntLst.getCellData(idx, "saNoHan")).join(', ')}`;
+		}
+	}
+	
+	// 전자서명 완료 알림 콜백 함수 생성
+	let selectCallYn = availableCnt > 0 ? "Y" : "N"; // 조회 호출여부
+	let fnElctnSgntCallback = scwin.makeFnElctnSgntCallback(completeMsg, selectCallYn);
+
+	// 전자서명
+	if (elpEcdocNoList.length == 0) {
+		fnElctnSgntCallback();
+		return false;
+	}
+	pspndoc.sbmsn(elpEcdocNoList, new Array(), new Array(), "PSP232F01", "1", fnElctnSgntCallback);	//다건 전자서명대상 파일정보를 조회
+};
+
+/**
+ * 전자서명 완료 콜백 함수 생성 함수
+ * 
+ * @param msg 메시지
+ * @param selectCallYn 조회호출여부
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2025.01.03.   백인호       [NELS]최초 생성
+ * ============= ============ ==========================
+ *
+ */
+scwin.makeFnElctnSgntCallback = function (msg, selectCallYn) {
+	return function() {
+		scutilo.showMsg(scglblo.MSG.INFO, msg, function () {
+			if (selectCallYn === "Y") {
+				scwin.btn_search_onclick();
+			}
+		});	
+	}
+}
+
+/**
+* 결과내 검색 체크
+*
+* ============= ============ ==========================
+*  Date          Author       Description
+* ============= ============ ==========================
+*  2024.02.15.  홍창호          [NELS]최초 생성
+* ============= ============ ==========================
+*/
+scwin.cbx_reSearchYn_oncheckboxclick = function(index,checked,value) {
+    scwin.searchChkFlag = checked;
+    if (scwin.searchChkFlag) {
+        ibx_searchDocNm.setDisabled(false);
+    } else {
+        ibx_searchDocNm.setDisabled(true);
+        ibx_searchDocNm.setValue("");
+    }
+};
+
+/**
+* 제출가능여부 판단
+*
+* 제출가능한 서류인지 판단한다. 만약 불가능하다면 false를 return하고 경고창을 출력한다.
+*
+* ============= ============ ==========================
+*  Date          Author       Description
+* ============= ============ ==========================
+*  2024.10.30.  백인호          [NELS]최초 생성
+* ============= ============ ==========================
+*/
+scwin.validateSbmsnPsblYn = function(paramJson) {
+	// 모바일 제출 가능여부 판단
+	if (psp.env.isMobileWeb() || psp.env.isMobileApp()) { // 모바일일 경우
+		if (paramJson["ecdocMblInstrSbmsnPsblYn"] !== "Y") {
+			scutilo.showMsg(scglblo.MSG.WARN, scutilo.getMsg(pspmsg.PSP.W_1047, ''), function() { // W_1047: "모바일 환경에서 작성이 제한된 문서입니다."
+        	});
+			return false;
+		}
+	}
+
+	return true;
+}
+]]></script>
+	<style type="text/css"><![CDATA[
+
+		 ]]></style>
+    </head>
+   <body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+   	<xf:group class="search_box ty1" id="" style="">
+   		<xf:group class="form_list" id="" style="" tagname="ul">
+   			<xf:group class="item" id="" style="" tagname="li">
+   				<xf:group class="form" id="" style="">
+   					<w2:span class="tit " id="" label="나의서명" style=""></w2:span>
+   					<xf:select1 allOption="" appearance="minimal" chooseOption="" class="sel w180px" direction="auto" disabled="false"
+   						disabledClass="" displayMode="label" id="sbx_mySgnt" ref="data:dma_search.mySgnt" renderType="select" selectedData="true" style=""
+   						submenuSize="auto" textAlign="" title="나의서명" chooseOptionLabel="전체">
+   						<xf:choices>
+   							<xf:item>
+   								<xf:label><![CDATA[전체]]></xf:label>
+   								<xf:value><![CDATA[00]]></xf:value>
+   							</xf:item>
+   							<xf:item>
+   								<xf:label><![CDATA[서명전]]></xf:label>
+   								<xf:value><![CDATA[01]]></xf:value>
+   							</xf:item>
+   							<xf:item>
+   								<xf:label><![CDATA[서명완료]]></xf:label>
+   								<xf:value><![CDATA[02]]></xf:value>
+   							</xf:item>
+   						</xf:choices>
+   					</xf:select1>
+   				</xf:group>
+   			</xf:group>
+   			<xf:group class="item" id="" style="" tagname="li">
+   			<xf:group id="" class="form">
+   				<xf:select ref="" appearance="full" ev:oncheckboxclick="scwin.cbx_reSearchYn_oncheckboxclick"
+   					ev:onlabelclick="scwin.cbx_reSearchYn_oncheckboxclick" disabled="true" style="" id="cbx_reSearchYn" renderType="checkboxgroup"
+   					rows="" selectedindex="1" class="chk ty4" cols="">
+   					<xf:choices>
+   						<xf:item>
+   							<xf:label><![CDATA[결과내재검색]]></xf:label>
+   							<xf:value><![CDATA[]]></xf:value>
+   						</xf:item>
+   					</xf:choices>
+   				</xf:select>
+   				<xf:input ev:onblur="scwin.ibx_searchDocNm_onblur" maxlength="100" ev:onkeyup="scwin.ibx_searchDocNm_onkeyup" disabled="true" style="" id="ibx_searchDocNm" placeholder="문서명검색" title="문서명검색" class="inp w335px">
+   				</xf:input></xf:group></xf:group>
+   		</xf:group>
+   		<xf:trigger class="btn_cm inquire" id="btn_search" style="width:110px;" type="button" ev:onclick="scwin.btn_search_onclick" title="조회">
+   			<xf:label><![CDATA[조회]]></xf:label>
+   		</xf:trigger>
+   	</xf:group>
+   	<xf:group class="btn_group al mb10 fr" id="grp_button" style="">
+   		<xf:trigger class="btn_fcm mr8" id="btn_elctnSgnt" style="" type="button" ev:onclick="scwin.btn_elctnSgnt_onclick" title="전자서명">
+   			<xf:label><![CDATA[전자서명]]></xf:label>
+   		</xf:trigger>
+   		<xf:trigger class="btn_fcm" id="btn_sgntRtrcn" style="" type="button" ev:onclick="scwin.btn_sgntRtrcn_onclick" title="서명취소">
+   			<xf:label><![CDATA[서명취소]]></xf:label>
+   		</xf:trigger>
+   	</xf:group>
+   	<w2:gridView autoFit="none" autoFitMinWidth="" captionTitle="전자서명목록" class="grid ty1" dataList="data:dlt_elctnSgntLst"
+   		defaultCellHeight="" id="grd_elctnSgntLst" readOnly="true" scrollByColumn="" scrollByColumnAdaptive="" style="width:100%;height:270px;"
+   		tooltipDisplay="false" visibleRowNum="all" ev:oncellclick="scwin.grd_elctnSgntLst_oncellclick" setCellInputTypeCustom="true"
+   		escape="false" summary="전자서명목록 전체 그리드" titleAuto="false">
+   		<w2:caption id="caption1" style="" value="this is a grid caption."></w2:caption>
+   		<w2:header id="header1" style="">
+   			<w2:row id="row1" style="">
+   				<w2:column displayMode="label" id="column7" inputType="checkbox" style="height:20px;" width="55"
+   					class="pl10"  title="전체">
+   				</w2:column>
+   				<w2:column displayMode="label" id="column6" inputType="text" style="height:20px;" value="법원" width="100"></w2:column>
+   				<w2:column displayMode="label" id="column5" inputType="text" style="height:20px;" value="사건(문서)번호" width="110"></w2:column>
+   				<w2:column displayMode="label" id="column4" inputType="text" style="height:20px;" value="문서명" width="280"></w2:column>
+   				<w2:column displayMode="label" id="column3" inputType="text" style="height:20px;" value="원고" width="90"></w2:column>
+   				<w2:column displayMode="label" id="column2" inputType="text" style="height:20px;" value="피고" width="90"></w2:column>
+   				<w2:column displayMode="label" id="column1" inputType="text" style="height:20px;" value="서명요청자" width="80"></w2:column>
+   				<w2:column class="" colSpan="1" id="column26" rowSpan="" style="height:20px;" value="나의서명" width="70"
+   					displayMode="label">
+   				</w2:column>
+   				<w2:column width="70" inputType="text" style="height:20px" id="column27" value="문서수정" displayMode="label"></w2:column>
+   			</w2:row>
+   		</w2:header>
+   		<w2:gBody id="gBody1" style="">
+   			<w2:row id="row2" style="">
+   				<w2:column class="chk" displayMode="label" id="cbx_chk" inputType="checkbox" readOnly="false" width="55" checkboxLabelColumn="cortNm,saNoHan">
+   				</w2:column>
+   				<w2:column displayMode="label" id="cortNm" inputType="text" width="100" textAlign="left"></w2:column>
+   				<w2:column class="al " displayMode="label" id="saNoHan" inputType="custom" width="110" textAlign="left"
+   					value="">
+   				</w2:column>
+   				<w2:column class="al" displayMode="label" id="docNm" inputType="link" width="280" textAlign="left" value=""></w2:column>
+   				<w2:column displayMode="label" id="clmntNm" inputType="text" width="90" textAlign="center" value=""></w2:column>
+   				<w2:column displayMode="label" id="acsdNm" inputType="text" width="90" textAlign="center" value=""></w2:column>
+   				<w2:column displayMode="label" id="signReqUser" inputType="link" width="80" textAlign="center" value=""></w2:column>
+   				<w2:column class="" colSpan="" id="mySignState" inputType="text" rowSpan="" width="70" value=""
+   					textAlign="center">
+   					<w2:choices>
+   						<w2:item>
+   							<w2:label><![CDATA[서류작성]]></w2:label>
+   							<w2:value></w2:value>
+   						</w2:item>
+   					</w2:choices>
+   				</w2:column>
+   				<w2:column width="70" inputType="custom" id="updateButton" value="" displayMode="label" class="docMdfcnes"></w2:column>
+   			</w2:row>
+   		</w2:gBody>
+   	</w2:gridView>
+   	<xf:group class="btn_total_gun ty1 pt15 pr0" id="" style="">
+   		<w2:span class="txt pt0 fl" escape="false" id="span1" label="총" ref="" style="margin-right: 5px;"></w2:span>
+   		<w2:span class="txt pt0 fl" escape="false" id="totalCnt" label="1" ref="data:dma_search.totalCnt"
+   			style="font-weight: bold; color: #000000">
+   		</w2:span>
+   		<w2:span class="txt pt0 fl" escape="false" id="span2" label="건" ref="" style=""></w2:span>
+   		<w2:pageList class="pagelist " displayButtonType="display" displayFormat="#" id="pgl_elctnSgntLst" pageSize="10" style="" ev:onviewchange="scwin.pgl_elctnSgntLst_onviewchange" buttonShowType="3" title="페이지리스트">
+   		</w2:pageList>
+   		<xf:select1 allOption="" appearance="minimal" chooseOption="" class="sel w110px pstA t10 r0" direction="auto" disabled="false"
+   			disabledClass="" displayMode="label" ev:onchange="scwin.sbx_rows_onchange" id="sbx_rows" ref="" renderType="select"
+   			selectedData="true" style="" submenuSize="auto" textAlign="" title="목록갯수">
+   			<xf:choices>
+   				<xf:item>
+   					<xf:label><![CDATA[10개씩 보기]]></xf:label>
+   					<xf:value><![CDATA[10]]></xf:value>
+   				</xf:item>
+   				<xf:item>
+   					<xf:label><![CDATA[20개씩 보기]]></xf:label>
+   					<xf:value><![CDATA[20]]></xf:value>
+   				</xf:item>
+   				<xf:item>
+   					<xf:label><![CDATA[30개씩 보기]]></xf:label>
+   					<xf:value><![CDATA[30]]></xf:value>
+   				</xf:item>
+   			</xf:choices>
+   		</xf:select1>
+   	</xf:group>
+   	<xf:group class="info_list tybg2 bgIc mt40" id="" style="">
+   		<w2:span class="tit " id="" label="참고하세요" style=""></w2:span>
+   		<xf:group id="" style="" tagname="ul">
+   			<xf:group class="list" id="" style="" tagname="li">
+   				<w2:span class="txt" id="" label="수정 버튼이 보이지 않는 경우 서명취소하여 문서를 수정 할 수 있습니다." style=""></w2:span>
+   			</xf:group>
+   			<xf:group class="list" id="" style="" tagname="li">
+   				<w2:span class="txt " id="" label="문서명을 클릭하여 전자서명 화면에서 전자서명요청 또는 요청취소 할 수 있습니다." style=""></w2:span>
+   			</xf:group>
+   			<xf:group class="list" id="" style="" tagname="li"></xf:group>
+   		</xf:group>
+   	</xf:group>
+   </body>
+</html>

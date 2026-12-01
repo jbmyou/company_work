@@ -1,0 +1,893 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    #PSPA10M01(#[서류공통]제출결과확인) 화면 XML
+    @see ECF310t6_3.jsp
+    ============ ============ ==========================
+    Date         Author      Description
+    ============ ============ ==========================
+    2023.05.16.  우근석      [NELS]최초 생성
+    2026.08.27.  김다솔      [26A-PSP-0104]2025년도 보안컨설팅 취약점진단 결과 시정조치
+    2026.11.12.  김성용      [26A-PSP-0142] 개인정보보호조치 제도 안내 강화를 위한 개선 
+    ============ ============ ==========================
+-->
+<html xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:ev="http://www.w3.org/2001/xml-events"
+    xmlns:w2="http://www.inswave.com/websquare" xmlns:xf="http://www.w3.org/2002/xforms">
+    <head meta_screenName="서류공통_제출결과확인" meta_vertical_guides="" meta_horizontal_guides="472">
+        <w2:type>DEFAULT</w2:type>
+        <w2:buildDate />
+        <xf:model>
+            <xf:instance>
+                <data xmlns="" />
+            </xf:instance>
+            <w2:dataCollection baseNode="map">
+                <w2:dataMap baseNode="map" id="dma_search" style="">
+                    <w2:keyInfo>
+                        <w2:key dataType="text" id="elpEcdocSbmsnNo" name="소송포털전자문서제출번호"></w2:key>
+                        <w2:key dataType="text" id="elpEcdocSbmsnNoEn" name="암호화소송포털전자문서제출번호"></w2:key>
+                    </w2:keyInfo>
+                    <w2:data use="false"></w2:data>
+                </w2:dataMap>
+                <w2:dataMap baseNode="map" id="dma_sbmsnDocBasInf" style="">
+                 <w2:keyInfo>
+                  <w2:key dataType="text" id="elpEcdocSbmsnNo" name="소송포털전자문서제출번호"></w2:key>
+                  <w2:key dataType="text" id="elpEcdocSbmsnNoEn" name="암호화소송포털전자문서제출번호"></w2:key>
+                  <w2:key dataType="text" id="cortCd" name="법원코드"></w2:key>
+                  <w2:key dataType="text" id="ofdocDvsCd" name="문건구분코드"></w2:key>
+                  <w2:key dataType="text" id="ecdocId" name="전자문서ID"></w2:key>
+                  <w2:key dataType="text" id="docNm" name="문서명"></w2:key>
+                  <w2:key dataType="text" id="elpEcdocNo" name="소송포털전자문서번호"></w2:key>
+                  <w2:key dataType="text" id="frstInptUserId" name="최초입력사용자ID"></w2:key>
+                  <w2:key dataType="text" id="frstInptDt" name="최초입력일시"></w2:key>
+                  <w2:key dataType="text" id="docSbmsnElpUserId" name="문서제출소송포털사용자ID"></w2:key>
+                  <w2:key dataType="text" id="jchuljNm" name="문서제출소송포털사용자명"></w2:key>
+                  <w2:key dataType="text" id="jchuljIdnm" name="문서제출소송포털사용자명ID"></w2:key>
+                  <w2:key dataType="text" id="jchuljEmail" name="문서제출소송포털사용자Email"></w2:key>
+                  <w2:key dataType="text" id="jchulDate" name="제출일시분초"></w2:key>
+                  <w2:key dataType="text" id="jchulDatehhmi" name="제출일시분"></w2:key>
+                  <w2:key dataType="text" id="jupDate" name="제출날짜"></w2:key>
+                  <w2:key dataType="text" id="jupHhmi" name="제출시분"></w2:key>
+                  <w2:key dataType="text" id="elctnRcptNo" name="전자접수번호"></w2:key>
+                  <w2:key dataType="text" id="csNm" name="사건명"></w2:key>
+                  <w2:key dataType="text" id="csNo" name="사건번호"></w2:key>
+                  <w2:key dataType="text" id="elpPaymDlngNo" name="소송포털지불거래번호"></w2:key>
+                  <w2:key dataType="text" id="dlvrplDvsCd" name="송달처구분코드"></w2:key>
+                  <w2:key dataType="text" id="systmCd" name="시스템코드"></w2:key>
+                  <w2:key dataType="text" id="jdcpcOfcwkTaskTypCd" name="재판사무업무유형코드"></w2:key>
+                  <w2:key dataType="text" id="agntDvsCd" name="대리인구분코드"></w2:key>
+                  <w2:key dataType="text" id="prtcpnDvsCd" name="참가인구분코드"></w2:key>
+                  <w2:key dataType="text" id="userTyp" name="소송포털사용자유형코드"></w2:key>
+                  <w2:key dataType="text" id="uprUserTyp" name="소송포털상위사용자유형코드"></w2:key>
+                  <w2:key dataType="text" id="cortNm" name="법원명"></w2:key>
+                  <w2:key dataType="text" id="userSaNo" name="한글사건번호"></w2:key>
+                  <w2:key dataType="text" id="jpNm" name="재판부명"></w2:key>
+                  <w2:key dataType="text" id="rprsClmntNm" name="원고명"></w2:key>
+                  <w2:key dataType="text" id="rprsAcsdNm" name="피고명"></w2:key>
+                  <w2:key dataType="text" id="dpwTitle" name="원고타이틀"></w2:key>
+                  <w2:key dataType="text" id="dppTitle" name="피고타이틀"></w2:key>
+                  <w2:key dataType="text" id="dssinYn" name="동시신청여부"></w2:key>
+                  <w2:key dataType="text" id="dlvrplDvsNm" name="송달처구분코드명"></w2:key>
+                  <w2:key dataType="text" id="bankNm" name="은행명"></w2:key>
+                  <w2:key dataType="text" id="vtulEnacno" name="가상계좌번호"></w2:key>
+                  <w2:key dataType="text" id="ijamtMon" name="인지금액"></w2:key>
+                  <w2:key dataType="text" id="sdfeeMon" name="송달료"></w2:key>
+                  <w2:key dataType="text" id="bgAmtMon" name="납부보관금액"></w2:key>
+                  <w2:key dataType="text" id="payAmtMon" name="납부금액"></w2:key>
+                  <w2:key dataType="text" id="isfirstgiil" name="1회기일이전여부"></w2:key>
+                  <w2:key dataType="text" id="tVdeoJdcpcGdncTrgtYN" name="영상재판안내대상사건여부"></w2:key>
+                  <w2:key dataType="text" id="bisongSaGbnYn" name="비송사건여부"></w2:key>
+                  <w2:key dataType="text" id="sinSaGbnYn" name="신청사건구분여부"></w2:key>
+                  <w2:key dataType="text" id="sinSaGbnWgjKtYn" name="기타집행사건여부"></w2:key>
+                  <w2:key id="tPrvcPrtctActnGdncYn" name="개인정보보호조치안내사건여부" dataType="text"></w2:key>
+                 </w2:keyInfo>
+                </w2:dataMap>
+                <w2:dataMap baseNode="map" id="dma_req">
+                    <w2:keyInfo>
+                        <w2:key id="cortCd" name="법원코드" dataType="text"></w2:key>
+                        <w2:key id="csNo" name="사건번호" dataType="text"></w2:key>
+                    </w2:keyInfo>
+                </w2:dataMap>
+            </w2:dataCollection>
+            <w2:workflowCollection></w2:workflowCollection>
+            <xf:submission id="sbm_search" ref="data:json,dma_search"
+                target='data:json,[{"id":"dma_search","key":"data.dma_search"},{"id":"dma_sbmsnDocBasInf","key":"data.dma_sbmsnDocBasInf"}]'
+                action="/psp/psp2E1/selectSbmsnDocBasInf.on" method="post" mediatype="application/json" encoding="UTF-8" instance=""
+                replace="" errorHandler="" customHandler="" mode="asynchronous" processMsg="접수증출력 조회중입니다." ev:submit=""
+                ev:submitdone="scwin.sbm_search_submitdone" ev:submiterror="" abortTrigger="">
+            </xf:submission>
+            <xf:submission id="sbm_prmnt_prsrv_doc_trsm" ref='data:json,{"id":"dma_req","key":"dma_req"}' target="" action="/psp/pspA10/selectPrmntPrsrvDocTrsm.on" method="post" mediatype="application/json" encoding="UTF-8" instance=""
+                replace="" errorHandler="" customHandler="" mode="asynchronous" processMsg="처리중입니다." ev:submit="" ev:submitdone=""
+                ev:submiterror="" abortTrigger="">
+            </xf:submission>
+        </xf:model>
+        <script type="text/javascript" src="/psp/cm/js/biz/pspdoc.js" scopeExternal="true" cache="false"></script>
+        <script type="text/javascript" src="/psp/cm/js/biz/pspcs.js" ></script>
+        <script type="text/javascript" lazy="false"><![CDATA[/**
+ * PSPA10M01.xml(제출결과확인)
+ * @see ECF310t6_3.jsp
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.05.16.                [NELS] 최초생성
+ *  2024.02.01.                pageparam에 값이 없을 경우 안내메시지 처리
+ *  2026.11.12.                [26A-PSP-0142] 개인정보보호조치 제도 안내 강화를 위한 개선
+ * ============= ============ ==========================
+ */
+/**  ============= 화면 변수/전역변수 ==================== **/
+scwin.pageparam = null; //화면에 전달된 파라미터 (가이드 ▶▶▶) 페이지 상단에 선언
+
+scwin.useCrtfeMoveYn = "";
+/**
+ * page init
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.06.21.         [NELS] 최초생성
+ *  2023.08.27.         [26A-PSP-0104]2025년도 보안컨설팅 취약점진단 결과 시정조치 
+ * ============= ============ ==========================
+ */
+scwin.onpageload = function () {
+
+    _debug("[ #onpageload] 로드됨. frame ID : " + $p.getFrameId() + " ");
+    scwin.pageparam = psp.getPageInit($p);
+    scscrno.setScPgmId(scwin.pageparam.viewid); //(가이드 ▶▶▶) (동일)"PSPB02M01"
+    _debug("[ #onpageload]", "<page param>", scwin.pageparam);
+
+    if (scutilo.isEmpty(scwin.pageparam.elpEcdocSbmsnNo)) {
+        tbx_statMsg.hide("");
+        tbx_titleBox.hide("");
+        scutilo.showMsg(scglblo.MSG.ERROR, "잘못된 접근입니다.", function () {
+            return false;
+        });
+        return false;
+    }
+
+    // 화면초기화
+    scwin.fn_pageinit();
+
+    dma_search.set("elpEcdocSbmsnNoEn", scwin.pageparam.elpEcdocSbmsnNoEn); // 소송포털전자문서제출번호
+    com.executeSubmission(sbm_search);
+};
+
+/**
+ * page init
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.06.21.  우근석       [NELS] 최초생성
+ * ============= ============ ==========================
+ */
+scwin.fn_pageinit = function () {
+    grp_vtAccnt.hide();
+    btn_vtul_acnt_inf_optp.hide();
+
+
+    tbx_titleBox.setLabel(scwin.pageparam.lwstTaskTypNm + "서류 - " + scwin.pageparam.docNm);
+
+    // 담당직원 지정 여부
+    if (psp.session('elpUserTypCd') == psp.C.BUBMU ||
+        psp.session('elpUserTypCd') == psp.C.PTBUBIN ||
+        psp.session('elpUserTypCd') == psp.C.HAPDONG ||
+        psp.session('elpUserTypCd') == psp.C.BUBIN ||
+        psp.session('uprUserTypCd') == psp.C.BUBMU ||
+        psp.session('uprUserTypCd') == psp.C.PTBUBIN ||
+        psp.session('uprUserTypCd') == psp.C.HAPDONG) {
+        grp_charg_dsgn.show('');
+    }
+
+    if (scwin.pageparam.crtfcsAplyYn == "Y") {
+        grp_gmbalg.show("");
+        txt_jmbalg.setLabel(scwin.pageparam.intgCsNmForNavi == psp.C.GONGSICHOIGO_NM ? "발행지(또는 지급지) 은행 등에 제출하기 위하여 신청한 접수증명원은 [ 각종신청  &gt; 제증명발급신청 &gt; &amp; " : "접수증명서는 [ 각종신청  &gt; 제증명발급신청 &gt;");
+    } else {
+        grp_gmbalg.hide("block");
+    }
+
+    if (scwin.pageparam.useCrtfeMoveYn == "Y") {
+        grp_useCrtfeMove.show("");
+    }
+    else {
+        grp_useCrtfeMove.hide("block");
+    }
+};
+/**
+ * 제출확인 문서 조회 success 이벤트
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.06.20.                [NELS] 최초생성
+ *  2024.05.07.                하드코딩 로직 주석처리
+ *  2026.11.12.                [26A-PSP-0142] 개인정보보호조치 제도 안내 강화를 위한 개선
+ * ============= ============ ==========================
+ */
+scwin.sbm_search_submitdone = function (e) {
+
+    let lwstTaskTypNm = scwin.pageparam.lwstTaskTypNm;
+    // 비송여부 - 전송받은 데이터
+    let nccsEcdocYn = scwin.pageparam.nccsEcdocYn;
+    let intgCsNmForNavi = scwin.pageparam.intgCsNmForNavi;
+    let jdcpcOfcwkTaskTypCd = scwin.pageparam.jdcpcOfcwkTaskTypCd;
+    let intgCsNmCd = scwin.pageparam.intgCsNmCd;
+
+    tbx_statMsg.setValue(dma_sbmsnDocBasInf.get("docNm") + " 접수가 완료 되었습니다.");
+
+    //파산및면책신청서 동시신청일 경우 하단/하면 사건으로 하드코딩
+    if (dma_sbmsnDocBasInf.get("dssinYn") == "1") {
+        var userSaNoHP = dma_sbmsnDocBasInf.get("userSaNo").replace("하단", "하단/하면");
+        //dma_sbmsnDocBasInf.set("userSaNo", userSaNoHP);
+    }
+
+    let resJdcpcOfcwkTaskTypCd = dma_sbmsnDocBasInf.get("jdcpcOfcwkTaskTypCd");
+    let resOfdocDvsCd = dma_sbmsnDocBasInf.get("ofdocDvsCd");
+    let resVtulEnacno = dma_sbmsnDocBasInf.get("vtulEnacno");
+
+    // 신청사건일 경우 타이틀 정보를 갱신한다.
+    if (psp.C.SINSA == resOfdocDvsCd) {
+        let appendSaNm = "";
+        if ("Y" == nccsEcdocYn && ("918" == intgCsNmCd || "921D" == intgCsNmCd || "609D" == intgCsNmCd || "921H" == intgCsNmCd || "609H" == intgCsNmCd)) {
+            appendSaNm = " 신청서";
+        } else if ("Y" == nccsEcdocYn && !("918" == intgCsNmCd || "921D" == intgCsNmCd || "609D" == intgCsNmCd || "921H" == intgCsNmCd || "609H" == intgCsNmCd)) {
+            appendSaNm = " 신청서";  //2015.01.19 [신청 -> 신청서]로 수정
+        } else if (psp.C.GAENMSIN == intgCsNmCd || psp.C.REGBCORSIN == intgCsNmCd || psp.C.NATCHUIDJASIN == intgCsNmCd || psp.C.FAMRELREGSIN == intgCsNmCd) {
+            appendSaNm = "허가신청서";
+        } else if (psp.C.WKSBISONGETC == intgCsNmCd) {
+            intgCsNmForNavi = "기타신청서";
+        }
+    }
+
+    if ("" != resVtulEnacno) {
+        // 전자독촉 가상계좌 재 재출시 소송비용 안내 보이지 않도록 수정 START
+        if (resJdcpcOfcwkTaskTypCd != psp.C.SO_KIND_WDC || (resJdcpcOfcwkTaskTypCd == psp.C.SO_KIND_WDC && psp.C.SINSA == ofdocDvsCd)) {
+            grp_vtAccnt.show('');
+            btn_vtul_acnt_inf_optp.show('');
+        }
+        // 전자독촉 가상계좌 재 재출시 소송비용 안내 보이지 않도록 수정 END
+        // 인지금액, 송달료, 납부보관금
+        let ijamtMon = dma_sbmsnDocBasInf.get("ijamtMon");
+        let sdfeeMon = dma_sbmsnDocBasInf.get("sdfeeMon");
+        let bgAmtMon = dma_sbmsnDocBasInf.get("bgAmtMon");
+
+        let sdfeeTxt = "송달료";
+        let ijamtTxt = "인지액";
+        let bgAmtTxt = "보관금";
+        let sumTxt = "";
+
+        if ("0" != sdfeeMon) {
+            sumTxt = sdfeeTxt;
+        }
+        if ("0" != sdfeeMon && "0" != ijamtMon) {
+            sumTxt += ", " + ijamtTxt;
+        } else if ("0" != ijamtMon) {
+            sumTxt += ijamtTxt;
+        }
+        if (("0" != sdfeeMon || "0" != ijamtMon) && "0" != bgAmtMon) {
+            sumTxt += ", " + bgAmtTxt;
+        } else if ("0" != bgAmtMon) {
+            sumTxt += bgAmtTxt;
+        }
+        txt_amt_type.setValue(sumTxt);
+    }
+
+    //영상재판신청 안내 대상이면 관련문구 표시
+    if (dma_sbmsnDocBasInf.get("tVdeoJdcpcGdncTrgtYN") == "Y") {
+        grp_vdeo.show('');
+    }
+
+    //[26A-PSP-0142] 개인정보보호조치 안내 대상이면 관련문구 표시
+    if (dma_sbmsnDocBasInf.get("tPrvcPrtctActnGdncYn") == "Y") {
+        grp_prvcPrtctActnGdnc.show('');
+    }
+
+    // TODO 작성중 건수 업데이트 후처리
+    // fnSelMyCntInfoRefresh();
+
+    if (resJdcpcOfcwkTaskTypCd == psp.C.JH && (intgCsNmCd == "01" || intgCsNmCd == "02")) {
+        // 영구문서 보존처리를 위한 인테페이스 호출
+        dma_req.set("cortCd", dma_sbmsnDocBasInf.get("cortCd"));
+        dma_req.set("csNo", dma_sbmsnDocBasInf.get("csNo"));
+        com.executeSubmission(sbm_prmnt_prsrv_doc_trsm);
+    }
+
+    if ("D" == dma_sbmsnDocBasInf.get("elpEcdocNo").substr(0, 1) && scutilo.isNotEmpty(psp.session()) && 'NotUser' != psp.session()) {
+        btn_reSbmsn.show('');
+    }
+
+    // 임시사용자의 경우
+    if (psp.session() == psp.C.TMPR_USER_ID) {
+        dma_sbmsnDocBasInf.set("jchuljNm", psp.session("userNm"));
+        grp_help.hide("block");
+    }
+    else {
+        grp_help.show("");
+    }
+};
+
+/**
+ * 접수증 출력이벤트
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.06.20.         [NELS] 최초생성
+ *  2024.07.04.         팝업사이즈 변경
+ *  2026.08.27.         [26A-PSP-0104]2025년도 보안컨설팅 취약점진단 결과 시정조치 
+ * ============= ============ ==========================
+ */
+scwin.btn_rcpt_crtr_optp_onclick = function (e) {
+    var nmbrsNm = "";
+    var elpUserTypCd = psp.session('elpUserTypCd'); // ssUserTyp
+    // 임시사용자인 경우
+    if (elpUserTypCd == null || elpUserTypCd == "" || elpUserTypCd == "00") {
+        nmbrsNm = dma_sbmsnDocBasInf.get("jchuljNm");
+    }
+
+    var param = {
+        "elpEcdocSbmsnNoEn": scwin.pageparam.elpEcdocSbmsnNoEn,  // 소송포털전자문서제출번호
+        "nmbrsNm": nmbrsNm
+    }
+    psp.open_popup("PSP2E1P01", "접수증 확인", param, 650, 820, scwin.open_PSP2E1P01_callback);
+};
+
+/**
+ * 가상계좌정보 출력이벤트
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.06.20.  우근석       [NELS] 최초생성
+ * ============= ============ ==========================
+ */
+scwin.btn_vtul_acnt_inf_optp_onclick = function (e) {
+    pspscrn.vtulAcntInf(dma_sbmsnDocBasInf.get("elpPaymDlngNo"));
+};
+
+/**
+ * 담당직원 지정
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.06.20.  우근석       [NELS] 최초생성
+ * ============= ============ ==========================
+ */
+scwin.btn_charg_dsgn_onclick = function (e) {
+    pspcase.openChargeStaffPopup(dma_sbmsnDocBasInf.get("cortCd"), dma_sbmsnDocBasInf.get("csNo"));
+};
+
+/**
+ * <pre>
+ * 날짜 포멧을 변경
+ * </pre>
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2024.03.22.   우근석       [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.fnDispDateFormatter = function (val) {
+    //console.log(val);
+    if (scutilo.isNotEmpty(val)) {
+        return val.replaceAll('-', '.');
+    }
+    return val;
+}
+
+/**
+ * <pre>
+ * 같은사건 제출 이벤트
+ * </pre>
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2024.04.15.   손수영        [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.fnReSbmsn = function (e) {
+    var csDvsCd = dma_sbmsnDocBasInf.get("csNo").substring(4, 7);
+    var param = {
+        "cortCd"                : dma_sbmsnDocBasInf.get("cortCd"),
+        "jdcpcOfcwkTaskTypCd"   : dma_sbmsnDocBasInf.get("jdcpcOfcwkTaskTypCd"),
+        "csNo"                  : dma_sbmsnDocBasInf.get("csNo"),
+        "dlvrplDvsCd"           : dma_sbmsnDocBasInf.get("dlvrplDvsCd"),
+    };
+
+    if (psp.C.DC == dma_sbmsnDocBasInf.get("jdcpcOfcwkTaskTypCd")) {
+        param['callSysCd'] = psp.C.DC;
+    }
+
+    if ("245" == csDvsCd) {
+        param['elpEcdocMclCd'] = "08";
+    }
+    else if ("423" == csDvsCd || "424" == csDvsCd) {
+        param['elpEcdocMclCd'] = "09";
+    }
+
+    var url = "";
+
+    // 원본소송유형에 따라 이동할 페이지를 분기한다.
+    if (psp.C.SO_KIND_PCV == scwin.pageparam.elctnLwstTaskTypCd) {           //민사
+        url = "PSPA13M04";
+    }
+    else if (psp.C.SO_KIND_PPT == scwin.pageparam.elctnLwstTaskTypCd) {    //특허
+        url = "PSPA16M01";
+    }
+    else if (psp.C.SO_KIND_PKS == scwin.pageparam.elctnLwstTaskTypCd) {    //가사
+        url = "PSPA14M06";
+    }
+    else if (psp.C.SO_KIND_PHS == scwin.pageparam.elctnLwstTaskTypCd) {    //행정
+        url = "PSPA15M01";
+    }
+    else if (psp.C.SO_KIND_PHP == scwin.pageparam.elctnLwstTaskTypCd) {    //회생파산
+        url = "PSPA17M01";
+    }
+    else if (psp.C.SO_KIND_PJH == scwin.pageparam.elctnLwstTaskTypCd) {    //강제집행
+        url = "PSPA18M01";
+    }
+    else if (psp.C.SO_KIND_PGJ == scwin.pageparam.elctnLwstTaskTypCd) {    //기타집행
+        url = "PSPA18M01";
+    }
+    else if (psp.C.SO_KIND_PGW == scwin.pageparam.elctnLwstTaskTypCd) {    //과태료
+        url = "PSPA19M01";
+    }
+    else if (psp.C.SO_KIND_PDC == scwin.pageparam.elctnLwstTaskTypCd) {    //지급명령(독촉)
+        url = "PSPA13M03";
+    }
+    else if ("245" == csDvsCd || "423" == csDvsCd || "424" == csDvsCd) {   //가사
+        url = "PSPA14M06";
+    }
+
+    //제증명이면 제증명 신청화면으로 이동
+    var jjmDoc = [psp.C.SD_JM, psp.C.SDJM_GJ, psp.C.HJ_JM, psp.C.HJ_JM_SAM, psp.C.IHJB_JHM, psp.C.JPJB_JHM, psp.C.SDHJ_JM, psp.C.PG_JB, psp.C.PG_DB, psp.C.GJ_JB, psp.C.GJ_DB, psp.C.JS_JB, psp.C.JS_DB, psp.C.BDP_DB, psp.C.JHM_ST, psp.C.JHM_JD, psp.C.SY_JM, psp.C.JGMR_JB, psp.C.JGMR_DB, psp.C.IHDB_JHM, psp.C.BJSHNI_JM];
+    if (jjmDoc.includes(dma_sbmsnDocBasInf.get("ofdocDvsCd"))) {
+        url = "PSPA2GM01";
+    }
+
+    if ("" == url) url = "PSPA11M01"; //서류검색화면
+
+    //psp.loadDocmtPage(url, param);
+    psp.go_url(url, {}, param, false);
+}
+
+/**
+ * <pre>
+ * 사용증명신청화면으로 이동
+ * </pre>
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2024.06.24.   우근석        [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.fnGoUseCrtfeMove = function () {
+    var param = {
+          "cortCd"              : dma_sbmsnDocBasInf.get("cortCd")
+        , "csNo"                : dma_sbmsnDocBasInf.get("csNo")
+        , "jdcpcOfcwkTaskTypCd" : dma_sbmsnDocBasInf.get("jdcpcOfcwkTaskTypCd")
+        , "elpEcdocLclCd"       : "99"
+        , "elpEcdocMclCd"       : "92"
+        , "ofdocClCd"           : "90"
+        , "elpEcdocLstSeq"      : "6"
+    };
+    // psp.loadPage("PSPA2HM01", param);
+    // 왼쪽메뉴 초기화
+    // psp.loadDocmtPage("PSPA2HM01", param);
+    psp.go_url("PSPA2GM01", {s : "PSPA2HM01"}, param, false);
+}
+
+/**
+ * <pre>
+ * 영상재판신청화면으로 이동
+ * </pre>
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2024.06.24.   우근석        [NELS]최초 생성
+ *  2024.07.11.   우근석        문건구분코드 추가
+ * ============= ============ ==========================
+ */
+scwin.fnGoVideoCsMove = function () {
+
+    // 4가지 key를 찾기위해 영상재판신청서 ofdocDvsCd,jdcpcOfcwkTaskTypCd 를 셋팅함
+    scwin.pageparam.ofdocDvsCd = psp.C.VJSIN;
+    scwin.pageparam.jdcpcOfcwkTaskTypCd = dma_sbmsnDocBasInf.get("jdcpcOfcwkTaskTypCd");
+
+    var objs = pspdoc.init_doc_objs({ "initData": scwin.pageparam }, null);
+    com.executeSubmission(objs["sbm"]);
+    scwin.dmaDocmt = dma_docmt.getJSON();
+
+    var param = {
+          "cortCd"              : dma_sbmsnDocBasInf.get("cortCd")
+        , "csNo"                : dma_sbmsnDocBasInf.get("csNo")
+        , "jdcpcOfcwkTaskTypCd" : dma_sbmsnDocBasInf.get("jdcpcOfcwkTaskTypCd")
+        , "elpEcdocLclCd"       : scwin.dmaDocmt.elpEcdocLclCd
+        , "elpEcdocMclCd"       : scwin.dmaDocmt.elpEcdocMclCd
+        , "ofdocClCd"           : scwin.dmaDocmt.ofdocClCd
+        , "elpEcdocLstSeq"      : scwin.dmaDocmt.elpEcdocLstSeq
+    };
+    // psp.loadPage("PSPA2HM01", param);
+    // 왼쪽메뉴 초기화
+    psp.loadDocmtPage("PSPA0UM01", param);
+}
+
+/**
+ * <pre>
+ * 제출내역 화면으로 이동
+ * </pre>
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.09.18.   손수영       [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.fnGoJcList = async function () {
+    //비회원이면 사실조회기관 등록여부 확인
+    if(scutilo.isEmpty(psp.session()) || 'NotUser' == psp.session()){
+        let rslt = await psp.showConfirm(scglblo.MSG.CONFIRM, scutilo.getMsg(pspmsg.PSP.C_0447)); // 사실조회기관을 등록하시겠습니까?
+        if (true == rslt) {
+            let pageINfo = {};
+            pageINfo.n = "PSP131M01"; // 사실조회메인페이지 (메인페이지 (n))
+            pageINfo.t = "PSP131M02"; // 사실조회등록페이지 (실제이동될 페이지(t))
+            let pageParam = {};
+            pageParam.fctInqInstnUseStatCd = psp.C.REG_DEMAND; // 사실조회기관 요청상태 코드 (D : 등재요청)
+            psp.go_url("PSP101M01", pageINfo, pageParam , true);
+        } else {
+            psp.go_url();
+        }
+    } else{
+        psp.go_url("PSP2E1M01", null, null, false);
+    }
+}
+
+/**
+ * <pre>
+ * 제증명발급내역 화면으로 이동
+ * </pre>
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2024.01.26.   김성완       [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.fnGoGmbalgList = function () {
+    psp.go_url("PSP421M01", null, null, false);
+}
+
+
+/**
+ * <pre>
+ * 가상계좌내역 화면으로 이동
+ * </pre>
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.09.18.   손수영       [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.fnGoVtAccount = function () {
+  psp.loadPage("PSP531M01");
+}
+
+/**
+ * <pre>
+ * 은행명 코드제거
+ * </pre>
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2024.07.18.   우근석      [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.bankNmFormatter = function(tmpVal) {
+    // console.log('================>'+tmpVal);
+    var bankNm = "";
+    if(scutilo.isNotEmpty(tmpVal)) {
+        bankNm = tmpVal.substr(0, tmpVal.length-2);
+    }
+    return bankNm;
+}
+
+/**
+ * <pre>
+ * 재판기록 열람 등 제한신청서(개인정보보호)화면으로 이동
+ * </pre>
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  202611.12.                 [26A-PSP-0142] 개인정보보호조치 제도 안내 강화를 위한 개선
+ * ============= ============ ==========================
+ */
+scwin.fnGoPrvcPrtctActnGdncMove = function () {
+    let sElctnLwstTaskTypCd = scwin.pageparam.elctnLwstTaskTypCd;
+    let arrLbaCdL = psp.prpt.getPrpt("psp.prPvcPrtctActnGdnc", "psp.prPvcPrtctActnGdnc.lwstTypCd");//전자소송업무유형코드
+
+    //본안사무
+    if(arrLbaCdL.val.includes(sElctnLwstTaskTypCd)){
+        let scParam = psp.prpt.getPrpt("psp.prPvcPrtctActnGdnc", `psp.prPvcPrtctActnGdnc.${sElctnLwstTaskTypCd}`);//이동 메뉴키
+        //재판기록 열람 등 제한신청서(개인정보보호)
+        let dmaMap = scParam.val.split(',');
+
+        var param = {
+            "cortCd"              : dma_sbmsnDocBasInf.get("cortCd")
+            , "csNo"                : dma_sbmsnDocBasInf.get("csNo")
+            , "jdcpcOfcwkTaskTypCd" : dma_sbmsnDocBasInf.get("jdcpcOfcwkTaskTypCd")
+            , "elpEcdocLclCd"       : dmaMap[0]
+            , "elpEcdocMclCd"       : dmaMap[1]
+            , "ofdocClCd"           : dmaMap[2]
+            , "elpEcdocLstSeq"      : dmaMap[3]
+        };
+        // 왼쪽메뉴 초기화
+        psp.loadDocmtPage("PSPA0UM01", param);
+    }else{
+        _debug("오류!!!! 본안이 아님");
+    }
+}]]></script>
+    </head>
+    <body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+        <xf:group class="content PSPA10M01" id="" style="">
+            <xf:group class="ly_columnfix_left dcmn_con" id="" style="">
+                <xf:group class="titlearea mt0 ofh" id="" style="">
+                    <w2:textbox class="title dsInb" id="tbx_titleBox" label="" style="" tagname="h2"></w2:textbox>
+                    <xf:group class="dsInb fr" id="">
+                        <xf:trigger class="btn_fcm btn_icT_myAdd" id="" style="" type="button">
+                            <xf:label><![CDATA[나의메뉴추가]]></xf:label>
+                        </xf:trigger>
+                        <xf:trigger class="btn_fcm btn_icT_print " id="btn_print" style="" type="button">
+                            <xf:label><![CDATA[출력]]></xf:label>
+                        </xf:trigger>
+                    </xf:group>
+                </xf:group>
+                <w2:textbox class="con_tit c1" id="tbx_statMsg" label="접수가 완료되었습니다." style="" tagname="p"></w2:textbox>
+                <xf:group id=""></xf:group><xf:group class="w2tb tbl  mb20" id="" style="" tagname="table">
+                    <w2:attributes>
+                        <w2:summary></w2:summary>
+                    </w2:attributes>
+                    <xf:group tagname="caption"></xf:group>
+                    <xf:group tagname="colgroup">
+                        <xf:group tagname="col" style="width:15.00%;"></xf:group>
+                        <xf:group style="width:30%;" tagname="col"></xf:group>
+                        <xf:group style="width:15%;" tagname="col"></xf:group>
+                        <xf:group style="" tagname="col"></xf:group>
+                    </xf:group>
+                    <xf:group style="" tagname="tr">
+                        <xf:group class="w2tb_th" style="" tagname="th">
+                            법원
+                            <w2:attributes>
+                                <w2:scope>row</w2:scope>
+                            </w2:attributes>
+                        </xf:group><xf:group class="w2tb_td" headers="" style="" tagname="td">
+                            <w2:span ref="data:dma_sbmsnDocBasInf.cortNm" style="" id="" label="서울지방법원" class="txt mr20" escape="false"></w2:span>
+                        </xf:group>
+                        <xf:group class="w2tb_th" style="" tagname="th">
+                            사건번호
+                            <w2:attributes>
+                                <w2:scope>row</w2:scope>
+                            </w2:attributes>
+                        </xf:group>
+                        <xf:group class="w2tb_td" headers="" style="" tagname="td">
+                            <w2:span ref="data:dma_sbmsnDocBasInf.userSaNo" style="" id="" label="2021차전1000002" class="txt mr20"
+                                escape="false">
+                            </w2:span>
+                        </xf:group>
+                    </xf:group>
+                    <xf:group tagname="tr" style="">
+                        <xf:group class="w2tb_th" id="" style="" tagname="th">
+                            재판부
+                            <w2:attributes>
+                                <w2:scope>row</w2:scope>
+                            </w2:attributes>
+                        </xf:group><xf:group class="w2tb_td" headers="" style="" tagname="td">
+                            <w2:span ref="data:dma_sbmsnDocBasInf.jpNm" style="" id="" label="전자독촉전담1" class="txt mr20" escape="false"></w2:span>
+                        </xf:group>
+                        <xf:group class="w2tb_th" id="" style="" tagname="th">
+                            사건명
+                            <w2:attributes>
+                                <w2:scope>row</w2:scope>
+                            </w2:attributes>
+                        </xf:group>
+                        <xf:group class="w2tb_td" headers="" style="" tagname="td">
+                            <w2:span ref="data:dma_sbmsnDocBasInf.csNm" style="" id="" label="구상금" class="txt mr20" escape="false"></w2:span>
+                        </xf:group>
+                    </xf:group>
+                    <xf:group tagname="tr" style="">
+                        <xf:group class="w2tb_th" id="" style="" tagname="th">
+                            접수번호
+                            <w2:attributes>
+                                <w2:scope>row</w2:scope>
+                            </w2:attributes>
+                        </xf:group><xf:group class="w2tb_td" headers="" style="" tagname="td">
+                            <w2:span ref="data:dma_sbmsnDocBasInf.elctnRcptNo" style="" id="" label="202305150002100085421" class="txt mr20"
+                                escape="false">
+                            </w2:span>
+                        </xf:group>
+                        <xf:group class="w2tb_th" id="" style="" tagname="th">
+                            접수일시
+                            <w2:attributes>
+                                <w2:scope>row</w2:scope>
+                            </w2:attributes>
+                        </xf:group>
+                        <xf:group class="w2tb_td" headers="" style="" tagname="td">
+                            <w2:span ref="data:dma_sbmsnDocBasInf.jchulDate" style="" id="" label="2023.05.15 17:48:40" class="txt mr20"
+                                escape="false" displayFormatter="scwin.fnDispDateFormatter">
+                            </w2:span>
+                        </xf:group>
+                    </xf:group>
+                    <xf:group tagname="tr" style="">
+                        <xf:group class="w2tb_th" id="" style="" tagname="th">
+                            서류명
+                            <w2:attributes>
+                                <w2:scope>row</w2:scope>
+                            </w2:attributes>
+                        </xf:group><xf:group class="w2tb_td" headers="" style="" tagname="td">
+                            <w2:span ref="data:dma_sbmsnDocBasInf.docNm" style="font-weight: bold;" id="" label="송달증명 신청서" class="txt mr20"
+                                escape="false">
+                            </w2:span>
+                        </xf:group>
+                        <xf:group class="w2tb_th" id="" style="" tagname="th">
+                            제출자
+                            <w2:attributes>
+                                <w2:scope>row</w2:scope>
+                            </w2:attributes>
+                        </xf:group>
+                        <xf:group class="w2tb_td" headers="" style="" tagname="td">
+                            <w2:span ref="data:dma_sbmsnDocBasInf.jchuljNm" style="font-weight: bold;" id="" label="일채무" class="txt mr20"
+                                escape="false">
+                            </w2:span>
+                        </xf:group>
+                    </xf:group>
+                </xf:group>
+                <xf:group class="info_list tybg2 bgIc mt20 mb0" id="grp_help" style="">
+                    <w2:span class="tit " id="" label="참고하세요" style=""></w2:span>
+                    <xf:group id="" style="" tagname="ul">
+                     <xf:group class="list" id="" style="" tagname="li">
+                      <w2:span class="txt dsInb" escape="false" label='서류 접수내역은 [ 나의전자소송 &gt; 나의문서함 &gt;'></w2:span>
+                      <xf:trigger class="btn_infcm link pl4 pr4" id="" style="" type="button" ev:onclick="scwin.fnGoJcList" title="재출서류">
+                       <xf:label><![CDATA[제출서류]]></xf:label>
+                      </xf:trigger>
+                      <w2:span escape="false" label="] 메뉴에서 다시 확인할 수 있습니다." style="" class="dsInb"></w2:span>
+                     </xf:group>
+                     <!--
+                      <xf:group class="list" id="" style="" tagname="li">
+                      <w2:span class="txt dsIn" escape="false" label='접수증명서는 [ 각종신청  &gt; 제증명발급신청 &gt; &amp;'></w2:span>
+                      <xf:trigger class="btn_infcm link" id="" style="" type="button" ev:onclick="scwin.fnGoGmbalgList" title="제증명발급내역">
+                      <xf:label><![CDATA[제증명발급내역]]></xf:label>
+                      </xf:trigger>
+                      <w2:span escape="false" label="&amp;] 메뉴에서 발급 할 수 있습니다." style="" class="dsInb"></w2:span>
+                      </xf:group>
+                     -->
+                     <xf:group class="list" id="grp_charg_dsgn" style="display: none;" tagname="li">
+                      <w2:span class="txt dsInb" label="해당사건에 직원을 할당하여 직원들이 직접 사건을 조회할 수 있습니다." style="" id="" escape="false"></w2:span>
+                      <xf:trigger class="btn_infcm link pl10" ev:onclick="scwin.btn_charg_dsgn_onclick" id="" style="" type="button">
+                       <xf:label><![CDATA[담당직원지정]]></xf:label>
+                      </xf:trigger>
+                     </xf:group>
+                     <xf:group class="list" id="grp_gmbalg" style="display: none;" tagname="li">
+                      <w2:span class="txt dsInb" label="발행지(또는 지급지) 은행 등에 제출하기 위하여 신청한 접수증명원은 [ 각종신청 &gt; 제증명발급신청 &gt;" style=""
+                       escape="false" id="txt_jmbalg">
+                      </w2:span>
+                      <xf:trigger class="btn_infcm link pl4 pr4" ev:onclick="scwin.fnGoGmbalgList" id="" style="" type="button"
+                       title="제증명발급내역">
+                       <xf:label><![CDATA[제증명발급내역]]></xf:label>
+                      </xf:trigger>
+                      <w2:span label="] 메뉴에서 발급 할 수 있습니다." style="" escape="false" class="dsInb"></w2:span>
+                     </xf:group>
+                     <xf:group class="list" id="grp_vdeo" style="display: none;" tagname="li">
+                      <w2:span label="재판부의 허가가 있는 경우에는 기일에 법정에 직접 출석하는 대신 영상재판 방식으로 출석할 수 있습니다." id="" class="txt dsInb" escape="false">
+                      </w2:span>
+                      <w2:span class="pl10" escape="false" id="" label="영상재판을 희망하는 경우 영상재판신청서를 제출하기 바랍니다." style=""></w2:span>
+                      <xf:trigger class="btn_infcm link pl5" id="" style="" type="button" ev:onclick="scwin.fnGoVideoCsMove">
+                       <xf:label><![CDATA[[영상재판신청서 제출하기]]]></xf:label>
+                      </xf:trigger>
+                     </xf:group>
+
+                     <xf:group class="list" id="grp_useCrtfeMove" style="" tagname="li">
+                      <w2:span class="txt dsInb" escape="false" label="집행권원 제출에 따른 '사용증명신청서' 발급신청은 [ 각종신청 &gt; 제증명발급신청 &gt;"></w2:span>
+                      <xf:trigger class="btn_infcm link pl4 pr4" id="btn_useCrtfeMove" style="" type="button"
+                       ev:onclick="scwin.fnGoUseCrtfeMove" title="제증명발급신청">
+                       <xf:label><![CDATA[제증명발급신청]]></xf:label>
+                      </xf:trigger>
+                      <w2:span escape="false" label="] 에서 신청이 가능합니다." style="" class="dsInb"></w2:span>
+                     </xf:group>
+                     <xf:group class="list" id="grp_prvcPrtctActnGdnc" style="display: none;" tagname="li">
+                      <w2:span class="txt dsInb" escape="false" id=""
+                       label="가정폭력·성폭력·스토킹 등 소송관계인의 생명 또는 신체에 대한 위해 우려가 있는 경우 소명자료(수사기관 고소장 등)를 첨부하여,">
+                      </w2:span>
+                      <w2:span class="pl10" escape="false" id="" label="주소 등 개인정보가 공개되지 않도록 보호조치를 신청할 수 있습니다. &amp;nbsp;개인정보 보호조치가 필요한 경우 신청서를 제출하시기 바랍니다." style=""></w2:span><xf:trigger class="btn_infcm link pl5" ev:onclick="scwin.fnGoPrvcPrtctActnGdncMove" id="" style="" type="button">
+                       <xf:label><![CDATA[[재판기록 등 열람제한 신청서(개인정보보호) 제출하기]]]></xf:label>
+                      </xf:trigger>
+                      
+                     </xf:group>
+                    </xf:group>
+                </xf:group>
+                <xf:group id="grp_vtAccnt" style="display: ;">
+                    <w2:span style="" id="" label="가상계좌를 이용한 소송비용 납부안내" class="con_stit ic pt35"></w2:span>
+                    <xf:group style="" id="" class="info_list tybg2 mb20">
+                        <w2:span label="납부정보를 입력하신 소송비용(" style="" id="" class="con_txt fc_green mb10"></w2:span>
+                        <w2:span label="" style="" id="txt_amt_type" class="con_txt fc_green mb10"></w2:span>
+                        <w2:span label=")은 즉시 아래 전용 입급계죄로 계좌이체하시기 바랍니다." style="" id="" class="con_txt fc_green mb10"></w2:span>
+                        <xf:group tagname="table" style="" id="" class="w2tb tbl mb20">
+                            <w2:attributes>
+                                <w2:summary></w2:summary>
+                            </w2:attributes>
+                            <xf:group tagname="caption"></xf:group>
+                            <xf:group tagname="colgroup">
+                                <xf:group tagname="col" style="width:13%;"></xf:group>
+                                <xf:group tagname="col" style="width:20%"></xf:group>
+                                <xf:group tagname="col" style="width:13%;"></xf:group>
+                                <xf:group tagname="col" style=""></xf:group>
+                                <xf:group tagname="col" style="width:13%;"></xf:group>
+                                <xf:group tagname="col" style="width:15%"></xf:group>
+                            </xf:group>
+                            <xf:group tagname="tr" style="">
+                                <xf:group tagname="th" style="" id="" class="w2tb_th">
+                                    납부은행
+                                    <w2:attributes>
+                                        <w2:scope>row</w2:scope>
+                                    </w2:attributes>
+                                </xf:group>
+                                <xf:group headers="" tagname="td" style="" class="w2tb_td">
+                                    <w2:span ref="data:dma_sbmsnDocBasInf.bankNm" style="" id="" label="신한은행" class="mr20"
+                                        escape="false" displayFormatter="scwin.bankNmFormatter">
+                                    </w2:span>
+                                </xf:group>
+                                <xf:group tagname="th" style="" id="" class="w2tb_th">
+                                    가상계좌번호
+                                    <w2:attributes>
+                                        <w2:scope>row</w2:scope>
+                                    </w2:attributes>
+                                </xf:group>
+                                <xf:group headers="" tagname="td" style="" class="w2tb_td">
+                                    <w2:span ref="data:dma_sbmsnDocBasInf.vtulEnacno" style="" id="" label="202305150002100085421"
+                                        class="mr20" escape="false">
+                                    </w2:span>
+                                </xf:group>
+                                <xf:group tagname="th" style="" id="" class="w2tb_th">
+                                    납부금액
+                                    <w2:attributes>
+                                        <w2:scope>row</w2:scope>
+                                    </w2:attributes>
+                                </xf:group>
+                                <xf:group headers="" tagname="td" style="" class="w2tb_td">
+                                    <w2:span ref="data:dma_sbmsnDocBasInf.payAmtMon" style="" id="" label="4000" class="mr20"
+                                        escape="false">
+                                    </w2:span>
+                                </xf:group>
+                            </xf:group>
+                        </xf:group>
+                        <xf:group tagname="ul" style="" id="">
+                            <xf:group tagname="li" style="" id="" class="list">
+                                <w2:span style="" id="" label="가상계좌 납부는 각 은행별 계좌이체 수수료 이외 별도의 수수료가 부과되지 않습니다." class="txt "></w2:span>
+                            </xf:group>
+                            <xf:group tagname="li" style="" id="" class="list">
+                                <w2:span class="txt" id="" label="가상계좌번호의 발급 및 납부내역은 [ 나의전자소종 &gt; 납부/환급관리 &gt; " style=""></w2:span>
+                                <xf:trigger class="btn_infcm link" ev:onclick="scwin.fnGoVtAccount" id="" style="" type="button" title="가상계좌내역">
+                                    <xf:label><![CDATA[가상계좌내역]]></xf:label>
+                                </xf:trigger>
+                                <w2:span class="" escape="false" label="] 메뉴에서 다시 확인할 수 있습니다." style=""></w2:span>
+                            </xf:group>
+                        </xf:group>
+                    </xf:group>
+                </xf:group>
+                <xf:group class="btn_group" id="" style="">
+                    <xf:trigger class="btn_cm lg confirm" id="btn_rcpt_crtr_optp" style="" type="button"
+                        ev:onclick="scwin.btn_rcpt_crtr_optp_onclick" title="접수증 출력">
+                        <xf:label><![CDATA[접수증 출력]]></xf:label>
+                    </xf:trigger>
+                    <xf:trigger class="btn_cm lg confirm" id="btn_vtul_acnt_inf_optp" type="button"
+                        ev:onclick="scwin.btn_vtul_acnt_inf_optp_onclick" title="가상계좌정보 출력">
+                        <xf:label><![CDATA[가상계좌정보 출력]]></xf:label>
+                    </xf:trigger>
+                    <xf:trigger class="btn_cm lg confirm" ev:onclick="scwin.fnReSbmsn" id="btn_reSbmsn" style="display: none;" type="button"
+                        title="계속 제출하기 버튼">
+                        <xf:label><![CDATA[계속 제출하기]]></xf:label>
+                    </xf:trigger>
+                    <xf:trigger class="btn_cm lg confirm" ev:onclick="scwin.fnGoJcList" id="btn_sendLst" style=""
+                        title="완료" type="button">
+                        <xf:label><![CDATA[완료]]></xf:label>
+                    </xf:trigger>
+                </xf:group>
+            </xf:group>
+        </xf:group>
+    </body>
+</html>

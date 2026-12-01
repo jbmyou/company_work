@@ -1,0 +1,492 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+PSP231M01(나의전자소송_작성중서류-임시저장목록) 화면 XML
+
+============ ============ ==========================
+ Date         Author       Description
+============ ============ ==========================
+2022.04.07.   홍창호       [NELS]최초 생성
+============ ============ ==========================
+-->
+<html xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:ev="http://www.w3.org/2001/xml-events"
+    xmlns:w2="http://www.inswave.com/websquare" xmlns:xf="http://www.w3.org/2002/xforms">
+   <head meta_screenName="나의전자소송_작성중서류" >
+    	<w2:type>DEFAULT</w2:type>
+        <w2:buildDate/>
+        <xf:model>
+            <xf:instance>
+                <data xmlns=""/>
+            </xf:instance>
+            <w2:dataCollection baseNode="map">
+            	<w2:dataList baseNode="list" id="dataList23" repeatNode="map" saveRemovedData="true" style="">
+            		<w2:columnInfo>
+            			<w2:column dataType="text" id="col1" name="법원"></w2:column>
+            			<w2:column dataType="text" id="col2" name="법원"></w2:column>
+            			<w2:column dataType="text" id="col3" name="사건(문서)번호"></w2:column>
+            			<w2:column dataType="text" id="col4" name="문서명"></w2:column>
+            			<w2:column dataType="text" id="col5" name="원고"></w2:column>
+            			<w2:column dataType="text" id="col6" name="피고"></w2:column>
+            			<w2:column dataType="text" id="col7" name="작성일시"></w2:column>
+            			<w2:column id="col8" name="바로가기" dataType="text"></w2:column>
+            		</w2:columnInfo>
+            		<w2:data use="true">
+            			<w2:row>
+            				<col1><![CDATA[]]></col1>
+            				<col2><![CDATA[서울중앙지법]]></col2>
+            				<col3><![CDATA[2021차전10000002]]></col3>
+            				<col5><![CDATA[김요한]]></col5>
+            				<col4><![CDATA[민사소장]]></col4>
+            				<col6><![CDATA[김요한]]></col6>
+            				<col7><![CDATA[2021.03.21 10:00]]></col7>
+            			</w2:row>
+            			<w2:row>
+            				<col1><![CDATA[]]></col1>
+            				<col2><![CDATA[서울중앙지법]]></col2>
+            				<col3><![CDATA[2017라11]]></col3>
+            				<col4><![CDATA[파산관재인보고서(e)용]]></col4>
+            				<col5><![CDATA[김요한]]></col5>
+            				<col6><![CDATA[김요한]]></col6>
+            				<col7><![CDATA[2021.03.21 10:00]]></col7>
+            			</w2:row>
+            			<w2:row>
+            				<col1><![CDATA[]]></col1>
+            				<col2><![CDATA[서울중앙지법]]></col2>
+            				<col3><![CDATA[2017라1]]></col3>
+            				<col4><![CDATA[민사소장]]></col4>
+            				<col5><![CDATA[김요한]]></col5>
+            				<col6><![CDATA[김요한]]></col6>
+            				<col7><![CDATA[2021.03.21 10:00]]></col7>
+            			</w2:row>
+            			<w2:row>
+            				<col7><![CDATA[2021.03.21 10:00]]></col7>
+            				<col6><![CDATA[김요한]]></col6>
+            				<col5><![CDATA[김요한]]></col5>
+            				<col4><![CDATA[파산관재인보고서(e)용]]></col4>
+            				<col3><![CDATA[2017라1]]></col3>
+            				<col2><![CDATA[서울중앙지법]]></col2>
+            				<col1><![CDATA[]]></col1>
+            			</w2:row>
+            			<w2:row>
+            				<col1><![CDATA[]]></col1>
+            				<col2><![CDATA[서울중앙지법]]></col2>
+            				<col3><![CDATA[2017라1]]></col3>
+            				<col4><![CDATA[민사소장]]></col4>
+            				<col5><![CDATA[김요한]]></col5>
+            				<col6><![CDATA[김요한]]></col6>
+            				<col7><![CDATA[2021.03.21 10:00]]></col7>
+            			</w2:row>
+            			<w2:row>
+            				<col1><![CDATA[]]></col1>
+            				<col2><![CDATA[서울중앙지법]]></col2>
+            				<col3><![CDATA[2017라1]]></col3>
+            				<col4><![CDATA[파산관재인보고서(e)용]]></col4>
+            				<col5><![CDATA[김요한]]></col5>
+            				<col6><![CDATA[김요한]]></col6>
+            				<col7><![CDATA[2021.03.21 10:00]]></col7>
+            			</w2:row>
+            			<w2:row>
+            				<col2><![CDATA[서울중앙지법]]></col2>
+            				<col3><![CDATA[2017라1]]></col3>
+            				<col4><![CDATA[민사소장]]></col4>
+            				<col6><![CDATA[김요한]]></col6>
+            				<col5><![CDATA[김요한]]></col5>
+            				<col7><![CDATA[2021.03.21 10:00]]></col7>
+            			</w2:row>
+            			<w2:row>
+            				<col2><![CDATA[서울중앙지법]]></col2>
+            				<col3><![CDATA[2017라1]]></col3>
+            				<col4><![CDATA[파산관재인보고서(e)용]]></col4>
+            				<col5><![CDATA[김요한]]></col5>
+            				<col6><![CDATA[김요한]]></col6>
+            				<col7><![CDATA[2021.03.21 10:00]]></col7>
+            			</w2:row>
+            			<w2:row>
+            				<col2><![CDATA[서울중앙지법]]></col2>
+            				<col3><![CDATA[2017라1]]></col3>
+            				<col4><![CDATA[민사소장]]></col4>
+            				<col5><![CDATA[김요한]]></col5>
+            				<col6><![CDATA[김요한]]></col6>
+            				<col7><![CDATA[2021.03.21 10:00]]></col7>
+            			</w2:row>
+            			<w2:row>
+            				<col2><![CDATA[서울중앙지법]]></col2>
+            				<col3><![CDATA[2017라1]]></col3>
+            				<col4><![CDATA[파산관재인보고서(e)용]]></col4>
+            				<col5><![CDATA[김요한]]></col5>
+            				<col6><![CDATA[김요한]]></col6>
+            				<col7><![CDATA[2021.03.21 10:00]]></col7>
+            			</w2:row>
+            		</w2:data>
+            	</w2:dataList>
+            </w2:dataCollection>
+            <w2:workflowCollection>
+            </w2:workflowCollection>
+        </xf:model>
+         <script type="text/javascript" lazy="false"><![CDATA[/**
+* PSP231M01.xml(작성중서류)
+*
+* ============= ============ ==========================
+*  Date          Author       Description
+* ============= ============ ==========================
+*  2023.02.08.  홍창호          [NELS]최초 생성
+* ============= ============ ==========================
+*/
+
+/**  ============= 화면 변수/전역변수 ==================== **/
+scwin.smaInfo = null; //세션메뉴권한 정보
+scwin.prgmId = "";
+scwin.params = null;
+scwin.elpUserId = psp.session('elpUserId');
+scwin.elpUserTyp = psp.session('elpUserTypCd');
+scwin.ssJsokRelCd = psp.session('corpBlgtNpplTypCd');
+scwin.uprUserTyp = psp.session('uprUserTypCd');
+scwin.cntGoaWait = "0";         //지급명령일괄대기목록건수
+scwin.moveYN = false;             //다른화면에서 링크로 이동유무
+
+/* 프레임에서 더이상 sSvrCert 사용하지 않으므로 주석 처리 (25-01-20)
+scwin.sSvrCert = null;
+*/
+
+/**
+ * 화면 pageload 이벤트
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.02.08.   홍창호       [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.onpageload = function () {
+    // pspsoltn.checkAnySignPlugin 간헐적으로 문제 발생하여 try catch
+    // 해당 함수를 호출되지 않더라도 전자서명 자체에 문제는 없어보임.
+    try {
+        pspsoltn.checkAnySignPlugin(function (r) { //인증서 체크
+            _debug("[checkAnySignPlugin] 콜백 결과 : ", r);
+        });
+    } catch (e) {
+        _error("pspsoltn.checkAnySignPlugin 에러", e.message);
+        _debug("pspsoltn.checkAnySignPlugin 에러", e.stack);
+    }
+
+    /* 프레임에서 더이상 sSvrCert 사용하지 않으므로 주석 처리 (25-01-20)
+    scwin.sSvrCert = pspsoltn.getSvrCert();
+    */
+
+    _debug("[PSP231M01#onpageload] 로드됨. frame ID : " + $p.getFrameId() + " ");
+
+    scwin.params = psp.getPageInit($p);
+    _debug("[PSP231M01#onpageload]", "<page param>", scwin.params);
+    scwin.prgmId = scwin.params.m;
+
+    scwin.tabCntRefresh();
+
+    scwin.tabVisable();
+
+    setTimeout(function() { scwin.tabSelectIndex(); }, 1000);   //다른화면에서 링크시 프로그래스바 보여주는용도
+};
+scwin.onpageunload = function () {
+
+};
+
+/**
+* 메뉴 접근권한 체크
+*
+* ============= ============ ==========================
+*  Date          Author       Description
+* ============= ============ ==========================
+*  2023.08.04.   홍창호       [NELS]최초 생성
+* ============= ============ ==========================
+*/
+scwin.dmfn_authed = function(objSmaInfo) { 
+    scwin.smaInfo = objSmaInfo; //메뉴권한 체크후 호출되는 콜백함수에 기본정보 포함됨 
+} 
+
+/**
+ * (참조1) 이 함수는 공통권한체크시 [ID로그인이고, '{"authHandler": true}'설정된 메뉴]일때, 호출되는 함수임
+ * (참조2) 원래는 인증서로그인이 필요하지만, [ID로그인]일때 추가적으로 화면처리 진행
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.12.19.   안종광       [NELS]최초 생성
+ * ============= ============ ==========================
+ *//*  
+scwin.dmfn_authHandler = function(objParam) {
+    _debug("[231M01#dmfn_authHandler] (입력파라미터)", objParam);
+    tac_lst.hideTab(0);
+    tac_lst.hideTab(1);
+    tac_lst.hideTab(2);
+    tac_lst.hideTab(3);
+    tac_lst.hideTab(4);
+}*/
+
+/**
+ * 목록건수조회
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.02.08.   홍창호       [NELS]최초 생성
+ * ============= ============ ==========================
+ *
+ */
+scwin.tabCntRefresh = function () {			//btnDvs은 바로가기클릭시만 사용
+    var param = {
+        elpUserTypCd: psp.session('elpUserId')
+    };
+    // 목록건수조회
+    com.executeAjax({
+        action: "/psp/psp231/selectMenuNum.on",
+        requestData: JSON.stringify(param),
+        mode: "synchronous",
+        mediatype: gcm.DEFAULT_OPTIONS_MEDIATYPE,
+        method: "POST",
+        success: function (_data) {
+
+            var result = _data.responseJSON.data.result;
+            var tdocTmpr = result.docTmpr == null ? "0" : result.docTmpr;
+            var tdocSgnt = result.docSgnt == null ? "0" : result.docSgnt;
+            var tdocSbmsn = result.docSbmsn == null ? "0" : result.docSbmsn;
+            var tcntGoaWait = result.cntGoaWait == null ? "0" : result.cntGoaWait;
+            var tcntPapr = result.docPapr == null ? "0" : result.docPapr;
+            tac_lst.setLabelText(0, "임시저장목록(" + tdocTmpr + "건)");
+            tac_lst.setLabelText(1, "전자서명목록(" + tdocSgnt + "건)");
+            tac_lst.setLabelText(2, "전자서명목록(" + tdocSgnt + "건)");
+            tac_lst.setLabelText(3, "제출대기목록(" + tdocSbmsn + "건)");
+            tac_lst.setLabelText(4, "지급명령일괄대기(" + tcntGoaWait + "건)");
+            tac_lst.setLabelText(5, "나홀로소송문서목록(" + tcntPapr + "건)");
+            scwin.cntGoaWait = result.cntGoaWait;
+            try {
+                $p.top().pfright.scope.scwin.resetDocCount(result);
+            }
+            catch(e) {
+                _error("[우측서류건수갱신] [오류]", e.message);
+            }
+
+
+        },
+        error: function (e) {
+        },
+    });
+}
+
+/**
+ * 링크로 이동시 특정 탭연결
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.07.18.   홍창호       [NELS]최초 생성
+ * ============= ============ ==========================
+ *      링크호출방법
+ *     var param = {
+        "callPgmId": "PSP231F01",   //임시저장목록
+        "callPgmId": "PSP232F01",   //전자서명목록
+        "callPgmId": "PSP232F02",   //전자서명목록(소속사무원)
+        "callPgmId": "PSP233F01",   //제출대기목록
+        "callPgmId": "PSP236F01",   //지급명령일괄대기
+        "callPgmId": "PSP237F01",   //나홀로소송문서목록
+        "referer" : "quick"
+    }
+    psp.loadPage("PSP231M01", param);
+ *
+ */
+scwin.tabSelectIndex = function () {			//btnDvs은 바로가기클릭시만 사용
+    if (scwin.params && !scutilo.isEmpty(scwin.params.callPgmId)) {
+        // var referer = scwin.params.referer; //quick메뉴에서 링크로 넘어온경우 ("referer" : "quick")
+
+        let finalPgmId = scwin.params.callPgmId;
+        if ("PSP232F01" == finalPgmId) { // 소속직원은 PSP232F01 -> PSP232F02
+            //법인,단체,국가,지자체,행정청의 소속직원은 PSP232F02로 이동
+            if ( (psp.C.HAUSER == scwin.elpUserTyp && psp.C.JSOK_04 == scwin.ssJsokRelCd && psp.C.BUBIN != scwin.uprUserTyp  && psp.C.DANCHE != scwin.uprUserTyp  && psp.C.NATION != scwin.uprUserTyp
+                && psp.C.JADANCHE != scwin.uprUserTyp && psp.C.HANGJUNG != scwin.uprUserTyp) || ( psp.C.BUBMU == scwin.elpUserTyp || psp.C.PTBUBIN == scwin.elpUserTyp ) ) {
+                    finalPgmId = "PSP232F02";
+            }
+        }
+
+        scwin.moveYN = true;
+        if ("PSP231F01" == finalPgmId) {
+            // 임시저장목록
+            tac_lst.setSelectedTabIndex(0);
+            com.win.setTabTitleOnChange(tac_lst, 0);
+            wfm_tmpr.getWindow().scwin.onpageload();
+            wfm_tmpr.getWindow().scwin.btn_search_onclick();
+        } else if ("PSP232F01" == finalPgmId) {
+            // 전자서명목록
+            tac_lst.setSelectedTabIndex(1);
+            com.win.setTabTitleOnChange(tac_lst, 1);
+            wfm_elctn.getWindow().scwin.onpageload();
+            wfm_elctn.getWindow().scwin.btn_search_onclick();
+        } else if ("PSP232F02" == finalPgmId) {
+            // 전자서명목록(소속사무원)
+            tac_lst.setSelectedTabIndex(2);
+            com.win.setTabTitleOnChange(tac_lst, 2);
+            wfm_elctnOfcck.getWindow().scwin.onpageload();
+            wfm_elctnOfcck.getWindow().scwin.btn_search_onclick();
+        } else if ("PSP233F01" == finalPgmId) {
+            // 제출대기목록
+            tac_lst.setSelectedTabIndex(3);
+            com.win.setTabTitleOnChange(tac_lst, 3);
+            wfm_sbmsn.getWindow().scwin.onpageload();
+            wfm_sbmsn.getWindow().scwin.btn_search_onclick();
+        } else if ("PSP236F01" == finalPgmId) {
+            // 지급명령일괄대기
+            tac_lst.setSelectedTabIndex(4);
+            com.win.setTabTitleOnChange(tac_lst, 4);
+            wfm_giv.getWindow().scwin.onpageload();
+            if("J" == scwin.params.btnListGbn){
+                wfm_giv.getWindow().scwin.btn_sbmsnWaitDoc_onclick();
+            }else{
+                wfm_giv.getWindow().scwin.btn_idntyWaitDoc_onclick();
+            }
+        } else if ("PSP237F01" == finalPgmId) {
+            // 나홀로소송문서목록
+            tac_lst.setSelectedTabIndex(5);
+            com.win.setTabTitleOnChange(tac_lst, 5);
+            wfm_papr.getWindow().scwin.onpageload();
+            wfm_papr.getWindow().scwin.btn_search_onclick();
+        }
+        scwin.moveYN = false;
+    } else {
+        // 임시저장목록
+        scwin.moveYN = false;
+        tac_lst.setSelectedTabIndex(0);
+        com.win.setTabTitleOnChange(tac_lst, 0);
+        wfm_tmpr.getWindow().scwin.onpageload();
+        //wfm_tmpr.getWindow().scwin.btn_search_onclick();
+    }
+
+}
+
+scwin.tac_lst_onchange = function (tabID, idx, userTabID) {
+    com.win.setTabTitleOnChange(this, idx);
+    if(!scwin.moveYN){
+        if ("tab_tmpr" == userTabID) {
+            // 임시저장목록
+            wfm_tmpr.getWindow().scwin.onpageload();
+            setTimeout(function() { wfm_tmpr.getWindow().scwin.btn_search_onclick(); }, 500);   //탭이동시 프로그래스바 보여주는용도
+            //wfm_tmpr.getWindow().scwin.btn_search_onclick();
+        } else if ("tab_elctn" == userTabID) {
+            // 전자서명목록
+            wfm_elctn.getWindow().scwin.onpageload();
+            setTimeout(function() { wfm_elctn.getWindow().scwin.btn_search_onclick(); }, 500);
+            //wfm_elctn.getWindow().scwin.btn_search_onclick();
+        } else if ("tab_elctnOfcck" == userTabID) {
+            // 전자서명목록(소속사무원)
+            wfm_elctnOfcck.getWindow().scwin.onpageload();
+            setTimeout(function() { wfm_elctnOfcck.getWindow().scwin.btn_search_onclick(); }, 500);
+            //wfm_elctnOfcck.getWindow().scwin.btn_search_onclick();
+        } else if ("tab_sbmsn" == userTabID) {
+            // 제출대기목록
+            wfm_sbmsn.getWindow().scwin.onpageload();
+            setTimeout(function() { wfm_sbmsn.getWindow().scwin.btn_search_onclick(); }, 500);
+            //wfm_sbmsn.getWindow().scwin.btn_search_onclick();
+        } else if ("tab_giv" == userTabID) {
+            // 지급명령일괄대기
+            wfm_giv.getWindow().scwin.onpageload();
+            setTimeout(function() { wfm_giv.getWindow().scwin.btn_idntyWaitDoc_onclick(); }, 500);
+            //wfm_giv.getWindow().scwin.btn_idntyWaitDoc_onclick();
+        } else if ("tab_papr" == userTabID) {
+            // 나홀로소송문서목록
+            wfm_papr.getWindow().scwin.onpageload();
+            setTimeout(function() { wfm_papr.getWindow().scwin.btn_search_onclick(); }, 500);
+            //wfm_papr.getWindow().scwin.btn_search_onclick();
+        }
+    }
+};
+
+/**
+ * 권한별 탭조회
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.07.19.   홍창호       [NELS]최초 생성
+ * ============= ============ ==========================
+ *
+ */
+scwin.tabVisable = function () {			//btnDvs은 바로가기클릭시만 사용
+    var visableCssCnt = 0;
+    //법인,단체,국가,지자체,행정청의 소속직원은 PSP232F02로 이동
+    if ( (psp.C.HAUSER == scwin.elpUserTyp && psp.C.JSOK_04 == scwin.ssJsokRelCd && psp.C.BUBIN != scwin.uprUserTyp  && psp.C.DANCHE != scwin.uprUserTyp  && psp.C.NATION != scwin.uprUserTyp
+        && psp.C.JADANCHE != scwin.uprUserTyp && psp.C.HANGJUNG != scwin.uprUserTyp) || ( psp.C.BUBMU == scwin.elpUserTyp || psp.C.PTBUBIN == scwin.elpUserTyp ) ) {
+      tac_lst.hideTab(1);
+      psp.hideTabContentForMobile("mf_pfwork_tac_lst_contents_tabContent_elctn");
+    } else {
+      tac_lst.hideTab(2);
+      psp.hideTabContentForMobile("mf_pfwork_tac_lst_contents_tabContent_elctnOfcck");
+    }
+
+    if ( "0" == scwin.cntGoaWait){
+        tac_lst.hideTab(4);
+        psp.hideTabContentForMobile("mf_pfwork_tac_lst_contents_tabContent_giv");
+        ++visableCssCnt;
+    }
+    //개인-내국인, 개인-외국인, 법인 인경우 나홀로소송문서목록문서목록 보이도록
+    // 여기서 추가로 loginType == 'G' (아이디) , loginType == 'P' (인증서) 인 경우에 따라 tac_lst.hideTab(5); 컨트롤 
+    if( (psp.C.GAEIN != scwin.elpUserTyp && psp.C.FOREIGN != scwin.elpUserTyp && psp.C.BUBIN != scwin.elpUserTyp)
+     || (psp.env.isMobileWeb() || psp.env.isMobileApp()) ){ // 모바일일 경우에도 나홀로소송문서목록 보이지 않도록 설정 (25-03-09)
+        tac_lst.hideTab(5);
+        psp.hideTabContentForMobile("mf_pfwork_tac_lst_contents_tabContent_papr");
+        ++visableCssCnt;
+    }
+
+    if(visableCssCnt == 1){
+        tac_lst.removeClass("wty2_1");
+        tac_lst.addClass("wty2");
+    }else if(visableCssCnt == 2){
+        tac_lst.removeClass("wty2_1");
+        tac_lst.addClass("wty1");
+    }
+}
+]]></script>
+	<style type="text/css"><![CDATA[
+
+		 ]]></style>
+    </head>
+   <body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+    <xf:group class="content PSP231M01" id="" style="">
+     <xf:group class="titlearea ty1 mt0 mb0 ofh" id="" style="">
+      <w2:textbox class="title dsInb" id="" label="작성중서류" style="" tagname="h2"></w2:textbox>
+      <xf:group class="dsInb fr" id="">
+       <xf:trigger class="btn_fcm btn_icT_myAdd" id="" style="" type="button" title="나의메뉴추가">
+        <xf:label><![CDATA[나의메뉴추가]]></xf:label>
+       </xf:trigger>
+       <xf:trigger class="btn_fcm btn_icT_print " id="btn_scrnPrntng" style="" type="button" title="출력">
+        <xf:label><![CDATA[출력]]></xf:label>
+       </xf:trigger>
+      </xf:group>
+     </xf:group>
+     <xf:group class="tabs" id="" style="" tooltipDisplay="false">
+      <w2:tabControl adaptive="layout" alwaysDraw="false" class="tab ty1 wty2_1 tab_2row" confirmFalseAction="new" confirmTrueAction="exist"
+      	id="tac_lst" style="" useConfirmMessage="false" useMoveNextTabFocus="false" useTabKeyOnly="true" tabMove="false"
+      	ev:onchange="scwin.tac_lst_onchange">
+      	<w2:tabs disabled="false" id="tab_tmpr" style="" label="임시저장목록"></w2:tabs>
+      	<w2:tabs disabled="false" id="tab_elctn" style="" label="전자서명목록"></w2:tabs>
+      	<w2:tabs disabled="false" style="" id="tab_elctnOfcck" label="전자서명목록"></w2:tabs>
+      	<w2:tabs disabled="false" id="tab_sbmsn" style="" label="제출대기목록"></w2:tabs>
+      	<w2:tabs disabled="false" id="tab_giv" style="" label="지급명령일괄대기"></w2:tabs>
+      	<w2:tabs disabled="false" style="" id="tab_papr" label="나홀로소송문서목록"></w2:tabs>
+      	<w2:content alwaysDraw="false" class="con " id="tabContent_tmpr" style="" title="임시저장목록">
+      		<w2:wframe class="tab_con PSP231F01" id="wfm_tmpr" src="/psp/ui/psp200/PSP231F01.xml" style=""></w2:wframe>
+      	</w2:content>
+      	<w2:content alwaysDraw="false" class="con " id="tabContent_elctn" style="" title="전자서명목록">
+      		<w2:wframe class="tab_con PSP232F01" id="wfm_elctn" src="/psp/ui/psp200/PSP232F01.xml" style=""></w2:wframe>
+      	</w2:content>
+      	<w2:content alwaysDraw="false" style="" id="tabContent_elctnOfcck" class="con" title="전자서명목록">
+      		<w2:wframe class="tab_con PSP232F02" id="wfm_elctnOfcck" src="/psp/ui/psp200/PSP232F02.xml" style=""></w2:wframe>
+      	</w2:content>
+      	<w2:content alwaysDraw="false" class="con " id="tabContent_sbmsn" style="" title="제출대기목록">
+      		<w2:wframe class="tab_con PSP233F01" id="wfm_sbmsn" src="/psp/ui/psp200/PSP233F01.xml" style=""></w2:wframe>
+      	</w2:content>
+      	<w2:content alwaysDraw="false" class="con " id="tabContent_giv" style="" title="지급명령일괄대기목록">
+      		<w2:wframe class="tab_con PSP236F01" id="wfm_giv" src="/psp/ui/psp200/PSP236F01.xml" style=""></w2:wframe>
+      	</w2:content>
+      	<w2:content alwaysDraw="false" style="" id="tabContent_papr" title="나홀로소송문서목록" class="con">
+      		<w2:wframe class="tab_con PSP237F01" id="wfm_papr" src="/psp/ui/psp200/PSP237F01.xml" style=""></w2:wframe>
+      	</w2:content>
+      </w2:tabControl>
+     </xf:group>
+    </xf:group>
+   </body>
+</html>

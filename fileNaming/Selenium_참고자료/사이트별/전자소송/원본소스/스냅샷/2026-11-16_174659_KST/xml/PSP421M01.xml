@@ -1,0 +1,1946 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+PSP421M01(나의전자소송_열람/발급_제증명발급내역) 화면 XML
+
+============ ============ ==========================
+ Date         Author       Description
+============ ============ ==========================
+2023.04.19.   임병열       [NELS]최초 생성
+2025.10.30.   황은관       [25A-PSP-0080] 발급가능 프린터 추가에 따른 마크애니 업데이트(2.5.0.18)
+2026.03.12.   이정의       [26A-PSP-0043] 제증명발급내역 모바일환경 호출 시 PC모듈 예외처리 개선
+2026.06.22.          [PDRB]2025년 사법업무전산화시스템 고도화 사업(개인정보보호조치 등)
+2026.09.10.   김다솔       [26A-PSP-0112]발급가능 프린터 추가에 따른 마크애니 업데이트(2.5.0.19)
+============ ============ ==========================
+-->
+<html xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:ev="http://www.w3.org/2001/xml-events"
+    xmlns:w2="http://www.inswave.com/websquare" xmlns:xf="http://www.w3.org/2002/xforms">
+   <head meta_screenName="나의전자소송_열람/발급_제증명발급내역">
+    	<w2:type>DEFAULT</w2:type>
+        <w2:buildDate/>
+        <xf:model>
+        	<xf:instance>
+        		<data xmlns="" />
+        	</xf:instance>
+        	<w2:dataCollection baseNode="map">
+        		<w2:dataList baseNode="list" id="dlt_csDvsCd" repeatNode="map" saveRemovedData="true" style="">
+        			<w2:columnInfo>
+        				<w2:column id="label" name="label" dataType="text"></w2:column>
+        				<w2:column id="value" name="value" dataType="text"></w2:column>
+        			</w2:columnInfo>
+        		</w2:dataList>
+        		<w2:dataList baseNode="list" id="cortList" repeatNode="map" saveRemovedData="true" style="">
+        			<w2:columnInfo>
+        				<w2:column dataType="text" id="cortCd" name="코드"></w2:column>
+        				<w2:column dataType="text" id="cortFullNm" name="이름"></w2:column>
+        			</w2:columnInfo>
+        		</w2:dataList>
+        		<w2:dataList baseNode="list" id="dlt_lwstTyp" repeatNode="map" saveRemovedData="true" style="">
+        			<w2:columnInfo>
+        				<w2:column dataType="text" id="label" name="이름"></w2:column>
+        				<w2:column dataType="text" id="value" name="값"></w2:column>
+        			</w2:columnInfo>
+        		</w2:dataList>
+        		<w2:dataList baseNode="list" id="dlt_cortCd" repeatNode="map" saveRemovedData="true" style="">
+        			<w2:columnInfo>
+        				<w2:column dataType="text" id="label" name="이름"></w2:column>
+        				<w2:column dataType="text" id="value" name="값"></w2:column>
+        			</w2:columnInfo>
+        		</w2:dataList>
+        		<w2:dataList baseNode="list" id="dlt_lwstDtlTypCd" repeatNode="map" saveRemovedData="true" style="">
+        			<w2:columnInfo>
+        				<w2:column dataType="text" id="label" name="이름"></w2:column>
+        				<w2:column dataType="text" id="value" name="값"></w2:column>
+        			</w2:columnInfo>
+        		</w2:dataList>
+        		<w2:dataMap baseNode="map" id="dma_update" style="">
+        			<w2:keyInfo>
+        				<w2:key dataType="text" id="docIssuNo" name="문서작성번호"></w2:key>
+        				<w2:key dataType="text" id="preIssuThrdptElpUserId" name="사용자ID"></w2:key>
+        			</w2:keyInfo>
+        		</w2:dataMap>
+        		<w2:dataMap baseNode="map" id="dma_downloadOtpt" style="">
+        			<w2:keyInfo>
+        				<w2:key dataType="text" id="cortCd" name="name1"></w2:key>
+        				<w2:key dataType="text" id="ecdocId" name="name2"></w2:key>
+        				<w2:key dataType="text" id="ecdocDtlSeq" name="name3"></w2:key>
+        				<w2:key dataType="text" id="userId" name="name4"></w2:key>
+        				<w2:key dataType="text" id="ecdocFileCnt" name="name5"></w2:key>
+        				<w2:key dataType="text" id="systmCd" name="name6"></w2:key>
+        				<w2:key dataType="text" id="wmYn" name="name7"></w2:key>
+        				<w2:key dataType="text" id="wmTyp" name="name8"></w2:key>
+        				<w2:key dataType="text" id="wmTxt" name="name9"></w2:key>
+        				<w2:key dataType="text" id="wmAlignment" name="name10"></w2:key>
+        				<w2:key dataType="text" id="wmShowWhenDisplayingYn" name="name11"></w2:key>
+        				<w2:key dataType="text" id="wmShowWhenPrintingYn" name="name12"></w2:key>
+        				<w2:key dataType="text" id="qrYn" name="name13"></w2:key>
+        				<w2:key dataType="text" id="qrParam" name="name14"></w2:key>
+        				<w2:key dataType="text" id="docIssuNo" name="name15"></w2:key>
+        				<w2:key dataType="text" id="fileNm" name="name16"></w2:key>
+        				<w2:key dataType="text" id="invrcdCrrctExstcYn" name="name17"></w2:key>
+        				<w2:key dataType="text" id="invrcdObjcExstcYn" name="name18"></w2:key>
+        				<w2:key dataType="text" id="ecdocCrtHstDvsCd" name="name19"></w2:key>
+        				<w2:key dataType="text" id="extnlUserYn" name="name20"></w2:key>
+        				<w2:key dataType="text" id="frstInptUserId" name="name21"></w2:key>
+        				<w2:key dataType="text" id="frstInptPgmId" name="name22"></w2:key>
+        				<w2:key dataType="text" id="lastChgUserId" name="name23"></w2:key>
+        				<w2:key dataType="text" id="lastChgPgmId" name="name24"></w2:key>
+        			</w2:keyInfo>
+        			<w2:data use="true">
+        				<cortCd><![CDATA[000210]]></cortCd>
+        				<ecdocId><![CDATA[6231B716AC1928B33846DA7278B7F920]]></ecdocId>
+        				<ecdocDtlSeq><![CDATA[1]]></ecdocDtlSeq>
+        				<userId><![CDATA[adm010]]></userId>
+        				<ecdocFileCnt><![CDATA[1]]></ecdocFileCnt>
+        				<systmCd><![CDATA[PSP]]></systmCd>
+        				<wmYn></wmYn>
+        				<wmTyp></wmTyp>
+        				<wmTxt></wmTxt>
+        				<wmAlignment></wmAlignment>
+        				<wmShowWhenDisplayingYn></wmShowWhenDisplayingYn>
+        				<wmShowWhenPrintingYn></wmShowWhenPrintingYn>
+        				<qrYn><![CDATA[Y]]></qrYn>
+        				<qrParam><![CDATA[1234]]></qrParam>
+        				<docIssuNo><![CDATA[2021-0000088300-94CF1]]></docIssuNo>
+        				<fileNm></fileNm>
+        				<invrcdCrrctExstcYn></invrcdCrrctExstcYn>
+        				<invrcdObjcExstcYn></invrcdObjcExstcYn>
+        				<ecdocCrtHstDvsCd></ecdocCrtHstDvsCd>
+        				<extnlUserYn></extnlUserYn>
+        				<frstInptUserId><![CDATA[adm010]]></frstInptUserId>
+        				<frstInptPgmId><![CDATA[SMKOTest]]></frstInptPgmId>
+        				<lastChgUserId><![CDATA[adm010]]></lastChgUserId>
+        				<lastChgPgmId><![CDATA[SMKOTest]]></lastChgPgmId>
+        			</w2:data>
+        		</w2:dataMap>
+        		<w2:dataList baseNode="list" id="dlt_downloadOtpt" repeatNode="map" saveRemovedData="true" style="">
+        			<w2:columnInfo>
+        				<w2:column dataType="text" id="ecdocFileSeq" name="name1"></w2:column>
+        				<w2:column dataType="text" id="edmsUsePurpDvsCd" name="name2"></w2:column>
+        				<w2:column dataType="text" id="jobKind" name="name3"></w2:column>
+        				<w2:column dataType="text" id="fileEdmsDocId" name="name4"></w2:column>
+        			</w2:columnInfo>
+        			<w2:data use="true">
+        				<w2:row>
+        					<ecdocFileSeq><![CDATA[1]]></ecdocFileSeq>
+        					<edmsUsePurpDvsCd><![CDATA[CS]]></edmsUsePurpDvsCd>
+        					<jobKind><![CDATA[LBA]]></jobKind>
+        					<fileEdmsDocId><![CDATA[1W1KU34PVFOL3DR5WDGU]]></fileEdmsDocId>
+        				</w2:row>
+        			</w2:data>
+        		</w2:dataList>
+        		<w2:dataMap baseNode="map" id="dma_search" style="">
+        			<w2:keyInfo>
+        				<w2:key dataType="text" id="lwstTyp" name="소송유형"></w2:key>
+        				<w2:key dataType="text" id="lwsDtlTyp" name="소송유형상세"></w2:key>
+        				<w2:key dataType="text" id="cortCd" name="법원"></w2:key>
+        				<w2:key dataType="text" id="radVal" name="라디오버튼선택값"></w2:key>
+        				<w2:key dataType="text" id="csNo" name="사건번호"></w2:key>
+        				<w2:key dataType="text" id="csYear" name="사건년도"></w2:key>
+        				<w2:key dataType="text" id="csDvs" name="사건구분"></w2:key>
+        				<w2:key dataType="text" id="csSmryNo" name="사건약식번호"></w2:key>
+        				<w2:key dataType="text" id="fromDate" name="시작일자"></w2:key>
+        				<w2:key dataType="text" id="toDate" name="종료일자"></w2:key>
+        				<w2:key dataType="number" id="pageNo" name="페이지번호(디폴트1)"></w2:key>
+        				<w2:key dataType="number" id="pageSize" name="페이지당표시행수(디폴트10)"></w2:key>
+        				<w2:key dataType="number" id="bfPageNo" name="이전페이지번호"></w2:key>
+        				<w2:key dataType="number" id="totalCnt" name="총건수"></w2:key>
+        				<w2:key dataType="text" id="systmCd" name="시스템코드"></w2:key>
+        			</w2:keyInfo>
+        		</w2:dataMap>
+        		<w2:dataList id="resultLst" saveRemovedData="true" style="">
+        			<w2:columnInfo>
+        				<w2:column dataType="text" id="cortCd" name="법원코드"></w2:column>
+        				<w2:column dataType="text" id="cortNm" name="법원"></w2:column>
+        				<w2:column dataType="text" id="csNo" name="사건번호코드"></w2:column>
+        				<w2:column dataType="text" id="csNoNm" name="사건번호"></w2:column>
+        				<w2:column dataType="text" id="crtfcsAplyDocNm" name="발급문서"></w2:column>
+        				<w2:column dataType="date" id="aplyYmd" name="신청일자"></w2:column>
+        				<w2:column dataType="date" id="prtDate" name="발급일자"></w2:column>
+        				<w2:column dataType="text" id="issuPaperBtn" name="종이출력"></w2:column>
+        				<w2:column dataType="text" id="encryptParam" name="뷰어호출"></w2:column>
+        				<w2:column dataType="text" id="encSaFindParam" name="사건검색용"></w2:column>
+        				<w2:column dataType="text" id="sinCnt" name="제증명신청건수"></w2:column>
+        				<w2:column dataType="text" id="prtCnt" name="출력수"></w2:column>
+        				<w2:column dataType="text" id="possCnt" name="신청-출력수(발급가능수)"></w2:column>
+        				<w2:column dataType="text" id="crtfcsAplyStatVal" name="제증명신청상태값"></w2:column>
+        				<w2:column dataType="text" id="crtfcsAplyIssuStatCdNm" name="제증명신청상태이름"></w2:column>
+        				<w2:column dataType="text" id="ofdocDvsCd" name="문건구분코드"></w2:column>
+        				<w2:column dataType="text" id="crtfcsAplySeq" name="제증명신청순번"></w2:column>
+        				<w2:column dataType="text" id="ncdocRolCd" name="문서건명부코드"></w2:column>
+        				<w2:column dataType="text" id="ofdocSeq" name="문건순서"></w2:column>
+        				<w2:column dataType="text" id="ofdocRcptYr" name="문건접수년도"></w2:column>
+        				<w2:column dataType="text" id="crtfcsAplyBndlNo" name="묶음번호"></w2:column>
+        				<w2:column dataType="text" id="elpEcdocNo" name="소송포털전자문서번호"></w2:column>
+        				<w2:column dataType="text" id="systmCd" name="시스템코드"></w2:column>
+        				<w2:column dataType="text" id="custBtn" name="사용자지정"></w2:column>
+        				<w2:column dataType="text" id="issuElecBtn" name="전자출력"></w2:column>
+        				<w2:column dataType="text" id="docIssuNo" name="문서작성번호(제증명문서발급번호 대처)"></w2:column>
+        				<w2:column dataType="text" id="crtfcsPreIssuUseDvsCd" name="전자,종이(1 : 제증명사전발급/2 : 제증명사전발급사용/null : 종이출력)"></w2:column>
+        				<w2:column dataType="text" id="preIssuThrdptElpUserId" name="제3자지정체크값"></w2:column>
+        				<w2:column dataType="text" id="inetCrtfcsAplyIssuSeq" name="인터넷제증명신청발급순번"></w2:column>
+        				<w2:column dataType="text" id="ofdocEcdocId" name="문건전자문서ID"></w2:column>
+        				<w2:column dataType="text" id="crtfcsIssuCortCd" name="제증명발급법원코드"></w2:column>
+        				<w2:column dataType="text" id="crtfcsCrtrcOtptSeq" name="제증명재판서출력순번"></w2:column>
+        				<w2:column dataType="text" id="userNm" name="제3자 이름"></w2:column>
+        				<w2:column dataType="text" id="lwstCstElctnPaySeq" name="소송비용전자납부순번"></w2:column>
+        				<w2:column dataType="date" id="crtfcsOtptDt2" name="최종 프린트 일시"></w2:column>
+        				<w2:column dataType="text" id="psblCnt2" name="최종출력건수"></w2:column>
+        				<w2:column dataType="text" id="crtfcsRotptStatCd" name="재출력상태"></w2:column>
+        				<w2:column dataType="text" id="crtfcsRotptStatCdNm" name="재출력상태이름"></w2:column>
+        				<w2:column id="crtfcsIssuEcdocId" name="제증명발급전자문서ID" dataType="text"></w2:column>
+        			</w2:columnInfo>
+        			<w2:data xmlns=""></w2:data>
+        		</w2:dataList>
+        	</w2:dataCollection>
+        	<w2:workflowCollection></w2:workflowCollection>
+        	<xf:submission id="sbm_search" ref="data:json,dma_search"
+        		target='data:json,[{"id":"resultLst","key":"data.resultLst"},{"id":"dma_search","key":"data.dma_search"}]'
+        		action="/psp/psp421/selectCrtfcsIssuLstPsp.on" method="post" mediatype="application/json" encoding="UTF-8" instance="" replace=""
+        		errorHandler="" customHandler="" mode="synchronous" processMsg="조회중입니다." ev:submit="" ev:submitdone="scwin.sbm_search_submitdone"
+        		ev:submiterror="" abortTrigger="">
+        	</xf:submission>
+        	<xf:submission abortTrigger="" action="/psp/psp421/updateThrdptUser.on" customHandler="" encoding="UTF-8" errorHandler=""
+        		ev:submit="scwin.sbm_updateThrdptUser_submit" ev:submitdone="" ev:submiterror="" id="sbm_updateThrdptUser" instance=""
+        		mediatype="application/json" method="post" mode="asynchronous" processMsg="" ref="data:json,dma_update" replace="" target=""
+        		style="">
+        	</xf:submission>
+        </xf:model>
+        <script src="/psp/cm/papyrus/papyrusAgent.js" type="text/javascript"/>
+        <script type="text/javascript" charset="utf-8" src="/psp/cm/markany/js/MaXHRControl.js"></script>
+        <script type="text/javascript" charset="utf-8" src="/psp/cm/markany/js/Majquery-3.7.1.min.js"></script>
+        <script type="text/javascript" lazy="false"><![CDATA[/**
+* PSP421M01.xml(제증명발급내역)
+*
+* ============= ============ ==========================
+*  Date          Author       Description
+* ============= ============ ==========================
+*  2023.04.11.   임병열       [NELS] 최초 생성
+*  2025.10.30.                [25A-PSP-0080] 발급가능 프린터 추가에 따른 마크애니 업데이트(2.5.0.18)
+*  2026.03.12.                [26A-PSP-0043] 제증명발급내역 모바일환경 호출 시 PC모듈 예외처리 개선
+* ============= ============ ==========================
+*/
+
+/**  ============= 화면 변수/전역변수 ==================== **/
+scwin.balgGbn = "";
+scwin.currRow = 0;
+scwin.docNo = "";
+scwin.scrParams = "";
+scwin.sDocNo = "";
+scwin.sDocNoOrg = "";
+scwin.smaInfo = null; //세션메뉴권한 정보
+scwin.callBackData = null;
+//마크애니 설치 flag, 최신버전 미확인일때만 false로 변경됨
+var isMarkAnyChkFlg = true;
+/**
+* 화면 pageload 이벤트
+*
+* ============= ============ ==========================
+*  Date          Author       Description
+* ============= ============ ==========================
+*  2023.04.11.          [NELS]최초 생성
+*  2025.10.30.          [25A-PSP-0080] 발급가능 프린터 추가에 따른 마크애니 업데이트(2.5.0.18)
+*  2026.09.10.          [26A-PSP-0112]발급가능 프린터 추가에 따른 마크애니 업데이트(2.5.0.19)
+* ============= ============ ==========================
+*/
+scwin.onpageload = function() {
+
+    _debug("[PSP421M01#onpageload] 로드됨. frame ID : " + $p.getFrameId() + " ");
+    scwin.scrParams = psp.getPageInit($p);
+    scscrno.setScPgmId(scwin.scrParams.viewid);
+    //console.log(scwin.scrParams);
+
+    // 소송유형 세팅
+    pspscrn.selLwstTypCdLst(dlt_lwstTyp, true);
+
+    // 소송유형 상세 세팅
+    pspscrn.selLwstDtlTypCdLst(dlt_lwstDtlTypCd, "ALL");
+
+    // 법원 세팅
+    pspscrn.selMyCortCdLst(dlt_cortCd, "ALL", "", "123", true);
+
+    // 사건연도 세팅
+    scwin.bindCsYear();
+
+    // 사건구분코드 세팅
+    //scwin.setCsDvsCd();
+    pspscrn.selCsDvsCdLst(dlt_csDvsCd, "ALL", "ALL.ALL", "ALL", "PSP421M01", "123");
+
+    // 날짜 세팅
+    scwin.setDate();
+
+    if (scwin.scrParams.cortCd) {
+        // 이전 화면에서 올때 조회
+        scwin.prevSearch();
+    }
+
+    // 나의 사건현황에서 클릭시 자동 조회
+    if (!scutilo.isEmpty(scwin.scrParams.referer) && "quick" == scwin.scrParams.referer) {
+        // 조회
+        scwin.btn_search_onclick(1);
+    }
+
+    // 소송유형 포커스
+    //sbx_lwstTyp.focus();
+
+    // 마크애니 설치 확인
+    //발급테스트, 종이출력 선택 시에만 설치여부 확인하도록 변경
+    //scwin.doMarkAnyCheckRun();
+};
+
+/**
+* 메뉴 접근권한 체크
+*
+* ============= ============ ==========================
+*  Date          Author       Description
+* ============= ============ ==========================
+*  2023.08.04.   임병열       [NELS]최초 생성
+* ============= ============ ==========================
+*/
+scwin.dmfn_authed = function(objSmaInfo) { 
+    scwin.smaInfo = objSmaInfo; //메뉴권한 체크후 호출되는 콜백함수에 기본정보 포함됨 
+} 
+
+/**
+* 사건 연도 세팅
+*
+* ============= ============ ==========================
+*  Date          Author       Description
+* ============= ============ ==========================
+*  2023.04.11.  임병열         [NELS]최초 생성
+* ============= ============ ==========================
+*/
+scwin.bindCsYear = function() {
+
+	var date = new Date();
+    var nowYear = date.getFullYear();
+    var startYear = 1998;
+    var yearCnt = nowYear - startYear;
+
+    for (var i = 0; i <= yearCnt; i++) {
+        sbx_csYear.addItem(nowYear-i, nowYear-i);
+    }
+
+    sbx_csYear.setValue(sbx_csYear.setSelectedIndex(0));
+};
+
+/**
+* 초기 날짜 세팅
+*
+* ============= ============ ==========================
+*  Date          Author       Description
+* ============= ============ ==========================
+*  2023.04.11.  임병열         [초기 날짜]최초 생성
+* ============= ============ ==========================
+*/
+scwin.setDate = function() {
+
+    cal_from.setValue(pspdate.getInsDay(WebSquare.date.getFormattedDate(new Date(), "yyyyMMdd"), "mon"));
+    cal_to.setValue(WebSquare.date.getFormattedDate(new Date(), "yyyyMMdd"));
+};
+
+/**
+* 사건 구분 코드 세팅
+*
+* ============= ============ ==========================
+*  Date          Author       Description
+* ============= ============ ==========================
+*  2023.04.11.  임병열         [사건 구분 코드]최초 생성
+* ============= ============ ==========================
+*/
+scwin.setCsDvsCd = function() {
+    var params = {"dma_param" : { "uprElpPrptId"  : 'CS_DVS' }};
+    pspscrn.initCommCd(params, 'acp_csDvs', 'dlt_csDvsCd');
+};
+
+/**
+* 소송 유형 변경
+*
+* ============= ============ ==========================
+*  Date          Author       Description
+* ============= ============ ==========================
+*  2023.04.11.  임병열         [NELS]최초 생성
+* ============= ============ ==========================
+*/
+scwin.sbx_lwstTyp_onchange = function(info) {
+
+    // 상세 유형 조회 및 세팅
+    scwin.selDtlTyp(info.newValue);
+    if (psp.C.SO_KIND_PHG == info.newValue) {
+        // 형사공판/약식만 대상
+        dlt_lwstDtlTypCd.setJSON(dlt_lwstDtlTypCd.getRangeJSON(0, 2));
+    } else if (psp.C.SO_KIND_PHB == info.newValue) {
+        // 소년보호만 대상
+        dlt_lwstDtlTypCd.setJSON(dlt_lwstDtlTypCd.getRangeJSON(1, 1));
+    }
+
+    // 사건구분코드 세팅
+    pspscrn.selCsDvsCdLst(dlt_csDvsCd, sbx_lwstTyp.getValue(), sbx_dtlTyp.getValue(),
+                           sbx_cortList.getValue(), "PSP421M01", "123");
+    if (psp.C.SO_KIND_PHG == info.newValue) {
+        dlt_csDvsCd.removeRow(dlt_csDvsCd.getMatchedIndex("value", psp.C.SAGBN_YJ));    //영장
+        dlt_csDvsCd.removeRow(dlt_csDvsCd.getMatchedIndex("value", psp.C.SAGBN_JO));    //조
+    } 
+
+    if ( cbx_sort.getValue() == "1" ) {
+        dlt_csDvsCd.sort('label', 0);
+        acp_csDvs.setSelectedIndex(0);
+    }
+};
+
+/**
+* 소송 상세 유형 세팅
+*
+* ============= ============ ==========================
+*  Date          Author       Description
+* ============= ============ ==========================
+*  2023.04.11.  임병열         [NELS]최초 생성
+* ============= ============ ==========================
+*/
+scwin.selDtlTyp = function(jdcpcOfcwkTaskTypCd) {
+
+    if ("ALL" == jdcpcOfcwkTaskTypCd) {
+
+        pspscrn.selLwstDtlTypCdLst(dlt_lwstDtlTypCd, "ALL");
+        pspscrn.selMyCortCdLst(dlt_cortCd, "ALL", "", "123", true);
+    } else {
+
+        // 시스템코드에 따른 송송상세 유형을 조회한다.
+        pspscrn.selLwstDtlTypCdLst(dlt_lwstDtlTypCd, jdcpcOfcwkTaskTypCd);
+
+        var sim = "123";
+
+        // 민사(지급명령)
+        if (psp.C.SO_KIND_PDC == jdcpcOfcwkTaskTypCd) {
+            sim = "1";
+        }
+
+        // 시스템코드에 따른 법원을 조회한다.
+        pspscrn.selMyCortCdLst(dlt_cortCd, jdcpcOfcwkTaskTypCd, "", sim, true);
+    }
+};
+
+/**
+* 접수일자 세팅 - 오늘
+*
+* ============= ============ ==========================
+*  Date          Author       Description
+* ============= ============ ==========================
+*  2023.04.11.  임병열         [NELS]최초 생성
+* ============= ============ ==========================
+*/
+scwin.btn_today_onclick = function(e) {
+
+    cal_from.setValue(WebSquare.date.getFormattedDate(new Date(), "yyyyMMdd"));
+    cal_to.setValue(WebSquare.date.getFormattedDate(new Date(), "yyyyMMdd"));
+};
+
+/**
+* 접수일자 세팅 - 3일
+*
+* ============= ============ ==========================
+*  Date          Author       Description
+* ============= ============ ==========================
+*  2023.04.11.  임병열         [NELS]최초 생성
+* ============= ============ ==========================
+*/
+scwin.btn_thday_onclick = function(e) {
+
+    cal_from.setValue(pspdate.getInsDay(WebSquare.date.getFormattedDate(new Date(), "yyyyMMdd"), "th"));
+    cal_to.setValue(WebSquare.date.getFormattedDate(new Date(), "yyyyMMdd"));
+};
+
+/**
+* 접수일자 세팅 - 1주일
+*
+* ============= ============ ==========================
+*  Date          Author       Description
+* ============= ============ ==========================
+*  2023.04.11.  임병열         [NELS]최초 생성
+* ============= ============ ==========================
+*/
+scwin.btn_week_onclick = function(e) {
+
+    cal_from.setValue(pspdate.getInsDay(WebSquare.date.getFormattedDate(new Date(), "yyyyMMdd"), "we"));
+    cal_to.setValue(WebSquare.date.getFormattedDate(new Date(), "yyyyMMdd"));
+};
+
+/**
+* 접수일자 세팅 - 1개월
+*
+* ============= ============ ==========================
+*  Date          Author       Description
+* ============= ============ ==========================
+*  2023.04.11.  임병열         [NELS]최초 생성
+* ============= ============ ==========================
+*/
+scwin.btn_month_onclick = function(e) {
+
+    cal_from.setValue(pspdate.getInsDay(WebSquare.date.getFormattedDate(new Date(), "yyyyMMdd"), "mon"));
+    cal_to.setValue(WebSquare.date.getFormattedDate(new Date(), "yyyyMMdd"));
+};
+
+/**
+* 사건번호 변환
+*
+* ============= ============ ==========================
+*  Date          Author       Description
+* ============= ============ ==========================
+*  2023.04.11.  임병열         [NELS]최초 생성
+* ============= ============ ==========================
+*/
+scwin.setCsNoConv = function(year, csDvs, csNo) {
+
+    var csSrno = scwin.getCsSrnoConv(csNo);
+
+    if (year == undefined || year == "" || year == null) {
+        return "";
+    } else if (csDvs == undefined || csDvs == "" || csDvs == null) {
+        return "";
+    } else if (csSrno == "") {
+        return "";
+    } else {
+        return year + csDvs + csSrno;
+    }
+};
+
+/**
+* 사건 일련번호 변환
+*
+* ============= ============ ==========================
+*  Date          Author       Description
+* ============= ============ ==========================
+*  2023.04.11.  임병열       [NELS]최초 생성
+* ============= ============ ==========================
+*/
+scwin.getCsSrnoConv = function(csNo) {
+
+    if (csNo.length < 7) {
+        for (var i = csNo.length; i < 7; i++)
+            csNo = "0"+csNo;
+    }
+
+    return csNo;
+};
+
+/**
+* 라디오버튼(접수일자/사건번호) 클릭
+*
+* ============= ============ ==========================
+*  Date          Author       Description
+* ============= ============ ==========================
+*  2023.04.11.  임병열       [NELS]최초 생성
+* ============= ============ ==========================
+*/
+scwin.radio2_onradioclick = function(index, value) {
+
+    if (index == '0') {
+        $('.form_value1').css("display","inline-block");
+        $('.form_value2').css("display","none");
+    } else  {
+        $('.form_value1').css("display","none");
+        $('.form_value2').css("display","inline-block");
+    }
+};
+
+/**
+* 제증명발급 내역 조회 처리
+*
+* ============= ============ ==========================
+*  Date          Author       Description
+* ============= ============ ==========================
+*  2023.04.11.  임병열         [NELS]최초 생성
+* ============= ============ ==========================
+*/
+scwin.btn_search_onclick = function(pageNo) {
+
+    if (scutilo.isEmpty(pageNo) || typeof(pageNo) == 'object') {
+        pageNo = 1;
+    }
+
+    if (scwin.validation()) {
+
+        //사건번호
+        if ("saGun" == rad_choice.getValue()) {
+            dma_search.set("csNo", scwin.setCsNoConv(sbx_csYear.getValue(), acp_csDvs.getValue(), ibx_csNo.getValue()));
+        }
+
+        // 시작일
+        dma_search.set("fromDate", cal_from.getValue());
+        // 종료일
+        dma_search.set("toDate", cal_to.getValue());
+
+        dma_search.set("pageNo", pageNo); // pageNo(페이지번호)
+        dma_search.set("pageSize", sbx_viewCnt.getValue()); // pageSize(페이지당 표기 행수)
+
+        com.executeSubmission(sbm_search);
+    }
+};
+
+/**
+* 이전화면에서 왔을때 조회 처리
+*
+* ============= ============ ==========================
+*  Date          Author       Description
+* ============= ============ ==========================
+*  2023.04.25.  임병열         [NELS]최초 생성
+* ============= ============ ==========================
+*/
+scwin.prevSearch = function() {
+
+    // 이전 검색조건 세팅
+    dma_search.set("lwstTyp", scwin.scrParams.cLwstTyp);
+    dma_search.set("lwsDtlTyp", scwin.scrParams.cLwsDtlTyp);
+    dma_search.set("cortCd", scwin.scrParams.cCortCd);
+    dma_search.set("radVal", scwin.scrParams.cRad);
+
+    if ("saGun" == scwin.scrParams.cRad) {
+        scwin.radio2_onradioclick(1, scwin.scrParams.cRad);
+    }
+
+    cal_from.setValue(scwin.scrParams.cFromDate);
+    cal_to.setValue(scwin.scrParams.cToDate);
+
+    dma_search.set("fromDate", scwin.scrParams.cFromDate);
+    dma_search.set("toDate", scwin.scrParams.cToDate);
+    dma_search.set("csYear", scwin.scrParams.cYear);
+    dma_search.set("csDvs", scwin.scrParams.cCsDvs);
+
+    sbx_csYear.setValue(scwin.scrParams.cYear);
+    acp_csDvs.setValue(scwin.scrParams.cCsDvs);
+    ibx_csNo.setValue(scwin.scrParams.cCsNo);
+
+    if ("saGun" == scwin.scrParams.cRad) {
+        dma_search.set("csNo", scwin.setCsNoConv(sbx_csYear.getValue(), acp_csDvs.getValue(), ibx_csNo.getValue()));
+    }
+
+    dma_search.set("pageNo", scwin.scrParams.cPageNo);
+    dma_search.set("pageSize", scwin.scrParams.cRowCnt);
+
+    // 조회
+    com.executeSubmission(sbm_search);
+
+    // 페이징 처리
+    if (1 != scwin.scrParams.cPageNo) {
+
+        var param = {
+            oldSelectedIndex : 1,
+            newSelectedIndex : scwin.scrParams.cPageNo
+        };
+
+        // 페이징 클릭
+        scwin.pgl_dlvr_onviewchange(param);
+    }
+
+};
+
+/**
+* 조회조건 Validation 처리
+*
+* ============= ============ ==========================
+*  Date          Author       Description
+* ============= ============ ==========================
+*  2023.04.11.  임병열        [NELS]최초 생성
+* ============= ============ ==========================
+*/
+scwin.validation = function() {
+
+    // 법원 선택 체크
+    // 형사소송 : 테스트법원(000999) 제거
+    if (sbx_cortList.getValue() == undefined) {
+        scutilo.showMsg(scglblo.MSG.WARN, pspmsg.PSP.W_0454, function() {sbx_cortList.focus();});
+        return false;
+    }
+
+    if (rad_choice.getValue() == "sinDay") {
+        // 접수일자 시작일 check
+        if (cal_from.getValue() == undefined || cal_from.getValue() == "" || cal_from.getValue() == null) {
+            scutilo.showMsg(scglblo.MSG.WARN, scutilo.getMsg(pspmsg.PSP.W_0599, '접수일자'), function() {cal_from.focus();});
+            return false;
+        }
+
+        // 접수일자 종료일 check
+        if (cal_to.getValue() == undefined || cal_to.getValue() == "" || cal_to.getValue() == null) {
+            scutilo.showMsg(scglblo.MSG.WARN, scutilo.getMsg(pspmsg.PSP.W_1012, '접수일자'), function() {cal_to.focus();});
+            return false;
+        }
+
+        // 접수일자 기간선택 체크
+        if (cal_from.getValue() > cal_to.getValue()) {
+            scutilo.showMsg(scglblo.MSG.WARN, pspmsg.PSP.W_0020, function() {cal_from.focus();});
+            return false;
+        }
+
+        // 31일 조회기간 초과 체크
+         if (!pspdate.cfChkMaxDay(cal_from.getValue(), cal_to.getValue(), psp.C.MAX_DAY_COUNT)) {
+             scutilo.showMsg(scglblo.MSG.WARN, pspmsg.PSP.W_0053, function() {});
+             return false;
+         }
+    } else {
+
+        // 사건번호 필수 check
+        if (ibx_csNo.getValue() == undefined || ibx_csNo.getValue() == "" || ibx_csNo.getValue() == null) {
+            scutilo.showMsg(scglblo.MSG.WARN, pspmsg.PSP.W_0671, function() {ibx_csNo.focus();});
+            return false;
+        }
+
+        // 사건번호 숫자 check
+        if (!scutilo.isNumber(ibx_csNo.getValue())) {
+            scutilo.showMsg(scglblo.MSG.WARN, pspmsg.PSP.W_0628, function() {ibx_csNo.focus();});
+            return false;
+        }
+    }
+
+    return true;
+};
+
+/**
+* 가나다순 정렬 처리
+*
+* ============= ============ ==========================
+*  Date          Author       Description
+* ============= ============ ==========================
+*  2022.04.11.  임병열        [NELS]최초 생성
+* ============= ============ ==========================
+*/
+scwin.cbx_sort_onchange = function(info) {
+    if ( cbx_sort.getValue() == "1" ) {
+        dlt_csDvsCd.sort('label', 0);
+        acp_csDvs.setSelectedIndex(0);
+    } else {
+        dlt_csDvsCd.clearSort();
+    }
+};
+
+/**
+* 그리드 조회 갯수(10,20,30..) 선택
+*
+* ============= ============ ==========================
+*  Date          Author       Description
+* ============= ============ ==========================
+*  2023.04.11.  임병열       [NELS]최초 생성
+* ============= ============ ==========================
+*/
+scwin.sbx_viewCnt_onviewchange = function(info) {
+    pspscrn.PAGE_INQ_CNT_YN  = true;
+    scwin.btn_search_onclick(1);
+};
+
+/**
+* 그리드 페이징 번호 선택
+*
+* ============= ============ ==========================
+*  Date          Author       Description
+* ============= ============ ==========================
+*  2023.04.11.  임병열       [NELS]최초 생성
+* ============= ============ ==========================
+*/
+scwin.pgl_dlvr_onviewchange = function(info) {
+    dma_search.set("bfPageNo", info.oldSelectedIndex);
+    // dma_search.set("pageNo", info.newSelectedIndex);
+    // com.executeSubmission(sbm_search);
+    scwin.btn_search_onclick(info.newSelectedIndex);
+};
+
+/**
+* 제증명발급 내역 조회 후 처리
+*
+* ============= ============ ==========================
+*  Date          Author       Description
+* ============= ============ ==========================
+*  2023.04.11.  임병열       [NELS]최초 생성
+* ============= ============ ==========================
+*/
+scwin.sbm_search_submitdone = function(e) {
+
+    // 그리드 버튼처리
+    var infoBtn = {
+        inputType : "button"
+    };
+
+    // 그리드 텍스트처리
+    var infoText = {
+        inputType: "text"
+    };
+
+    // 그리드 텍스트처리
+    var infoLink = {
+        inputType: "link",
+        options : {
+                    title : "새창열기",
+                },
+    };
+
+    if(0 == resultLst.getRowCount()){
+        scutilo.showMsg(scglblo.MSG.WARN, scutilo.getMsg(scmsgo.COMMON.W_0001));
+    }
+
+    for (var i = 0; i < resultLst.getRowCount(); i++) {
+
+        // 재발급요청 상태 이름
+        var crtfcsRotptStatCdNm = resultLst.getCellData(i, "crtfcsRotptStatCdNm");
+
+        // 신청상태
+        var crtfcsAplyStatVal = resultLst.getCellData(i, "crtfcsAplyStatVal");
+
+        //  발급문서
+        var ofdocDvsDtlNm = resultLst.getCellData(i, "crtfcsAplyDocNm");
+
+        // 신청상태가 접수이면 발급, 출력 일때 / 재출력요청 상태가 출력 가능 문서 링크 처리
+        if ("01" == crtfcsAplyStatVal || "04" == crtfcsAplyStatVal) {
+            grid_crtfcsIssu.setCellInputType(i, "crtfcsAplyDocNm", infoLink);
+            resultLst.setCellData(i, "crtfcsAplyDocNm", ofdocDvsDtlNm);
+        } else {
+            grid_crtfcsIssu.setCellInputType(i, "crtfcsAplyDocNm", infoText);
+            grid_crtfcsIssu.setCellReadOnly(i, "crtfcsAplyDocNm", true);
+            resultLst.setCellData(i, "crtfcsAplyDocNm", ofdocDvsDtlNm);
+        }
+
+        // 재출력 요청상태 값이 있으면 해당 값으로 처리
+        if ("" != crtfcsRotptStatCdNm) {
+            resultLst.setCellData(i, "crtfcsAplyIssuStatCdNm", crtfcsRotptStatCdNm)
+        }
+
+        var aplyYmd = new Date(resultLst.getCellData(i, "aplyYmd").substr(0, 4), resultLst.getCellData(i, "aplyYmd").substr(4, 2) - 1, resultLst.getCellData(i, "aplyYmd").substr(6, 2)); //신청일자
+        var stdDate = psp.prpt.getFilePropVal(psp.C.FPPKEY_OPEN_YMD_STR); //기준일자 값
+        var oldData = aplyYmd < new Date(stdDate) ? true : false;
+
+        // 재출력이 가능한 수동발급의 경우 발급가능 수 조정
+        if("03" == crtfcsAplyStatVal || "04" == crtfcsAplyStatVal){
+            if(0 > Number(resultLst.getCellData(i, "possCnt"))){
+                resultLst.setCellData(i, "possCnt", "0");
+            }
+        }
+
+        //기준일자 이전 데이터(as-is 와 동일)
+        if(oldData){
+            //정상
+            if ("01" == crtfcsAplyStatVal) {
+                if(resultLst.getCellData(i, "possCnt") <= 0){
+                    grid_crtfcsIssu.setCellInputType(i, "custBtn", infoText);
+                    grid_crtfcsIssu.setCellReadOnly(i, "custBtn", true);
+                    resultLst.setCellData(i, "custBtn", "발급완료");
+                } else {
+                    grid_crtfcsIssu.setCellInputType(i, "custBtn", infoBtn);
+                    resultLst.setCellData(i, "custBtn", "발급");
+                }
+            //삭제
+            } else if("02" == crtfcsAplyStatVal){
+                grid_crtfcsIssu.setCellInputType(i, "custBtn", infoText);
+                grid_crtfcsIssu.setCellReadOnly(i, "custBtn", true);
+                resultLst.setCellData(i, "custBtn", "발급불가");
+            //수동발급
+            } else {
+                grid_crtfcsIssu.setCellInputType(i, "custBtn", infoBtn);
+                resultLst.setCellData(i, "custBtn", "발급/조회");
+            }
+        //기준일자 이후 데이터(to-be)
+        } else{
+            grid_crtfcsIssu.setCellInputType(i, "custBtn", infoBtn);
+            resultLst.setCellData(i, "custBtn", "발급/조회");
+        }
+
+    }
+
+    // 페이징 정보 세팅
+    scutilo.setPagingInfo(dma_search, pgl_dlvr, grid_crtfcsIssu);
+    pgl_dlvr.setValue(dma_search.get("pageNo"));
+    lbl_total.setLabel("총 <b>"+ dma_search.get("totalCnt") +"</b>건");
+
+    pspscrn.pageInqCntYN("sbx_viewCnt");
+
+    // 소송유형 포커스
+    //sbx_lwstTyp.focus();
+};
+
+/**
+* 발급테스트 버튼 처리
+*
+* ============= ============ ==========================
+*  Date          Author       Description
+* ============= ============ ==========================
+*  2023.04.11.          [NELS]최초 생성
+*  2026.09.10.          [26A-PSP-0112]발급가능 프린터 추가에 따른 마크애니 업데이트(2.5.0.19)
+* ============= ============ ==========================
+*/
+scwin.btn_IssuTest_onclick = async function(e) {
+
+    if (psp.env.isMobileWeb() || psp.env.isMobileApp()) { // 모바일일 경우
+	    scutilo.showMsg(scglblo.MSG.WARN, pspmsg.PSP.W_1049, function() {}); // W_1049: "모바일 환경에서 제한된 기능입니다."
+	    return false;
+	}
+	if(!psp.env.isWindows()){ //윈도우OS가 아니면
+	    scutilo.showMsg(scglblo.MSG.WARN, pspmsg.PSP.W_1050, function() {}); // W_1050: "Windows에서만 지원하는 기능입니다."
+	    return false;
+	}
+    //마크애니 설치 확인
+    await scwin.doMarkAnyCheckRun();
+    
+    // 미설치면 이후 로직 중단
+    if(isMarkAnyChkFlg == false){
+        return false;
+    }
+
+    var param = {"2DBarcodeYN":"N"};
+    pdfPrint("test", param, "", "");
+};
+
+/**
+* 발급가능 프린터확인 버튼 처리
+*
+* ============= ============ ==========================
+*  Date          Author       Description
+* ============= ============ ==========================
+*  2023.04.11.  임병열       [NELS]최초 생성
+* ============= ============ ==========================
+*/
+scwin.btn_IssuPrint_onclick = function(e) {
+    var popParam = {};
+    psp.open_popup("PSP341P01", "발급가능 프린터목록", popParam, 800, 800);
+};
+
+/**
+* 제증명 발급내역 그리드 클릭 이벤트 처리
+*
+* ============= ============ ==========================
+*  Date          Author       Description
+* ============= ============ ==========================
+*  2023.04.12.  임병열         [NELS]최초 생성
+* ============= ============ ==========================
+*/
+scwin.grid_crtfcsIssu_oncellclick = function(row, col, colId) {
+
+    if ("csNoNm" == colId) {
+        //대법원 사건검색 팝업 호출
+        pspscrn.openCsSearch(resultLst.getCellData(row, "encSaFindParam"));
+    } else if ("crtfcsAplyDocNm" == colId) {
+
+        // 신청상태
+        var crtfcsAplyStatVal = resultLst.getCellData(row, "crtfcsAplyStatVal");
+
+        // 신청상태가 발급, 출력 일때 뷰어 오픈
+        if ("01" == crtfcsAplyStatVal || "04" == crtfcsAplyStatVal) {
+            // 소송문서 뷰어
+            scwin.docViewer(row);
+        }
+
+    } else if ( "custBtn" == colId ) {
+        scwin.btnPaperPrint(row);
+    }
+};
+
+/**
+* 종이출력 버튼
+*
+* ============= ============ ==========================
+*  Date          Author       Description
+* ============= ============ ==========================
+*  2023.07.10.  임병열         [NELS]최초 생성
+* ============= ============ ==========================
+*/
+scwin.btnPaperPrint = function(row) {
+
+    scwin.currRow = row;
+
+    // 발급/조회
+    //if ((psp.C.JPJB_JHM == ofdocDvsCd || psp.C.SDJM_GJ == ofdocDvsCd || psp.C.IHJB_JHM == ofdocDvsCd)
+    //            || "3" == sinStatcd || "4" == sinStatcd ) {
+    var param = {
+        systmCd : resultLst.getCellData(row, "systmCd"),
+        cortCd : resultLst.getCellData(row, "cortCd"),
+        csNo : resultLst.getCellData(row, "csNo"),
+        ofdocDvsCd : resultLst.getCellData(row, "ofdocDvsCd"),
+        // ASIS : docNm 발급문서
+        crtfcsIssuAplyDocNm : resultLst.getCellData(row, "crtfcsAplyDocNm"),
+        // ASIS : jjmSinSer 제증명신청상태코드
+        crtfcsAplyStatCd : resultLst.getCellData(row, "crtfcsAplyStatVal"),
+        // mg_gnbcd
+        ncdocRolCd : resultLst.getCellData(row, "ncdocRolCd"),
+        // mg_jup_yy
+        ofdocRcptYr : resultLst.getCellData(row, "ofdocRcptYr"),
+        // mg_seq
+        ofdocSeq : resultLst.getCellData(row, "ofdocSeq"),
+        // mg_pack_no
+        crtfcsAplyBndlNo : resultLst.getCellData(row, "crtfcsAplyBndlNo"),
+        // ASISI : docWriteNo
+        elpEcdocNo : resultLst.getCellData(row, "elpEcdocNo"),
+        // ASIS : possCnt
+        possCnt : resultLst.getCellData(row, "possCnt"),
+        // 제증명발급법원코드
+        crtfcsIssuCortCd : resultLst.getCellData(row, "crtfcsIssuCortCd"),
+        // 제증명재판서출력순번
+        crtfcsCrtrcOtptSeq : resultLst.getCellData(row, "crtfcsCrtrcOtptSeq"),
+        // 소송비용전자납부순번
+        lwstCstElctnPaySeq : resultLst.getCellData(row, "lwstCstElctnPaySeq"),
+        ccallPgmId : scwin.scrParams.m,
+        cLwstTyp : sbx_lwstTyp.getValue(),
+        cLwsDtlTyp : sbx_dtlTyp.getValue(),
+        cCortCd : sbx_cortList.getValue(),
+        cYear : sbx_csYear.getValue(),
+        cCsDvs : acp_csDvs.getValue(),
+        cCsNo : ibx_csNo.getValue(),
+        cRad : rad_choice.getValue(),
+        cFromDate : cal_from.getValue(),
+        cToDate : cal_to.getValue(),
+        cPageNo : dma_search.get("pageNo"),
+        cRowCnt : sbx_viewCnt.getValue(),
+        //제증명 신청건수
+        crtfcsAplyNum : resultLst.getCellData(row, "sinCnt"),
+    };
+
+    // 제증명 상세 페이지
+    //psp.loadPage("PSP422M01", param);
+
+    var aplyYmd = new Date(resultLst.getCellData(row, "aplyYmd").substr(0, 4), resultLst.getCellData(row, "aplyYmd").substr(4, 2) - 1, resultLst.getCellData(row, "aplyYmd").substr(6, 2)); //신청일자
+    var stdDate = psp.prpt.getFilePropVal(psp.C.FPPKEY_OPEN_YMD_STR); //기준일자 값
+    var oldData = aplyYmd < new Date(stdDate) ? true : false;
+
+    //기준일자 이전 데이터(as-is 와 동일)
+        if(oldData){
+            //정상 -> 발급
+            if ("01" == resultLst.getCellData(row, "crtfcsAplyStatVal")) {
+                if(resultLst.getCellData(row, "possCnt") > 0){
+                    if (psp.env.isMobileWeb() || psp.env.isMobileApp()) { // 모바일일 경우
+                        scutilo.showMsg(scglblo.MSG.WARN, pspmsg.PSP.W_1049, function() {}); // W_1049: "모바일 환경에서 제한된 기능입니다."
+                        return false;
+                    }
+                    if(!psp.env.isWindows()){ //윈도우OS가 아니면
+                        scutilo.showMsg(scglblo.MSG.WARN, pspmsg.PSP.W_1050, function() {}); // W_1050: "Windows에서만 지원하는 기능입니다."
+                        return false;
+                    }
+                    scwin.issuPrint(row);
+                }
+            //수동발급 -> 발급/조회
+            } else if("02" != resultLst.getCellData(row, "crtfcsAplyStatVal")) {
+                param["oldData"] = true;
+                psp.loadPage("PSP422M01", param);
+            }
+        //기준일자 이후 데이터(to-be)
+        } else{
+            psp.loadPage("PSP422M01", param);
+        }
+
+    /*
+    // 집행문 온라인 발급 관련 발급페이지 이동 처리
+    if (resultLst.getCellData(row, "psblCnt") == 0) {
+        // 이미 발급완료되었습니다.
+        scutilo.showMsg(scglblo.MSG.WARN, pspmsg.PSP.W_0847, function() {});
+        return;
+    }
+    */
+};
+
+/**
+* 문서 뷰어
+*
+* ============= ============ ==========================
+*  Date          Author       Description
+* ============= ============ ==========================
+*  2023.04.12.  임병열         [NELS]최초 생성
+* ============= ============ ==========================
+*/
+scwin.docViewer = function(row) {
+
+    // '차' 사건 문서인 경우 문서뷰어 열람 못하므로 메세지 처리
+  	if (resultLst.getCellData(row, "csNo").substring(4, 7) == psp.C.CHA) {
+        scutilo.showMsg(scglblo.MSG.WARN, scutilo.getMsg(pspmsg.PSP.W_0827, '문서'), function() {});
+        return false;
+  	}
+
+	// 삭제(재판부에서 제증명발급내역삭제) == '02'
+    if (resultLst.getCellData(row, "crtfcsAplyStatVal") == "02") {
+        scutilo.showMsg(scglblo.MSG.WARN, pspmsg.PSP.W_0853, function() {});
+        return false;
+  	}
+
+    // 발급진행중 인 문서뷰어 열람 못하므로 메세지 처리
+    if (resultLst.getCellData(row, "crtfcsAplyStatVal") == "03") {
+        scutilo.showMsg(scglblo.MSG.WARN, pspmsg.PSP.W_0827, function() {});
+        return false;
+  	}
+
+    // 문서뷰어 호출
+    pspscrn.lwstDocViewerCaln(resultLst.getCellData(row, "encryptParam"));
+};
+
+/**
+* 라디오버튼 라벨(접수일자/사건번호) 클릭
+*
+* ============= ============ ==========================
+*  Date          Author       Description
+* ============= ============ ==========================
+*  2023.04.18.  임병열       [NELS]최초 생성
+* ============= ============ ==========================
+*/
+scwin.rad_choice_onlabelclick = function(index, value) {
+    scwin.radio2_onradioclick(index, value);
+};
+
+/**
+* 법원선택시 사건종류 콤보 세팅 처리
+*
+* ============= ============ ==========================
+*  Date          Author       Description
+* ============= ============ ==========================
+*  2023.05.04.  임병열         [NELS]최초 생성
+* ============= ============ ==========================
+*/
+scwin.sbx_cortList_onchange = function(info) {
+
+    // 법원 선택에 따른 사건구분 세팅
+    pspscrn.csDvsListSort(dlt_csDvsCd, sbx_lwstTyp.getValue(), sbx_dtlTyp.getValue(),
+                            info.newValue, "PSP291M01", "123");
+
+    if ( cbx_sort.getValue() == "1" ) {
+        dlt_csDvsCd.sort('label', 0);
+        acp_csDvs.setSelectedIndex(0);
+    }
+};
+
+/**
+*  신청일자 시작일 엔터 처리
+*
+* ============= ============ ==========================
+*  Date          Author       Description
+* ============= ============ ==========================
+*  2024.02.22.  임병열       [NELS]최초 생성
+* ============= ============ ==========================
+*/
+scwin.cal_from_onkeydown = function(e) {
+    if ("Enter" == e.key) {
+        e.preventDefault();
+        btn_search.trigger("click", 1);
+    }
+};
+
+/**
+*  신청일자 종료일 엔터 처리
+*
+* ============= ============ ==========================
+*  Date          Author       Description
+* ============= ============ ==========================
+*  2024.02.22.  임병열       [NELS]최초 생성
+* ============= ============ ==========================
+*/
+scwin.cal_to_onkeydown = function(e) {
+    if ("Enter" == e.key) {
+        e.preventDefault();
+        btn_search.trigger("click", 1);
+    }
+};
+
+/**
+* 사건번호 엔터 처리
+*
+* ============= ============ ==========================
+*  Date          Author       Description
+* ============= ============ ==========================
+*  2024.05.09.  임병열       [NELS]최초 생성
+* ============= ============ ==========================
+*/
+scwin.ibx_csNo_onkeydown = function (e) {
+    if ("Enter" == e.key) {
+        e.preventDefault();
+        btn_search.trigger("click", 1);
+    }
+};
+
+/**
+* 문서 발급 처리
+*
+* ============= ============ ==========================
+*  Date          Author       Description
+* ============= ============ ==========================
+*  2023.04.28.  임병열         [NELS]최초 생성
+* ============= ============ ==========================
+*/
+scwin.issuPrint = function (row) {
+    scutilo.showConfirm(scglblo.MSG.CONFIRM, "문서를 발급하시겠습니까?", function (result) {
+        if (result.clickValue) {
+            scwin.sinStatcdCheck(row, 500).then(function (data) {
+                return scwin.chkBalNo(row, 500).then(function (data) {
+                    return scwin.balgProcess(row, 1000);
+                })
+            }).catch(e => {
+                //console.log(e);
+                return false;
+            });
+        }
+    });
+};
+
+/**
+* 제증명 발급 시 신청상태 체크
+*
+* ============= ============ ==========================
+*  Date          Author       Description
+* ============= ============ ==========================
+*  2023.04.28.  임병열         [NELS]최초 생성
+* ============= ============ ==========================
+*/
+scwin.sinStatcdCheck = function (row, sec) {
+
+    return new Promise(function (resolve, reject) {
+
+        WebSquare.layer.showProcessMessage("문서 권한 확인중입니다.");
+
+        setTimeout(function () {
+
+            var param = {
+                cortCd: resultLst.getCellData(row, "cortCd"),
+                csNo: resultLst.getCellData(row, "csNo"),
+                crtfcsAplySeq: resultLst.getCellData(row, "crtfcsAplySeq"),
+            };
+
+            com.executeAjax({
+                action: "/psp/psp421/selectAplyStatChkCdPsp.on",
+                requestData: JSON.stringify(param),
+                mode: "synchronous",
+                mediatype: gcm.DEFAULT_OPTIONS_MEDIATYPE,
+                method: "POST",
+                success: function (_data) {
+
+                    var rsData = _data.responseJSON.data.rsData;
+
+                    //삭제(재판부에서 제증명발급내역삭제)=='02'
+                    if (rsData.crtfcsAplyStatVal == "02") {
+                        WebSquare.layer.hideProcessMessage();
+                        scutilo.showMsg(scglblo.MSG.WARN, pspmsg.PSP.W_0853, function () { });
+                        reject();
+                    } else {
+                        resolve();
+                    }
+                },
+                error: function (e) {
+                    WebSquare.layer.hideProcessMessage();
+                    reject();
+                },
+            });
+
+            resolve();
+        }, sec);
+    });
+};
+
+/**
+* 발급번호 확인 처리
+*
+* ============= ============ ==========================
+*  Date          Author       Description
+* ============= ============ ==========================
+*  2023.04.28.  임병열         [NELS]최초 생성
+* ============= ============ ==========================
+*/
+scwin.chkBalNo = function (row, sec) {
+
+    return new Promise(function (resolve, reject) {
+
+        WebSquare.layer.showProcessMessage("발급번호 확인중입니다.");
+
+        setTimeout(function () {
+//>>>>>여기부터
+            //var crtfcsDocIssuNo = resultLst.getCellData(row, "crtfcsDocIssuNo");
+
+            //if (crtfcsDocIssuNo == "") {
+                var paramIssu = {
+                    edocId: resultLst.getCellData(row, "crtfcsIssuEcdocId"),
+                    possCnt: resultLst.getCellData(row, "possCnt"),
+                };
+
+                // 문서 발급번호 채번
+                com.executeAjax({
+                    action: "/psp/psp421/getCrtfcsIssuNo.on",
+                    requestData: JSON.stringify(paramIssu),
+                    mode: "synchronous",
+                    mediatype: gcm.DEFAULT_OPTIONS_MEDIATYPE,
+                    method: "POST",
+                    success: function (_data) {
+
+                        // 문서 발급번호
+                        var rsData = _data.responseJSON.data.rsData;
+                        scwin.sDocNoOrg = rsData.crtfcsDocIssuNo.replace(/-/gi, "");
+                        scwin.sDocNo = rsData.crtfcsDocIssuNo;
+                    },
+                    error: function (e) {
+                        WebSquare.layer.hideProcessMessage();
+                        reject();
+                    },
+                });
+            //} else {
+            //     scwin.sDocNoOrg = crtfcsDocIssuNo;
+            //     scwin.sDocNo = crtfcsDocIssuNo.substr(0, 4) + "-" + crtfcsDocIssuNo.substr(4, 10) + "-" + crtfcsDocIssuNo.substr(14, 5);
+            // }
+
+            resolve();
+        }, sec);
+    });
+};
+
+/**
+* 발급 데이터 설정 처리
+*
+* ============= ============ ==========================
+*  Date          Author       Description
+* ============= ============ ==========================
+*  2023.04.28.  임병열         [NELS]최초 생성
+* ============= ============ ==========================
+*/
+scwin.balgProcess = function (row, sec) {
+
+    return new Promise(function (resolve, reject) {
+
+        WebSquare.layer.showProcessMessage("발급 데이터 설정중입니다.");
+
+        setTimeout(function () {
+
+            var cortNm = resultLst.getCellData(row, "cortNm");
+            var cortCd = resultLst.getCellData(row, "cortCd");
+            var csNo = resultLst.getCellData(row, "csNo");
+            var crtfcsIssuEcdocId = resultLst.getCellData(row, "crtfcsIssuEcdocId");
+            var docSer = "1";
+            //var crtfcsIssuEcdocDtlSeq = dlt_issuInf.getCellData(row, "crtfcsIssuEcdocDtlSeq");
+            //var ofdocDvsCd = scwin.params.ofdocDvsCd;
+
+            // 워터마크 적용
+            // 2D바코드용 인자 추가, 정등본 발급은 인자 N 설정
+            var pdfParam = {
+                ecdocId: crtfcsIssuEcdocId,
+                ecdocDtlSeq: docSer,
+                userId: psp.session('elpUserId'),
+                rdngLimtFileYn: "N",
+                applyWM: "Y",
+                reqSysCd: "PSP",
+                systmCd: "PSP",
+                jdcpcOfcwkTaskTypCd: "",
+                readYn: "Y",
+                wmType: "I",
+                applyDRM: "Y",
+                cortNm: cortNm,
+                cortCd: cortCd,
+                csNo: csNo,
+                docNo: scutilo.encode(scwin.sDocNo),
+                "2DBarcodeYN": "N",
+                pgmId: "PSP421M01"
+            };
+
+            scwin.currRow = row;
+
+            // 종이출력(프린터 출력)
+            scwin.pdfPrint(pdfParam);
+            resolve();
+        }, sec);
+    });
+};
+
+/**
+* 문서(종이) 발급
+*
+* ============= ============ ==========================
+*  Date          Author       Description
+* ============= ============ ==========================
+*  2023.04.20.  임병열         [NELS]최초 생성
+* ============= ============ ==========================
+*/
+scwin.pdfPrint = function (param) {
+
+    // var chkParam = {
+    //     dma_search: dma_search.getJSON()
+    // };
+
+    // scwin.printChkParam = chkParam;
+
+    // // 이미 출력 된건지 체크
+    // if (scwin.chkPrint(scwin.printChkParam)) {
+    //     scutilo.showMsg(scglblo.MSG.WARN, "이미 발급 완료되었습니다.", function () { });
+    //     WebSquare.layer.hideProcessMessage();
+    //     return;
+    // }
+
+    // 발급 공통
+    scwin.balgGbn = "real";
+    pspscrn.pdfIssuPrint(scwin.balgGbn, param, scwin.printSuccess, scwin.printFail);
+};
+
+/**
+* 발급프린트 성공시 이벤트 처리
+*
+* ============= ============ ==========================
+*  Date          Author       Description
+* ============= ============ ==========================
+*  2023.04.13.  임병열         [NELS]최초 생성
+* ============= ============ ==========================
+*/
+scwin.printSuccess = function () {
+
+    // 이미 출력 된건지 체크
+    // if (scwin.chkPrint(scwin.printChkParam)) {
+    //     scutilo.showMsg(scglblo.MSG.WARN, "이미 발급 완료되었습니다.", function () { });
+    //     WebSquare.layer.hideProcessMessage();
+    //     return;
+    // }
+
+    if (scwin.balgGbn == "real") {
+        // 상태 메세지 추가
+        WebSquare.layer.showProcessMessage("발급 이력 저장중입니다.");
+
+        var param = {
+            cortCd: resultLst.getCellData(scwin.currRow, "cortCd"),
+            csNo: resultLst.getCellData(scwin.currRow, "csNo"),
+            crtfcsAplySeq: resultLst.getCellData(scwin.currRow, "crtfcsAplySeq"),
+            crtfcsCrtrcOtptSeq: resultLst.getCellData(scwin.currRow, "crtfcsCrtrcOtptSeq"),
+            //docSer
+            crtfcsIssuEcdocId: resultLst.getCellData(scwin.currRow, "crtfcsIssuEcdocId"),
+            pgmId: "PSP421M01",
+            docIssuNo: scwin.sDocNoOrg,
+            //ecdocYn: "N", //종이출력
+
+            // ncdocRolCd: dlt_issuInf.getCellData(scwin.currRow, "ncdocRolCd"),
+            // ofdocRcptYr: dlt_issuInf.getCellData(scwin.currRow, "ofdocRcptYr"),
+            // ofdocSeq: dlt_issuInf.getCellData(scwin.currRow, "ofdocSeq"),
+            // crtfcsIssuCortCd: dlt_issuInf.getCellData(scwin.currRow, "crtfcsIssuCortCd"),
+            // crtfcsIssuCsNo: dlt_issuInf.getCellData(scwin.currRow, "crtfcsIssuCsNo"),
+            // crtfcsIssuEcdocId: dlt_issuInf.getCellData(scwin.currRow, "crtfcsIssuEcdocId"),
+            // crtfcsIssuEcdocDtlSeq: dlt_issuInf.getCellData(scwin.currRow, "crtfcsIssuEcdocDtlSeq"),
+            // crtfcsAplyIssuStatCd: scwin.sPrtStatcd,
+            // inetCrtfcsAplyIssuStatCd: scwin.sPrtStatcd,
+            // otptCpynum: "1",
+            // otptDt: WebSquare.date.getFormattedDate(new Date(), "yyyyMMdd"),
+            // crtfcsOtptDt: WebSquare.date.getFormattedDate(new Date(), "yyyyMMdd"),
+            // crtfcsDocIssuNo: dlt_issuInf.getCellData(scwin.currRow, "crtfcsDocIssuNo"),
+            // docIssuNo: scwin.sDocNoOrg,
+            // crtfcsIssuRsn: "",
+            // ecdocYn: scwin.ecdocYn,
+            // // 전자발급:Y, 종이출력:N
+            // inetCrtfcsElctnIssuYn: scwin.ecdocYn,
+            // //  전자발급 사용 여부
+            // inetCrtfcsElctnIssuUseYn: "Y",
+            // inetCrtfcsOtptSeq: dlt_issuInf.getCellData(scwin.currRow, "inetCrtfcsOtptSeq"),
+            // docIssuPgmId: "PSP422M01",
+            // docIssuUserId: psp.session(),
+            // crtfcsPreIssuElpUserId: psp.session(),
+            // preIssuThrdptElpUserId: "",
+            // // 제증명재출력상태코드
+            // crtfcsRotptStatCd: scwin.sReprtStatcd,
+            // inetCrtfcsAplyIssuSeq: dlt_issuInf.getCellData(scwin.currRow, "inetCrtfcsAplyIssuSeq"),
+            // // 인터넷제증명재출력요청순번
+            // inetCrtfcsRotptDmndSeq: dlt_issuInf.getCellData(scwin.currRow, "inetCrtfcsRotptDmndSeq"),
+            // // 제증명재판서출력순번
+            // crtfcsCrtrcOtptSeq: dlt_issuInf.getCellData(scwin.currRow, "crtfcsCrtrcOtptSeq"),
+            // docIssuClpId: "",
+            // docOtptErrYn: "N",
+            // issuDocTypCd : "2"
+        };
+
+        // userId 세팅
+        psp.setHeader();
+
+        // 발급이력 저장
+        com.executeAjax({
+            action: "/psp/psp421/saveCrtfcsIssuHstPsp.on",
+            requestData: JSON.stringify(param),
+            mode: "synchronous",
+            mediatype: gcm.DEFAULT_OPTIONS_MEDIATYPE,
+            method: "POST",
+            success: function (_data) {
+
+                WebSquare.layer.hideProcessMessage();
+
+                // 발급이 완료되었습니다.
+                scutilo.showMsg(scglblo.MSG.INFO, pspmsg.PSP.I_0073, function () {
+                    scwin.btn_search_onclick(); //재조회 >>>>>todo pageno확인
+                });
+            },
+            error: function (e) {
+                WebSquare.layer.hideProcessMessage();
+                // 발급 처리 되지 않았습니다.
+                scutilo.showMsg(scglblo.MSG.WARN, pspmsg.PSP.I_0074, function () { });
+            },
+        });
+    } else {
+        //발급구분자가 테스트일경우
+
+        WebSquare.layer.hideProcessMessage();
+
+        //발급이 완료되었습니다.
+        scutilo.showMsg(scglblo.MSG.WARN, pspmsg.PSP.I_0073, function () { });
+    }
+};
+
+/**
+* 이미 발급된 문서인지 체크
+*
+* ============= ============ ==========================
+*  Date          Author       Description
+* ============= ============ ==========================
+*  2023.04.20.  임병열         [NELS]최초 생성
+* ============= ============ ==========================
+*/
+// scwin.chkPrint = function (chkParam) {
+
+//     var prFlag = false;
+//     var cortCd = dlt_issuInf.getCellData(scwin.currRow, "cortCd");
+//     var ncdocRolCd = dlt_issuInf.getCellData(scwin.currRow, "ncdocRolCd");
+//     var ofdocRcptYr = dlt_issuInf.getCellData(scwin.currRow, "ofdocRcptYr");
+//     var ofdocSeq = dlt_issuInf.getCellData(scwin.currRow, "ofdocSeq");
+//     var inetCrtfcsAplyIssuSeq = dlt_issuInf.getCellData(scwin.currRow, "inetCrtfcsAplyIssuSeq");
+//     var crtfcsRotptStatCd = dlt_issuInf.getCellData(scwin.currRow, "crtfcsRotptStatCd");
+
+//     com.executeAjax({
+//         action: "/psp/psp422/selectCrtfcsIssuLstDtl.on",
+//         requestData: JSON.stringify(chkParam),
+//         mode: "synchronous",
+//         mediatype: gcm.DEFAULT_OPTIONS_MEDIATYPE,
+//         method: "POST",
+//         success: function (_data) {
+
+//             var dltIssuInf = _data.responseJSON.data.dlt_issuInf;
+
+//             for (var i = 0; i < dltIssuInf.length; i++) {
+
+//                 if (cortCd == dltIssuInf[i].cortCd && ncdocRolCd == dltIssuInf[i].ncdocRolCd
+//                     && ofdocRcptYr == dltIssuInf[i].ofdocRcptYr && ofdocSeq == dltIssuInf[i].ofdocSeq
+//                     && inetCrtfcsAplyIssuSeq == dltIssuInf[i].inetCrtfcsAplyIssuSeq) {
+//                     if ("5" == dltIssuInf[i].inetCrtfcsAplyIssuStatCd && "02" != crtfcsRotptStatCd) {
+//                         prFlag = true;
+//                         break;
+//                     }
+//                 }
+//             }
+//         },
+//         error: function (e) {
+//             alert("error code : " + e.responseStatusCode);
+//         },
+//     });
+
+//     return prFlag;
+// };
+
+/**
+* 발급 실패 또는 취소 시 처리 함수
+
+* ============= ============ ==========================
+*  Date          Author       Description
+* ============= ============ ==========================
+*  2023.04.13.  임병열         [NELS]최초 생성
+* ============= ============ ==========================
+*/
+scwin.printFail = function (errCode) {
+
+    var prtErrCode = {
+        "PrintCancle": "인쇄취소",
+        "PrinterNotSuitable": "발급불가능프린터",
+        "NonPDFFile": "PDF파일이 등록되지 않았습니다",
+        "LoadFail": "발급문서 다운로드실패",
+        "MaApiDLLMissing": "마크애니 솔루션 설치 확인 필요",
+        "UnknownError": "기타",
+        "EdocError": "전자문서ID가 존재하지 않습니다"
+    };
+
+    var errMsg = pspmsg.PSP.I_0074 + " ( " + prtErrCode[errCode] + " ) ";
+
+    scutilo.showMsg(scglblo.MSG.WARN, errMsg, function () { });
+};
+
+/**
+* 소송 상세 유형 변경
+*
+* ============= ============ ==========================
+*  Date          Author       Description
+* ============= ============ ==========================
+*  2025.02.05.  오용현        [CELS]최초 생성
+* ============= ============ ==========================
+*/
+scwin.sbx_dtlTyp_onchange = function(info) {
+    var lwstDtlTypCd = info.newValue;
+
+    // 사건구분코드 세팅
+    pspscrn.selCsDvsCdLst(dlt_csDvsCd, sbx_lwstTyp.getValue(), lwstDtlTypCd, sbx_cortList.getValue() , "PSP421M01", "123");
+    if (psp.C.SO_KIND_PHG == info.newValue) {
+        dlt_csDvsCd.removeRow(dlt_csDvsCd.getMatchedIndex("value", psp.C.SAGBN_YJ));    //영장
+        dlt_csDvsCd.removeRow(dlt_csDvsCd.getMatchedIndex("value", psp.C.SAGBN_JO));    //조
+    } 
+};
+
+/**
+* MarkAny 설치확인 실행
+*
+* ============= ============ ==========================
+*  Date          Author       Description
+* ============= ============ ==========================
+*  2025.10.30.                [25A-PSP-0080] 발급가능 프린터 추가에 따른 마크애니 업데이트(2.5.0.18)
+*  2026.09.10.                [26A-PSP-0112]발급가능 프린터 추가에 따른 마크애니 업데이트(2.5.0.19)
+* ============= ============ ==========================
+*/
+scwin.doMarkAnyCheckRun = function () {
+    //maBrokerInit( scwin.maEPS_InstallCheck, 'getVersion', true );
+    
+    return new Promise(function (resolve, reject) {
+        maBrokerInit( async function(){
+            //콜백 함수 실행
+            var result = await scwin.maEPS_InstallCheck.apply(this,arguments);
+            //콜백이 완전히 끝난후  Promise 완료
+            resolve(result);
+         },'getVersion', true);
+     });
+};
+
+/**
+* MarkAny 설치확인 CallBack
+*
+* ============= ============ ==========================
+*  Date          Author       Description
+* ============= ============ ==========================
+*  2025.10.30.                [25A-PSP-0080] 발급가능 프린터 추가에 따른 마크애니 업데이트(2.5.0.18)
+*  2026.03.12.                [26A-PSP-0043] 제증명발급내역 모바일환경 호출 시 PC모듈 예외처리 개선
+*  2026.09.10.                [26A-PSP-0112]발급가능 프린터 추가에 따른 마크애니 업데이트(2.5.0.19)
+* ============= ============ ==========================
+*/
+scwin.maEPS_InstallCheck = async function () {
+
+    // 모바일의 경우 PC용 모듈 설치 확인 페이지 호출 예외처리
+    if (psp.env.isMobileWeb() || psp.env.isMobileApp()) {
+        return;
+    }
+
+    if(0 == pspsoltn.CNT_MARKANY_CHECK && null!=maOnlyInstallFlag && maOnlyInstallFlag == false ) {
+        isMarkAnyChkFlg = false;
+        pspsoltn.CNT_MARKANY_CHECK += 1;
+        let msg = scutilo.getMsg(pspmsg.PSP.I_0999); // 전자소송포털 이용을 위하여 [발급가능 프린터] 프로그램 설치가 필요합니다.<br>[확인]을 선택하면 설치 페이지로 연결됩니다.
+        //await 걸어야 다음화면으로 안넘어감 
+        await psp.showMsg(scglblo.MSG.INFO, msg);
+        psp.loadPage("PSP791M01");
+    }
+};]]></script>
+	<style type="text/css"><![CDATA[
+
+		 ]]></style>
+    </head>
+    <body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+    <!--
+    	<xf:group style="" id='' class="poter_wrap ">
+    		<w2:wframe style="" id="" class="header" src="/psp/ui/pspmain/PSPMainFHeader.xml"></w2:wframe>
+    		<w2:wframe class="pg_location" id="" src="/psp/ui/pspmain/PSPMainFLocation.xml" style=""></w2:wframe>
+    		<xf:group style="" id="" class="container inner">
+    			<w2:wframe style="" id="" class="lnb" src="/psp/ui/pspmain/PSPMainFLnb.xml"></w2:wframe>-->
+    <xf:group style="" id="" class="content PSP421M01">
+    	<xf:group class="titlearea mt0 ofh" id="" style="">
+    		<w2:textbox class="title" id="" label="제증명발급내역" style="" tagname="h2"></w2:textbox>
+    		<xf:group class="btn_top_group" id="">
+    			<xf:trigger class="btn_fcm btn_icT_myAdd" id="" style="" type="button" title="나의메뉴추가">
+    				<xf:label><![CDATA[나의메뉴추가]]></xf:label>
+    			</xf:trigger>
+    			<xf:trigger class="btn_fcm btn_icT_print " id="" style="" type="button" title="출력">
+    				<xf:label><![CDATA[출력]]></xf:label>
+    			</xf:trigger>
+    		</xf:group>
+
+
+    	</xf:group>
+    	<w2:textbox class="" escape="false" id=""
+    		label="무료로 자동발급되는 확정증명 및 송달증명은 발급회수를 1회로 제한하고 있으니 발급테스트 후에 실제 발급 버튼을 누르시기 바랍니다.&lt;br/&gt;단, 재신청 후 재발급은 가능합니다." style="">
+    	</w2:textbox>
+    	<xf:group class="btn_group pt5 mb6 ar" id="" style="">
+    		<xf:trigger class="btn_fcm arwr mr10" id="btn_IssuTest" style="" type="button" ev:onclick="scwin.btn_IssuTest_onclick"
+    			title="발급테스트">
+    			<xf:label><![CDATA[발급테스트]]></xf:label>
+    		</xf:trigger>
+    		<xf:trigger class="btn_fcm arwr mr10" id="btn_IssuPrint" style="" type="button" ev:onclick="scwin.btn_IssuPrint_onclick"
+    			title="발급가능 프린터확인">
+    			<xf:label><![CDATA[발급가능 프린터확인]]></xf:label>
+    		</xf:trigger>
+    	</xf:group>
+    	<xf:group class="search_box ty1 m_sech_box" id="" style="" adaptive="">
+    		<xf:group class="form_list" id="" style="" tagname="ul" adaptive="layout">
+    			<xf:group class="item" id="" style="" tagname="li">
+    				<xf:group class="form" id="" style="">
+
+    					<w2:span style="" id="" label="소송유형" class="tit "></w2:span>
+    					<xf:select1 allOption="" appearance="minimal" chooseOption="" class="sel w160px mr10" direction="auto"
+    						disabled="false" disabledClass="" displayMode="label" id="sbx_lwstTyp" ref="data:dma_search.lwstTyp" renderType="select"
+    						selectedData="true" style="" submenuSize="auto" textAlign="" title="소송유형" ev:onchange="scwin.sbx_lwstTyp_onchange">
+    						<xf:choices>
+    							<xf:itemset nodeset="data:dlt_lwstTyp">
+    								<xf:label ref="label"></xf:label>
+    								<xf:value ref="value"></xf:value>
+    							</xf:itemset>
+    						</xf:choices>
+    					</xf:select1>
+    					<xf:select1 allOption="" appearance="minimal" chooseOption="" class="sel w160px dsb" direction="auto"
+    						disabled="false" disabledClass="" displayMode="label" id="sbx_dtlTyp" ref="data:dma_search.lwsDtlTyp" renderType="select"
+    						selectedData="" style="" submenuSize="auto" textAlign="" title="소송유형 상세" ev:onchange="scwin.sbx_dtlTyp_onchange">
+    						<xf:choices>
+    							<xf:itemset nodeset="data:dlt_lwstDtlTypCd">
+    								<xf:label ref="label"></xf:label>
+    								<xf:value ref="value"></xf:value>
+    							</xf:itemset>
+    						</xf:choices>
+    					</xf:select1>
+    				</xf:group>
+    				<xf:group class="form" id="" style="">
+    					<w2:span style="" id="" label="법원" class="tit "></w2:span>
+    					<xf:select1 allOption="" appearance="minimal" chooseOption="" class="sel w160px" direction="auto" disabled="false"
+    						disabledClass="" displayMode="label" id="sbx_cortList" ref="data:dma_search.cortCd" renderType="select" selectedData="true"
+    						style="" submenuSize="auto" textAlign="" title="법원" ev:onchange="scwin.sbx_cortList_onchange">
+    						<xf:choices>
+    							<xf:itemset nodeset="data:dlt_cortCd">
+    								<xf:label ref="label"></xf:label>
+    								<xf:value ref="value"></xf:value>
+    							</xf:itemset>
+    						</xf:choices>
+    					</xf:select1>
+    				</xf:group>
+    			</xf:group>
+    			<xf:group class="item form_event" id="" style="" tagname="li">
+    				<xf:group class="form fbtn_group" id="" style="">
+    					<xf:select1 appearance="full" class="rdo ty4 fc_black3" cols="1" disabled=""
+    						ev:onradioclick="scwin.radio2_onradioclick" id="rad_choice" ref="data:dma_search.radVal" renderType="radiogroup" rows=""
+    						selectedIndex="0" style="color:#333;" ev:onlabelclick="scwin.rad_choice_onlabelclick">
+    						<xf:choices>
+    							<xf:item>
+    								<xf:label><![CDATA[신청일자]]></xf:label>
+    								<xf:value><![CDATA[sinDay]]></xf:value>
+    							</xf:item>
+    							<xf:item>
+    								<xf:label><![CDATA[사건번호]]></xf:label>
+    								<xf:value><![CDATA[saGun]]></xf:value>
+    							</xf:item>
+    						</xf:choices>
+    					</xf:select1>
+    				</xf:group>
+    				<xf:group class="form_value1" id="">
+    					<xf:group class="form ty1 inp_calendar_box" id="" style="">
+    						<w2:inputCalendar calendarValueType="yearMonthDate" class="inp inp_calendar" displayFormat="yyyy.MM.dd"
+    							focusOnDateSelect="false" footerDiv="true" id="cal_from" keepFocusSelect="true" renderDiv="true" renderType="native"
+    							rightAlign="false" senseReader="true" style="width: 100%;max-width: 110px;" title="검색조건 : 시작일" weekStartsOn="0" ref=""
+    							ev:onkeydown="scwin.cal_from_onkeydown">
+    						</w2:inputCalendar>
+    						<w2:span class="txt_unit pl5 pr5" id="" label="~" style=""></w2:span>
+    						<w2:inputCalendar calendarValueType="yearMonthDate" class="inp inp_calendar" displayFormat="yyyy.MM.dd"
+    							focusOnDateSelect="false" footerDiv="false" id="cal_to" keepFocusSelect="true" renderDiv="true" renderType="native"
+    							rightAlign="false" senseReader="true" style="width: 100%;max-width: 110px;" title="검색조건 : 종료일" weekStartsOn="0" ref=""
+    							ev:onkeydown="scwin.cal_to_onkeydown">
+    						</w2:inputCalendar>
+    					</xf:group>
+    					<xf:group class="term_group" id="" style="">
+    						<xf:trigger class="btn" id="btn_today" style="" type="button" ev:onclick="scwin.btn_today_onclick" title="오늘">
+    							<xf:label><![CDATA[오늘]]></xf:label>
+    						</xf:trigger>
+    						<xf:trigger class="btn" id="btn_thday" style="" type="button" ev:onclick="scwin.btn_thday_onclick" title="3일">
+    							<xf:label><![CDATA[3일]]></xf:label>
+    						</xf:trigger>
+    						<xf:trigger class="btn" id="btn_week" style="" type="button" ev:onclick="scwin.btn_week_onclick" title="1주일">
+    							<xf:label><![CDATA[1주일]]></xf:label>
+    						</xf:trigger>
+    						<xf:trigger class="btn" id="btn_month" style="" type="button" ev:onclick="scwin.btn_month_onclick"
+    							title="1개월">
+    							<xf:label><![CDATA[1개월]]></xf:label>
+    						</xf:trigger>
+    					</xf:group>
+    				</xf:group>
+    				<xf:group class="inp_caseNum form_value2 " id="" style="">
+    					<xf:select1 allOption="" appearance="minimal" chooseOption="" class="sel mr10" direction="auto" disabled="false"
+    						disabledClass="" displayMode="label" id="sbx_csYear" ref="data:dma_search.csYear" renderType="select" selectedData="true"
+    						style="width:100px;" submenuSize="auto" textAlign="" title="검색조건 : 사건 년도">
+    						<xf:choices></xf:choices>
+    					</xf:select1>
+    					<!--    			 				<xf:select1 allOption="" appearance="minimal" chooseOption="" class="sel mr10" direction="auto"-->
+    					<!--    			 					disabled="false" disabledClass="" displayMode="label" id="sbx_csDvs" ref="data:dma_search.csDvs" renderType="select"-->
+    					<!--    			 					selectedData="true" style="width:100px;" submenuSize="auto" textAlign="" title="선택">-->
+    					<!--    			 					<xf:choices>-->
+    					<!--    			 						<xf:itemset nodeset="data:dlt_csDvsCd">-->
+    					<!--    			 							<xf:label ref="label"></xf:label>-->
+    					<!--    			 							<xf:value ref="value"></xf:value>-->
+    					<!--    			 						</xf:itemset>-->
+    					<!--    			 					</xf:choices>-->
+    					<!--    			 				</xf:select1>-->
+    					<w2:autoComplete allOption="" chooseOption="" class="sel w90px mr10" delimiter="" displayMode="label"
+    						editType="select" ev:onchange="scwin.acp_csDvs_onchange" id="acp_csDvs" ref="" search="contain" searchTarget="label" style=""
+    						submenuSize="auto" title="검색조건 : 사건구분" useKeywordHighlight="false">
+    						<w2:choices>
+    							<w2:itemset nodeset="data:dlt_csDvsCd">
+    								<w2:label ref="label"></w2:label>
+    								<w2:value ref="value"></w2:value>
+    							</w2:itemset>
+    						</w2:choices>
+    					</w2:autoComplete>
+    					<xf:input class="inp w105px mr10" dataType="number" id="ibx_csNo" minlength="" style=""
+    						ev:onkeydown="scwin.ibx_csNo_onkeydown" title="검색조건 : 사건번호">
+    					</xf:input>
+    					<xf:select appearance="full" class="chk " cols="" disabled="" id="cbx_sort" ref="" renderType="checkboxgroup"
+    						rows="" selectedindex="1" style="" ev:onchange="scwin.cbx_sort_onchange" title="사건구분 가나다순 정렬 체크박스">
+    						<xf:choices>
+    							<xf:item>
+    								<xf:label><![CDATA[사건구분 가나다순 정렬]]></xf:label>
+    								<xf:value><![CDATA[1]]></xf:value>
+    							</xf:item>
+    						</xf:choices>
+    					</xf:select>
+
+    				</xf:group>
+    			</xf:group>
+
+    		</xf:group>
+
+    		<xf:trigger class="btn_cm inquire w110px" id="btn_search" style="" type="button" ev:onclick="scwin.btn_search_onclick"
+    			title="조회">
+    			<xf:label><![CDATA[조회]]></xf:label>
+    		</xf:trigger>
+    	</xf:group>
+    	<w2:textbox class="wbka fc_green mb5" escape="false" id=""
+    		label="'발급' 버튼을 이용하여 발급하여야 '열람용'이라는 문구가 기재되지 않은 제증명을 출력할 수 있고, 그렇지 않은 경우는 '열람용'이라는 문구가 포함되어 출력되는 점에 유의하시기 바랍니다."
+    		style="">
+    	</w2:textbox>
+    	<w2:gridView autoFit="none" autoFitMinWidth="" captionTitle="제증명발급내역 목록" class="grid ty1" dataList="data:resultLst"
+    		defaultCellHeight="" id="grid_crtfcsIssu" readOnly="true" scrollByColumn="" scrollByColumnAdaptive="" style="width:100%;height:270px;"
+    		tooltipDisplay="false" visibleRowNum="all" rowNumVisible="false" rowNumHeaderValue="번호" rowNumWidth="50"
+    		ev:oncellclick="scwin.grid_crtfcsIssu_oncellclick" setCellInputTypeCustom="true" titleAuto="false">
+    		<w2:caption id="caption1" style="" value="this is a grid caption."></w2:caption>
+    		<w2:header id="header1" style="">
+    			<w2:row id="row1" style="">
+    				<w2:column displayMode="label" id="column5" inputType="text" value="법원" width="120" style="height:20px;" class="">
+    				</w2:column>
+    				<w2:column displayMode="label" id="column4" inputType="text" value="사건번호" width="130" style="height:20px;"></w2:column>
+    				<w2:column displayMode="label" id="column3" inputType="text" value="발급문서" width="120" style="height:20px;"></w2:column>
+    				<w2:column displayMode="label" id="column2" inputType="text" value="신청일자" width="80" style="height:20px;"></w2:column>
+    				<w2:column displayMode="label" id="column1" inputType="text" value="출력일자" width="93" style="height:20px;">
+    				</w2:column>
+    				<w2:column width="75" inputType="text" style="height:20px;" id="column29" value="발급가능수" displayMode="label"></w2:column>
+    				<w2:column width="70" inputType="text" style="height:20px" id="column35" value="신청상태" displayMode="label"></w2:column>
+    				<w2:column hidden="false" width="70" inputType="text" style="height:20px;" id="column34" value="발급/조회"
+    					displayMode="label" colSpan="1" rowSpan="">
+    				</w2:column>
+    			</w2:row>
+    		</w2:header>
+    		<w2:gBody id="gBody1" style="">
+    			<w2:row id="row2" style="">
+    				<w2:column displayMode="label" id="cortNm" inputType="text" width="120" class="" style="height:35px;" value=""
+    					textAlign="left">
+    				</w2:column>
+    				<w2:column displayMode="label" id="csNoNm" inputType="link" width="130" class="" value="" style="height:35px;"
+    					textAlign="left" readOnly="true" title="새창열기">
+    				</w2:column>
+    				<w2:column displayMode="label" id="crtfcsAplyDocNm" inputType="custom" width="120" style="height:35px;" value=""
+    					textAlign="left" class="al" readOnly="false">
+    				</w2:column>
+    				<w2:column displayMode="label" id="aplyYmd" inputType="text" width="80" allOption="" chooseOption="" ref=""
+    					style="height:35px;" value="">
+    					<w2:choices>
+    						<w2:item>
+    							<w2:label><![CDATA[A]]></w2:label>
+    							<w2:value><![CDATA[1]]></w2:value>
+    						</w2:item>
+    						<w2:item>
+    							<w2:label><![CDATA[B]]></w2:label>
+    							<w2:value><![CDATA[2]]></w2:value>
+    						</w2:item>
+    					</w2:choices>
+    				</w2:column>
+    				<w2:column displayMode="label" id="prtDate" inputType="text" width="93" style="height:35px;" value=""></w2:column>
+    				<w2:column width="75" inputType="text" style="height:35px;" id="possCnt" value="" displayMode="label" textAlign="center"
+    					displayFormat="#,###">
+    				</w2:column>
+
+    				.
+
+
+    				<w2:column width="70" inputType="text" style="height:35px;" id="crtfcsAplyIssuStatCdNm" value="" displayMode="label"
+    					hidden="true" disabled="true">
+    				</w2:column>
+    				<w2:column width="70" inputType="custom" style="height:35px;" id="custBtn" value="" displayMode="label"
+    					readOnly="false">
+    				</w2:column>
+    			</w2:row>
+    		</w2:gBody>
+    	</w2:gridView>
+
+    	<xf:group class="btn_total_gun ty1 pt15 pr0" id="" style="">
+    		<w2:span class="txt pt0 fl" escape="false" id="lbl_total" label="총 &lt;b&gt;0&lt;/b&gt;건" style=""></w2:span>
+    		<w2:pageList class="pagelist" displayButtonType="display" displayFormat="#" id="pgl_dlvr" pageSize="10" style=""
+    			ev:onviewchange="scwin.pgl_dlvr_onviewchange" title="페이징 번호 정보">
+    		</w2:pageList>
+    		<xf:select1 allOption="" appearance="minimal" chooseOption="" class="sel pstA r0 t10 w110px " direction="auto" disabled="false"
+    			disabledClass="" displayMode="label" id="sbx_viewCnt" ref="" renderType="select" selectedData="true" style="" submenuSize="auto"
+    			textAlign="" title="한 페이지 보여줄 개수" ev:onviewchange="scwin.sbx_viewCnt_onviewchange">
+    			<xf:choices>
+    				<xf:item>
+    					<xf:label><![CDATA[10개씩 보기]]></xf:label>
+    					<xf:value><![CDATA[10]]></xf:value>
+    				</xf:item>
+    				<xf:item>
+    					<xf:label><![CDATA[20개씩 보기]]></xf:label>
+    					<xf:value><![CDATA[20]]></xf:value>
+    				</xf:item>
+    				<xf:item>
+    					<xf:label><![CDATA[30개씩 보기]]></xf:label>
+    					<xf:value><![CDATA[30]]></xf:value>
+    				</xf:item>
+    			</xf:choices>
+    		</xf:select1>
+
+
+
+    	</xf:group>
+    	<xf:group class="info_list ty5 tybg2 bgIc" id="" style="">
+    		<w2:span class="tit " escape="false" id="" label="참고하세요" style=""></w2:span>
+    		<xf:group class="mt0" id="" style="" tagname="ul">
+    			<xf:group class="list" id="" style="" tagname="li">
+    				<w2:span class="" escape="false" id="" label="발급" style=""></w2:span>
+    			</xf:group>
+    			<xf:group class="list" id="" style="" tagname="li">
+    				<w2:span class="" escape="false" id="" label="발급된 제증명은 발급가능 수 만큼 종이출력 또는 전자발급 중 발급형태를 선택하여 발급할 수 있습니다."
+    					style="">
+    				</w2:span>
+    			</xf:group>
+    			<xf:group class="list" id="" style="" tagname="li">
+    				<w2:span class="" escape="false" id="" label="수동발급된 제증명의 경우 종이 출력 중 전자소송시스템의 장애 등 사용자에게 책임이 없는 사유로 발급이 정상적으로 완료되지 아니하면 그 사유를 소명하고 재출력을 신청할 수 있습니다."
+    					style="">
+    				</w2:span>
+    			</xf:group>
+    			<xf:group class="list" id="" style="" tagname="li">
+    			    <!-- 2026.06.22.  [PDRB] 전자발급 문구 수정 Start-->
+    				<!-- <w2:span class="" escape="false" id="" label="'종이출력'으로 발급한 제증명은 QR코드 및 발급번호를 통해 그 진위여부 및 위변조 여부를 확인할 수 있으므로 발급 문서를 법원이나 필요로 하는 관청에 제출할 수 있습니다.&lt;br/&gt;단, '전자발급'은 2025. 1. 31.이후 신청된 제증명에 한하여 발급형태를 '전자발급'으로 선택할 수 있으며 &lt;font class=&quot;fc_green fwm&quot;&gt;전자발급된 제증명은 전자소송포털에서 소송서류제출 시 &quot;입증 또는 첨부서류&quot;의 첨부용으로만 사용이 가능합니다.&lt;/font&gt;" style="">-->
+    				<w2:span class="" escape="false" id="" label="'종이출력'으로 발급한 제증명은 QR코드 및 발급번호를 통해 그 진위여부 및 위변조 여부를 확인할 수 있으므로 발급 문서를 법원이나 필요로 하는 관청에 제출할 수 있습니다.&lt;br/&gt;단, '전자발급'은 2025. 1. 31.이후 신청된 제증명에 한하여 발급형태를 '전자발급'으로 선택할 수 있으며 &lt;font class=&quot;fc_green fwm&quot;&gt;전자발급된 제증명은 PDF로 원본을 저장하거나 종이로 출력하여 사용이 불가하고 전자소송포털에서 소송서류 제출시 첨부용으로만 사용이 가능합니다.&lt;br/&gt;(예: 동산집행 등을 위하여 집행관 사무실에 제증명 제출시 전자발급한 제증명은 종이로 출력하여 사용이 불가함)&lt;/font&gt;" style="">
+    				<!-- 2026.06.22.  [PDRB] 전자발급 문구 수정 End-->
+    				</w2:span>
+    			</xf:group>
+    		</xf:group>
+    		<xf:group class="" id="" tagname="ul">
+    			<xf:group class="list" id="" style="" tagname="li">
+    				<w2:span class="" escape="false" id="" label="발급테스트" style=""></w2:span>
+    			</xf:group>
+    			<xf:group class="list" id="" style="" tagname="li">
+    				<w2:span class="" escape="false" id="" label="종이출력 발급전에 먼저 '발급테스트'를 눌러 진위여부 확인을 위한 QR코드 및 발급문서번호 등이 정상출력되는 지를 확인하시기 바랍니다."
+    					style="">
+    				</w2:span>
+    			</xf:group>
+    		</xf:group>
+    		<xf:group class="" id="" style="" tagname="ul">
+    			<xf:group class="list" id="" style="" tagname="li">
+    				<w2:span class="" escape="false" id="" label="발급가능" style=""></w2:span>
+    			</xf:group>
+    			<xf:group class="list" id="" style="" tagname="li">
+    				<w2:span class="" escape="false" id=""
+    					label="'종이출력'의 경우 '발급가능 프린터확인' 버튼을 통해 출력에 사용할 프린터가 발급 지원가능한 프린터로 연결되어있는 지를 확인하시기 바랍니다." style="">
+    				</w2:span>
+    			</xf:group>
+    			<xf:group class="list" id="" style="" tagname="li">
+    				<w2:span class="" escape="false" id=""
+    					label='출력할 프린터의 기본값은 &lt;font class="fc_green fwm"&gt;600dpi급 이상&lt;/font&gt;으로 설정되어야 정상적인 발급서비스를 받으실 수 있습니다.' style="">
+    				</w2:span>
+    			</xf:group>
+    		</xf:group>
+    	</xf:group>
+    </xf:group>
+    <!--
+    		</xf:group>
+
+    		<xf:group class="right_cnts" id="" style="">
+<w2:wframe class="right_menus" id="" src="/psp/ui/pspmain/PSPMainFQuick.xml" style=""></w2:wframe>
+<w2:wframe class="topBtn_guick" id="" src="/psp/ui/pspmain/PSPMainFChatBot.xml" style=""></w2:wframe>
+</xf:group>
+    		<w2:wframe style="" id="" class="footer" src="/psp/ui/pspmain/PSPMainFFooter.xml"></w2:wframe>
+
+
+    	</xf:group>-->
+    </body>
+</html>

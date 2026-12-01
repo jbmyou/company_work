@@ -1,0 +1,1392 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+로그인 화면 (사용자 레이아웃)
+
+============ ============ ==========================
+ Date         Author       Description
+============ ============ ==========================
+2022.08.22.   Jake         [NELS]최초 생성
+2025.07.31.   김상미               [25A-PSP-0055]로그인 화면의 테스트사용자 계정 정보 삭제 
+2026.05.21.   이정의               [26A-PSP-0075] 모바일 사용자등록기능 안내문구 추가
+============ ============ ==========================
+-->
+<html xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:ev="http://www.w3.org/2001/xml-events"
+    xmlns:w2="http://www.inswave.com/websquare" xmlns:xf="http://www.w3.org/2002/xforms">
+	<head meta_screenName="사용자로그인" meta_vertical_guides="" meta_horizontal_guides="">
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataMap baseNode="map" id="dma_user">
+					<w2:keyInfo>
+						<w2:key id="loginType" name="로그인타입" dataType="text"></w2:key>
+
+						<w2:key id="linkLoginYn" name="로그인연동여부" dataType="text"></w2:key>
+						<w2:key id="lgnIsolYn" name="로그인차단여부" dataType="text"></w2:key>
+						<w2:key id="elpUserId" name="소송포털사용자ID" dataType="text"></w2:key>
+						<w2:key id="userNm" name="사용자명" dataType="text"></w2:key>
+						<w2:key id="userHanNm" name="사용자한글명" dataType="text"></w2:key>
+						<w2:key id="bzno" name="사업자등록번호" dataType="text"></w2:key>
+						<w2:key id="elpUserTypCd" name="소송포털사용자유형코드" dataType="text"></w2:key>
+						<w2:key id="elpUserTypNm" name="소송포털사용자유형코드명" dataType="text"></w2:key>
+						<w2:key id="qlfcrAgntQlfcRegNo" name="자격자대리인자격등록번호" dataType="text"></w2:key>
+						<w2:key id="crno" name="법인등록번호" dataType="text"></w2:key>
+						<w2:key id="rprsvPstnNm" name="대표자직위명" dataType="text"></w2:key>
+						<w2:key id="rprsvNm" name="대표자명" dataType="text"></w2:key>
+						<w2:key id="rprsvEnrrno" name="대표자암호화주민등록번호" dataType="text"></w2:key>
+						<w2:key id="rprsvNtnltyCd" name="대표자국적코드" dataType="text"></w2:key>
+						<w2:key id="preCmprhAgreYn" name="사전포괄동의여부" dataType="text"></w2:key>
+						<w2:key id="smsAlrtDvsDts" name="SMS알림구분내역" dataType="text"></w2:key>
+						<w2:key id="emlAlrtDvsDts" name="이메일알림구분내역" dataType="text"></w2:key>
+						<w2:key id="elctnSgntVal" name="전자서명값" dataType="text"></w2:key>
+						<w2:key id="zpcd" name="우편번호" dataType="text"></w2:key>
+						<w2:key id="basAddr" name="기본주소" dataType="text"></w2:key>
+						<w2:key id="dtlAddr" name="상세주소" dataType="text"></w2:key>
+						<w2:key id="rfdactBankCd" name="환급계좌은행코드" dataType="text"></w2:key>
+						<w2:key id="rfndBankEnacno" name="환급은행암호화계좌번호" dataType="text"></w2:key>
+						<w2:key id="rprsvJbgrdCd" name="대표자직급코드" dataType="text"></w2:key>
+						<w2:key id="dlvrZpcd" name="송달우편번호" dataType="text"></w2:key>
+						<w2:key id="dlvrBasAddr" name="송달기본주소" dataType="text"></w2:key>
+						<w2:key id="dlvrDtlAddr" name="송달상세주소" dataType="text"></w2:key>
+						<w2:key id="mblTelno" name="휴대전화번호" dataType="text"></w2:key>
+						<w2:key id="telno" name="전화번호" dataType="text"></w2:key>
+						<w2:key id="sbmsnUserFaxno" name="제출사용자팩스번호" dataType="text"></w2:key>
+						<w2:key id="ntnltyCd" name="국적코드" dataType="text"></w2:key>
+						<w2:key id="rfdactDptrNm" name="환급계좌예금주명" dataType="text"></w2:key>
+						<w2:key id="emlAddr" name="이메일주소" dataType="text"></w2:key>
+						<w2:key id="assiEmlAddr" name="보조이메일주소" dataType="text"></w2:key>
+						<w2:key id="crdcoCd" name="카드사코드" dataType="text"></w2:key>
+						<w2:key id="ecypnCardNo" name="암호화카드번호" dataType="text"></w2:key>
+						<w2:key id="payCardVldPerdMm" name="납부카드유효기간월" dataType="text"></w2:key>
+						<w2:key id="payCardVldPerdYr" name="납부카드유효기간연도" dataType="text"></w2:key>
+						<w2:key id="fctInqInstnYn" name="사실조회기관여부" dataType="text"></w2:key>
+						<w2:key id="fctInqInstnTypCd" name="사실조회유형" dataType="text"></w2:key>
+						<w2:key id="blgtInstnElpUserId" name="소속기관소송포털사용자ID" dataType="text"></w2:key>
+						<w2:key id="lwstRltnrYn" name="소송관계인여부" dataType="text"></w2:key>
+						<w2:key id="pwdHntQstnCd" name="비밀번호힌트질문코드" dataType="text"></w2:key>
+						<w2:key id="pwdIdntyAnsCtt" name="비밀번호확인답변내용" dataType="text"></w2:key>
+						<w2:key id="pubInstnYn" name="공공기관여부" dataType="text"></w2:key>
+						<w2:key id="dspagnNm" name="처분청명" dataType="text"></w2:key>
+						<w2:key id="execrCortCd" name="집행관법원코드" dataType="text"></w2:key>
+						<w2:key id="ppoCd" name="검찰청코드" dataType="text"></w2:key>
+						<w2:key id="preCmprhAgrePerdEndYmd" name="사전포괄동의기간종료일자" dataType="text"></w2:key>
+						<w2:key id="userStatChgYmd" name="사용자상태변경일자" dataType="text"></w2:key>
+						<w2:key id="pwdChgDt" name="비밀번호변경일시" dataType="text"></w2:key>
+						<w2:key id="emlSrvcRcptnYn" name="이메일서비스수신여부" dataType="text"></w2:key>
+						<w2:key id="nsltrSrvcRcptnYn" name="뉴스레터서비스수신여부" dataType="text"></w2:key>
+						<w2:key id="elpUserVtulPin" name="소송포털사용자가상개인식별번호" dataType="text"></w2:key>
+						<w2:key id="elpUserDi" name="소송포털사용자DI" dataType="text"></w2:key>
+						<w2:key id="corpRprsvDi" name="법인대표자DI" dataType="text"></w2:key>
+						<w2:key id="pwUpdDateYn" name="비밀번호갱신필요여부" dataType="text"></w2:key>
+						<w2:key id="zpcdUpdNeedYn" name="우편번호변경필요여부" dataType="text"></w2:key>
+						<w2:key id="elpUserStatCd" name="소송포털사용자상태코드" dataType="text"></w2:key>
+						<w2:key id="elpUserStatNm" name="소송포털사용자상태코드명" dataType="text"></w2:key>
+						<w2:key id="systmUseAgreYn" name="시스템사용동의여부" dataType="text"></w2:key>
+						<w2:key id="gpinRlnmCertYn" name="공공아이핀실명인증여부" dataType="text"></w2:key>
+						<w2:key id="userIpAddr" name="사용자IP주소" dataType="text"></w2:key>
+						<w2:key id="userCntnNcnt" name="사용자접속횟수" dataType="text"></w2:key>
+						<w2:key id="elpUserCntnDt" name="소송포털사용자접속일시" dataType="text"></w2:key>
+						<w2:key id="elpUserBfCntnDt" name="소송포털사용자이전접속일시" dataType="text"></w2:key>
+						<w2:key id="userRandNo" name="생성난수" dataType="number"></w2:key>
+						<w2:key id="currentDatetime" name="현재일시" dataType="text"></w2:key>
+						<w2:key id="elctnLwstObliYn" name="전자소송의무대상여부" dataType="text"></w2:key>
+						<w2:key id="corpBlgtNpplTypCd" name="법인소속인원유형코드" dataType="text"></w2:key>
+						<w2:key id="corpBlgtNpplTypNm" name="법인소속인원유형코드명" dataType="text"></w2:key>
+						<w2:key id="uprUserId" name="상위 사용자ID" dataType="text"></w2:key>
+						<w2:key id="uprUserNm" name="상위 사용자명" dataType="text"></w2:key>
+						<w2:key id="uprBzno" name="상위 사용자 사업자등록번호" dataType="text"></w2:key>
+						<w2:key id="uprUserTypCd" name="상위 소송포털사용자유형코드" dataType="text"></w2:key>
+						<w2:key id="uprUserTypNm" name="상위 소송포털사용자유형코드명" dataType="text"></w2:key>
+						<w2:key id="uprElctnLwstObliYn" name="상위 전자소송의무대상여부" dataType="text"></w2:key>
+						<w2:key id="ownAtho" name="소유권한정보" dataType="text"></w2:key>
+						<w2:key id="ownAthoTxt" name="소유권한정보(텍스트)" dataType="text"></w2:key>
+						<w2:key id="ssoToken" name="ssoToken" dataType="text"></w2:key>
+
+						<w2:key id="cntMyCs" name="나의사건건수" dataType="text"></w2:key>
+						<w2:key id="cntMyDlvr" name="나의송달건수" dataType="text"></w2:key>
+						<w2:key id="cntSgntDmnd" name="서명요청건수" dataType="text"></w2:key>
+						<w2:key id="cntSgntRcptn" name="서명[요청]수신건수" dataType="text"></w2:key>
+						<w2:key id="cntMyCrmcsCs" name="나의형사사건건수(처리할)" dataType="text"></w2:key>
+						<w2:key id="cntAllCrmcsCs" name="나의형사사건건수(전체)" dataType="text"></w2:key>
+						<w2:key id="cntGoaWait" name="지급명령신청서 일괄제출 대기목록 건수" dataType="text"></w2:key>
+						<w2:key id="docTmpr" name="임시저장 서류 건수" dataType="text"></w2:key>
+						<w2:key id="docSgnt" name="전자서명 서류 건수" dataType="text"></w2:key>
+						<w2:key id="docSbmsn" name="제출대기 서류 건수" dataType="text"></w2:key>
+						<w2:key id="docIndpn" name="독립형다건 제출 서류 건수" dataType="text"></w2:key>
+
+						<w2:key id="lat" name="로그인시각(서버)" dataType="text"></w2:key>
+						<w2:key id="ttl" name="세션허용시각" dataType="text"></w2:key>
+						<w2:key id="systmCnvtAfUtilAgreYn" name="시스템전환이후이용동의여부" dataType="text"></w2:key>
+						<w2:key id="respCode" name="처리결과코드" dataType="text"></w2:key>
+						<w2:key id="respMesg" name="처리결과메시지" dataType="text"></w2:key>
+						<w2:key id="crmcsPreCmprhAgreYn" name="형사사전포괄동의여부" dataType="text"></w2:key>
+					</w2:keyInfo>
+					<w2:data use="false"></w2:data>
+				</w2:dataMap>
+				<w2:dataMap baseNode="map" id="dma_param">
+					<w2:keyInfo>
+						<w2:key id="elpUserId" name="사용자아이디" dataType="text"></w2:key>
+						<w2:key id="elpUserPwd" name="비밀번호" dataType="text"></w2:key>
+						<w2:key id="loginType" name="로그인방법" dataType="text"></w2:key>
+						<w2:key id="clientTime" name="현재시각" dataType="text"></w2:key>
+						<w2:key id="apiKey" name="API키" dataType="text"></w2:key>
+						<w2:key id="rtnUrl" name="반환URL" dataType="text"></w2:key>
+					</w2:keyInfo>
+					<w2:data use="true">
+						<elpUserId><![CDATA[]]></elpUserId>
+						<elpUserPwd><![CDATA[]]></elpUserPwd>
+						<loginType><![CDATA[G]]></loginType>
+						<clientTime><![CDATA[0]]></clientTime>
+						<apiKey><![CDATA[]]></apiKey>
+						<rtnUrl><![CDATA[]]></rtnUrl>
+					</w2:data>
+				</w2:dataMap>
+				<w2:dataMap baseNode="map" id="dma_certparam">
+					<w2:keyInfo>
+						<w2:key id="elpUserId" name="사용자아이디" dataType="text"></w2:key>
+						<w2:key id="signVal" name="서명값" dataType="text"></w2:key>
+						<w2:key id="encVid" name="인코딩된 VID" dataType="text"></w2:key>
+						<w2:key id="loginType" name="로그인방법" dataType="text"></w2:key>
+						<w2:key id="clientTime" name="현재시각" dataType="text"></w2:key>
+						<w2:key id="apiKey" name="API키" dataType="text"></w2:key>
+						<w2:key id="rtnUrl" name="반환URL" dataType="text"></w2:key>
+						<w2:key id="uuid" name="기기고유ID" dataType="text"></w2:key>
+					</w2:keyInfo>
+					<w2:data use="true">
+						<elpUserId><![CDATA[]]></elpUserId>
+						<signVal><![CDATA[]]></signVal>
+						<encVid><![CDATA[]]></encVid>
+						<loginType><![CDATA[P]]></loginType>
+						<clientTime><![CDATA[0]]></clientTime>
+						<apiKey><![CDATA[]]></apiKey>
+						<rtnUrl><![CDATA[]]></rtnUrl>
+						<uuid><![CDATA[]]></uuid>
+					</w2:data>
+				</w2:dataMap>
+				<w2:dataMap baseNode="map" id="dma_svrcert">
+					<w2:keyInfo>
+						<w2:key id="svrcert" name="서버인증서스크립트" dataType="text"></w2:key>
+						<w2:key id="respCode" name="처리결과코드" dataType="text"></w2:key>
+					</w2:keyInfo>
+					<w2:data use="false"></w2:data>
+				</w2:dataMap>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+			<xf:submission id="sbm_login1" ref='data:json,["dma_param","dma_certparam"]'
+				target='data:json,[{"id":"dma_user","key":"data.dma_user"}]' action="/psp/psp001/login.on" method="post" mediatype="application/json"
+				encoding="UTF-8" instance="" replace="" errorHandler="" customHandler="" mode="asynchronous" processMsg="로그인 처리중입니다." ev:submit=""
+				ev:submitdone="scwin.processIdLoginDone" ev:submiterror="scwin.processIdLoginError" abortTrigger="">
+			</xf:submission>
+			<xf:submission id="sbm_certlogin" ref="data:json,dma_certparam" target='data:json,[{"id":"dma_user","key":"data.dma_user"}]'
+				action="/psp/psp001/certlogin.on" method="post" mediatype="application/json" encoding="UTF-8" instance="" replace="" errorHandler=""
+				customHandler="" mode="asynchronous" processMsg="인증서 로그인 처리중입니다." ev:submit="" ev:submitdone="scwin.processCertLoginDone"
+				ev:submiterror="" abortTrigger="">
+			</xf:submission>
+			<xf:submission id="sbm_svrcert" ref="data:json,dma_certparam" target='data:json,[{"id":"dma_svrcert","key":"data.dma_svrcert"}]'
+				action="/psp/psp001/svrcert.on" method="post" mediatype="application/json" encoding="UTF-8" instance="" replace="" errorHandler=""
+				customHandler="" mode="asynchronous" processMsg="인증서 처리중입니다." ev:submit="" ev:submitdone="scwin.processSvrCertDone" ev:submiterror=""
+				abortTrigger="">
+			</xf:submission>
+		</xf:model>
+		<script type="javascript" src="/psp/cm/AnySignPlus/anySign4PCInterface.js"></script>
+		<script type="text/javascript" src="/psp/cm/pluginfree/js/nppfs-1.13.0.js" charset="utf-8"></script>
+		<script type="text/javascript" lazy="false"><![CDATA[
+// 페이지 전역변수
+scwin.pageparam = null;
+scwin._svr_cert = null;
+scwin._api_key  = null;
+scwin._intg_inf = null;
+scwin._rtn_url  = null;
+
+
+/**
+ * 로그인 페이지 화면로딩시 처리
+ *
+ * @see     scwin.checkPspPlugins()
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.04.05.               [NELS]최초 생성.
+ *  2025.07.31.               [25A-PSP-0055]로그인 화면의 테스트사용자 계정 정보 삭제  - 테스트계정 표시 로직 삭제 
+ *  2026.05.21.               [26A-PSP-0075] 모바일 사용자등록기능 안내문구 추가
+ * ============= ============ ==========================
+ */
+scwin.onpageload = async function() {
+
+    if (!psp.isMobileApp()) {
+        psp.npPfsStartup(document.formtag, false, false, true, true, "npkencrypt", "on");
+        btn_certlogin.setDisabled(true);
+    }
+    
+    await scwin.initNProtct();  // N protect 초기화
+
+    await pspsoltn.checkAnySignPlugin(function(r) { //인증서 체크
+        _debug("[#onload] ASP체크 콜백 결과 : ", r);       
+        r.indexOf("ANYSIGN4PC") != -1 ? btn_certlogin.setDisabled(false) : btn_certlogin.setDisabled(true) ; // anysign 로딩 확인시 로그인 활성화
+        _debug("[#onload] 로그인 헤더 로고 imglogoOnFocus!");
+        $p.getParentWindow().pfhead02.getWindow().scwin.imglogoOnFocus(); 
+    });
+
+
+    scwin.pageparam = await psp.getPageInit($p);
+    await scscrno.setScPgmId(scwin.pageparam.viewid); //"PSP101M01"
+    
+   
+
+    //scglblo.setScUserId(psp.session()); // preSubmitFunction(psp._sbm_preSubmission) 에서 처리
+    _debug("[#onpageload] scPgmId(viewid) : ", scwin.pageparam.viewid);
+
+    //통합로그인 파라미터 체크
+    var apiKey = scwin.pageparam["ak"];
+    var rtnUrl = scwin.pageparam["ru"];
+    var userId = scwin.pageparam["ui"]; // 같이 사용가능
+    var lgnTyp = scwin.pageparam["lt"]; // 같이 사용가능
+
+    if ( scutilo.isNotEmpty(apiKey) ) {
+        scwin._api_key = scwin.getApiKeyInfo(apiKey, rtnUrl);
+
+        if ( null != scwin._api_key ) {
+            if ( null==rtnUrl ) { rtnUrl = ""; }
+            if ( rtnUrl.indexOf("localhost") < 0 && rtnUrl.indexOf("127.0.0.1") < 0 ) {
+                rtnUrl = scwin._api_key["url"]; //ReturnURL은 API키의 정보로 고정됨
+                _debug("[#_load] rtnUrl : ", rtnUrl);
+            }
+            _debug("[#_load] rtnUrl : ", rtnUrl);
+
+            if ( scutilo.isNotEmpty(apiKey) ) { // 통합로그인 파라미터
+                dma_param.set("apiKey", apiKey);
+                dma_certparam.set("apiKey", apiKey);
+            }
+            if ( scutilo.isNotEmpty(rtnUrl) ) { // 통합로그인 파라미터
+                dma_param.set("rtnUrl", rtnUrl);
+                dma_certparam.set("rtnUrl", rtnUrl);
+            }
+            scwin._rtn_url = rtnUrl;
+        }
+    }
+    /* apiKey 에 대한 리턴 URL 테스트 
+    apiKey = "tANRmaBAZfPto8hcwvaA2gex1PQbxFqUombVC";
+    scwin._api_key = scwin.getApiKeyInfo(apiKey, rtnUrl);
+    rtnUrl = scwin._api_key["url"];
+    _debug("[#_load] TEST rtnUrl : ", rtnUrl);
+    */
+    var uid_lgntyp = psp.getSession("elpUserId,loginType"); //psp.session();
+    var idtpArr = null;
+
+    if ( scutilo.isNotEmpty(uid_lgntyp) ) {
+        idtpArr = uid_lgntyp.split(",");
+        if ( 2<=idtpArr.length && "NotUser" != idtpArr[0]) { //로그인 세션이 있음! "NotUser" 제외
+            if ( scutilo.isNotEmpty(apiKey) && scutilo.isNotEmpty(rtnUrl) ) {
+                var rtnUrl = scwin.getReturnUrl();
+                $p.url(rtnUrl); //window.location.href = rtnUrl;
+                return;
+            }
+
+            var param1 = 'P'==idtpArr[1] ? '(인증서로그인)' : '';
+            scutilo.showMsg(scglblo.MSG.INFO, scutilo.getMsg(pspmsg.PSP.I_0076, param1), //(msg)I_0076: "이미 로그인되어 있습니다. <%s>"
+                function() {
+                    //var prevmenu = JSON.parse( WebSquare.localStorage.getItem("psp_prevmenu") );
+                    var prevmenu = psp.ss.get(psp.LS_KEY_MN_P, true);
+                    if ( null!=prevmenu && undefined!=prevmenu ) {
+                        if(prevmenu.elpScrnId != "10101") { 
+                            psp.onMenuClick(prevmenu); //(참고) psp.loadBizMain(prevmenu);
+                        } else { // prevmenu 가 통합로그인이면 무한반복... 메인으로 유도
+                            psp.go_url("", null, null, false);    
+                        }
+                        
+                    }
+                    else {
+                        psp.go_url("", null, null, false);
+                    }
+                    return;
+                }
+            );
+            btn_login.setDisabled(true);
+            btn_certlogin.setDisabled(true);
+            return;
+        }
+        _debug("[#onload] 세션체크 [elpUserId,loginType]", idtpArr);
+
+        tabctrl.setSelectedTabIndex(0); //디폴트탭지정
+        scwin.setTabTitleOnChange(0); // 탭 속성 타이틀 "(선택)" 텍스트 추가
+        if("NotUser" == idtpArr[0]) {
+            scglblo.setScUserId("");
+            ibx_elpUserIdForCert.setValue("");
+        } else {
+            scglblo.setScUserId(idtpArr[0]);
+            ibx_elpUserIdForCert.setValue(idtpArr[0]);
+        }
+        scwin.tabctrl_onMobileWebChk();
+    }
+    else {
+        tabctrl.setSelectedTabIndex(0); //디폴트탭지정
+        scwin.setTabTitleOnChange(0); // 탭 속성 타이틀 "(선택)" 텍스트 추가
+        scwin.tabctrl_onMobileWebChk();
+        scglblo.setScUserId("");
+        //ibx_elpUserIdForCert.focus();
+        if ( 'G'===lgnTyp ) { // 통합로그인 파라미터(공용)
+            tabctrl.setSelectedTabIndex(1); //G=아이디로그인, P=인증서로그인
+            //ibx_elpUserId.focus();
+        }
+        if ( scutilo.isNotEmpty(userId) ) { // 통합로그인 파라미터(공용)
+            ibx_elpUserIdForCert.setValue(userId);
+            ibx_elpUserId.setValue(userId);
+        }
+    }
+
+    // 아이디저장 cookie 처리
+    if (scutilo.isNotEmpty(WebSquare.localStorage.getItem("savUserId"))) {
+        ibx_elpUserIdForCert.setValue(WebSquare.localStorage.getItem("savUserId"));
+        ibx_elpUserId.setValue(WebSquare.localStorage.getItem("savUserId"));
+        cbx_idSave.setValue("1");
+        cbx_idSaveT2.setValue("1");
+    }
+
+    // 서버인증서를 조회한후 인증서 체크
+    scwin._svr_cert = await pspsoltn.getSvrCert(); //서버인증서를 조회
+    _debug("[#onload] 서버인증서 길이 :", scwin._svr_cert.length);
+    // pspsoltn.checkAnySignPlugin(function(r) { //인증서 체크
+    //     _debug("[#onload] ASP체크 콜백 결과 : ", r);
+    //     _debug("[#onload] 로그인 헤더 로고 imglogoOnFocus!");
+    //     $p.getParentWindow().pfhead02.getWindow().scwin.imglogoOnFocus(); 
+    // });
+
+    //ibx_elpUserIdForCert.focus();
+
+    if ( true==psp.env.isMobileApp() ) {
+        //인증서 탭, 아이디비번 탭의 사용자등록 메시지와 버튼을 숨긴다.
+        //[26A-PSP-0075] 모바일엡의 경우 사용자등록기능 제한 안내문구 표시하고 사용자등록 버튼 숨김 처리함
+//        btn_userReg.getParent().setStyle("display", "none");
+//        btn_userRegT2.getParent().setStyle("display", "none");
+
+        var userRegText = $p.getComponentById("userreg_text");  
+        userRegText.setValue("[사용자등록]은 전자소송포털앱에서는 지원하지 않습니다. PC에서 진행하시기 바랍니다.");
+        var userRegText2 = $p.getComponentById("userreg_text2");  
+        userRegText2.setValue("[사용자등록]은 전자소송포털앱에서는 지원하지 않습니다. PC에서 진행하시기 바랍니다.");
+        btn_userReg.hide()
+        btn_userRegT2.hide();
+
+        //패스워드 입력필드에 모바일용 키패드를 띄운다.
+        const userPwd = document.getElementById("mf_pfwork_ibx_elpUserPwd");
+        const attr = document.createAttribute("data-keypad-theme");
+        attr.value = "mobile";
+        userPwd.setAttributeNode(attr);
+
+        // 모바일인경우 패스워드 입력박스 타입 password로 수정
+        let ibx_elpUserPwdDom = document.getElementById(ibx_elpUserPwd.getID());
+        ibx_elpUserPwdDom.type = 'password';
+        let testR1ToggleDom = document.querySelector("#TEXT_R1_toggle");
+        testR1ToggleDom.remove();
+        // 모바일에서 로그인페이지 오픈시 default로 id/pw 활성화 (앱인증심사기간 전용)
+        // tabctrl.setActiveTab(1);
+    }
+
+    //document.title 설정 ---------------------------------------------------------------------->
+    var document_title = `통합로그인 - 전자소송포털`;
+    document.title = `${document_title}`;
+
+
+};
+scwin.onpageunload = function() {
+    _debug("[101#unload] onpageunload");
+};
+
+/**
+ * 키보드 보안 가상키패드 초기화
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.05.11.   안종광        [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.initNProtct = function(e) {
+    npPfsCtrl.isInstall({
+        success : function(){
+            //alert("키보드 보안프로그램이 설치되어 있습니다.");
+            // npPfsStartup(document.formtag, false, true, true, true, "npkencrypt", "on"); //공탁전용  // (하늘색 배경)
+            psp.npPfsStartup(document.formtag, false, true, true, true, "npkencrypt", "on");
+        },
+        fail : function(){
+            //alert("키보드 보안프로그램을 설치 하지 않고 사용합니다.");
+            // npPfsStartup(document.formtag, false, true, true, true, "npkencrypt", "on");  //공탁전용
+            psp.npPfsStartup(document.formtag, false, false, true, true, "npkencrypt", "on");
+        }
+    });
+
+    //  psp.npPfsStartup(document.formtag, false, true, false, true, "npkencrypt", "on");
+    //  1. form 양식 : 기본값 DOM Document 상의 첫번째 form
+    //  2. 개인방화벽 사용여부 : 기본값 false
+    //  3. 키보드보안 사용여부 : 기본값 false  -  제품 설치 확인 관련 옵션  무조건 에이전트가 설치 되어야  사용 가능 ,
+    //  4. 단말정보수집 사용여부 : 기본값 false
+    //  5. 마우스입력기 사용여부 : 기본값 false
+    //  6. 키보드보안 E2E 필드 설정 속성명 : 기본값 "npkencrypt"
+    //  7. 키보드보안 E2E 필드 설정 속성값: 기본값 "on"
+    //  8. 보안키패드 적용할 웹스퀘어 객체(모바일용)
+    // *** 키보드 보안 사용 true 시 프로그램 설치 되어있지 않으면 설치 페이지로 이동하겠냐는 confirm 발생함
+};
+
+/**
+ * 통합로그인을 위한 파라미터가 전달되면, 통합로그인을 위한 초기화 처리
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.05.11.   안종광        [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.initIntgLogin = function() {
+    // 통합로그인을 위해 타시스템으로부터 유입된 경우
+    var apiKey = scwin.pageparam["ak"];
+    var rtnUrl = scwin.pageparam["ru"];
+    var userId = scwin.pageparam["ui"]; // 같이 사용가능
+    var lgnTyp = scwin.pageparam["lt"]; // 같이 사용가능
+
+    if ( scutilo.isEmpty(apiKey) ) {
+        return null;
+    }
+
+    scwin._api_key = scwin.getApiKeyInfo(apiKey, rtnUrl);
+
+    if ( null==scwin._api_key ) {
+        var emsg = scutilo.getMsg(pspmsg.PSP.W_0336, "통합로그인을 위해 전달된 API키는"); //(msg) W_0336: "<%s> 유효하지 않습니다.",
+        _warn("[#initIntgLogin] 주의) '" + emsg + "', apiKey :", apiKey);
+        scutilo.showMsg(scglblo.MSG.WARN, scutilo.getMsg(pspmsg.PSP.W_0336, "통합로그인을 위해 전달된 API키는"),
+            function() { return null; }
+        );
+        return null;
+    }
+    if ( rtnUrl.indexOf("localhost") < 0 && rtnUrl.indexOf("127.0.0.1") < 0 ) {
+        rtnUrl = scwin._api_key["url"]; //ReturnURL은 API키의 정보로 고정됨
+        _debug("[#initIntgLogin] rtnUrl : ", rtnUrl);
+    }
+    _debug("[#initIntgLogin] rtnUrl : ", rtnUrl);
+
+    if ( scutilo.isNotEmpty(lgnTyp) ) { // 통합로그인 파라미터
+        tabctrl.setSelectedTabIndex('P'==lgnTyp ? 0 : 1); //G=아이디로그인, P=인증서로그인
+    }
+    if ( scutilo.isNotEmpty(userId) ) { // 통합로그인 파라미터
+        ibx_elpUserIdForCert.setValue(userId);
+        ibx_elpUserId.setValue(userId);
+    }
+    if ( scutilo.isNotEmpty(apiKey) ) { // 통합로그인 파라미터
+        dma_param.set("apiKey", apiKey);
+        dma_certparam.set("apiKey", apiKey);
+    }
+    if ( scutilo.isNotEmpty(rtnUrl) ) { // 통합로그인 파라미터
+        dma_param.set("rtnUrl", rtnUrl);
+        dma_certparam.set("rtnUrl", rtnUrl);
+    }
+
+    return { "apiKey": apiKey, "rtnUrl": rtnUrl, "userId": userId, "lgnTyp": lgnTyp };
+}
+
+/**
+ * api키 정보 조회 (synchronous)
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.04.05.   안종광        [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.getApiKeyInfo = function(apiKey, rtnUrl) {
+    _debug("[프로퍼티] (조건)(uprElpPrptId, elpPrptVal) 'psp.intgLgn.apikey', ", apiKey);
+    var prptList = psp.prpt.getPrptListByVal("psp.intgLgn.apikey", apiKey); //149 목록 조회
+    if (null==prptList || prptList.length<1) {
+        scutilo.showMsg(scglblo.MSG.WARN, scutilo.getMsg(pspmsg.PSP.W_0336, "통합로그인을 위해 전달된 API키는"),
+            function() { return null; }
+        );
+        return null;
+    }
+    var prpt = prptList[0];
+    var arr = prpt.pid.split("."); //pid == "psp.intgLgn.apikey.PJG"
+    var sysCd = null!=arr && 4==arr.length ? arr[3] : "";
+
+    // apikey 에 대한 리턴URL 은 config-properties 에서 가져옴. ---------------------------
+    var fppkey = "";
+    if (sysCd == "PGJ") {
+        fppkey = psp.C.FPPKEY_URL_INTGLGN_PGJ;
+    } else if (sysCd == "PGP") {
+        fppkey = psp.C.FPPKEY_URL_INTGLGN_PGP;
+    } else if (sysCd == "SSGO") {
+        fppkey = psp.C.FPPKEY_URL_INTGLGN_SSGO;
+    }
+    var url = psp.prpt.getFilePropVal(fppkey);
+    _debug("[프로퍼티] 'prpt.pid' ===> ", prpt.pid);
+    _debug("[프로퍼티] 'fppkey' ===> ", fppkey);
+    _debug("[프로퍼티] 'url' ===> ", url);
+
+    var apiKeyInfo = {
+        "apiKey": prpt.val,
+        "url": url,
+        "sys": sysCd,
+    };
+    return apiKeyInfo;
+};
+
+/**
+ * 되돌릴URL 정보를 반환
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.05.11.   안종광        [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.getReturnUrl = function(urls, userIp) {
+    var urlParam = scwin.pageparam["ru"];
+    var urlSaved = scwin._api_key.url;
+    var _rtn_url = "";
+    if (urlParam) {
+        _rtn_url = (urlParam.indexOf("localhost")>=0 || urlParam.indexOf("127.0.0.1")>=0 ? urlParam : urlSaved);
+    }
+    if ( scutilo.isNotEmpty(urls) ) {
+        _rtn_url = urls; //전달된 URL이 있으면, 그 정보를 우선으로 함.
+    }
+    if ( 0>_rtn_url.indexOf("?") ) {
+        _rtn_url+= "?";
+    }
+
+    var enUsrIp = scutilo.isNotEmpty(userIp) ? scutilo.encode(userIp) : scutilo.encode(psp.session('userIpAddr'));
+
+    _rtn_url+= _rtn_url.endsWith("?") || _rtn_url.endsWith("&") ? "" : "&";
+    _rtn_url+= "uip=" + enUsrIp;
+    _rtn_url+= "&scotkn=" + psp.session('ssoToken'); // WebSquare.cookie.getCookie('SCOTKN')
+
+    return _rtn_url;
+}
+
+
+/**
+ * 아이디 로그인 클릭 처리
+ *
+ * @see     scwin.processIdLogin()
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.04.05.   안종광        [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.btn_login_onclick = function(e) {
+    // if ( true==psp.env.isMobileApp() ) {         2024.11.30 주석처리     TODO : 라온키패드 적용 후 불필요시 주석 제거
+    //     console.log("mobile login =====>");
+    //     scwin.processIdLoginMobile();
+    // } else {
+        // console.log("pc login =====>");
+        scwin.processIdLogin();
+    // }
+    
+};
+
+/**
+ * 아이디 로그인 처리
+ *
+ * @see     scwin.processIdLoginDone()
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.04.05.   안종광        [NELS]최초 생성
+ *  2025.07.31.   김상미        [25A-PSP-0055]로그인 화면의 테스트사용자 계정 정보 삭제 - 모바일앱인증심사를 위한 임시 인증서로그인처리 정보 삭제
+ * ============= ============ ==========================
+ */
+scwin.processIdLogin = function() {
+     
+    var isOk1 = psp.validate_wm("grp_login_form");
+
+    if ( true !== isOk1 ) {
+        _debug("[PSP101M01#processIdLogin] 저장전 검증결과 : " + isOk1);
+        return false;
+    }
+
+_debug("dma_param.get(elpUserPwd) : ", dma_param.get("elpUserPwd"));
+    dma_param.set("elpUserId", scutilo.getAllTrim(dma_param.get("elpUserId")));
+    dma_param.set("elpUserPwd", scutilo.encode(dma_param.get("elpUserPwd")));
+    //dma_param.set("elpUserPwd", scutilo.encode(data));
+    dma_param.set("loginType", "G");
+    dma_param.set("clientTime", new Date().getTime());
+
+    sbm_login1.action = "/psp/psp001/login.on"
+    com.executeSubmission(sbm_login1);
+}
+
+/**
+ * 아이디 로그인 처리
+ *
+ * @see     scwin.processIdLoginDone()
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.04.05.   안종광        [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.processIdLoginMobile = function() {
+    var isOk1 = psp.validate_wm("grp_login_form");
+
+    if ( true !== isOk1 ) {
+        _debug("[PSP101M01#processIdLogin] 저장전 검증결과 : " + isOk1);
+        return false;
+    }
+
+    var decPwd ;
+
+    $.ajax({
+        url:"/psp/getVal.on",
+        data: $( "#formtag" ).serialize() ,
+        type: "POST",
+        contentType: 'application/x-www-form-urlencoded',
+        success: function(data) {
+            debugger;
+            console.log("getVal.on data = ");
+            console.dir(data);
+            decPwd = data.mf_pfwork_ibx_elpUserPwd;
+            _debug("[decPwd] : " + decPwd);
+
+            scwin.submitData(decPwd) ;
+        },
+        error: function(e) {
+                //
+                alert ( "키보드 보안 암호 처리 실패");
+        },
+    });
+};
+
+/**
+ * Login Submit
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.05.11.   안종광        [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.submitData = function(data) {
+    dma_param.set("elpUserId", scutilo.getAllTrim(dma_param.get("elpUserId")));
+    dma_param.set("elpUserPwd", scutilo.encode(data));
+    dma_param.set("loginType", "G");
+    dma_param.set("clientTime", new Date().getTime());
+/*
+_debug("dma_param.get(elpUserPwd) : ", dma_param.get("elpUserPwd"));
+    dma_param.set("elpUserId", scutilo.getAllTrim(dma_param.get("elpUserId")));
+    dma_param.set("elpUserPwd", scutilo.encode(dma_param.get("elpUserPwd")));
+    //dma_param.set("elpUserPwd", scutilo.encode(data));
+    dma_param.set("loginType", "G");
+    dma_param.set("clientTime", new Date().getTime());
+*/
+    sbm_login1.action = "/psp/psp001/login.on"
+    com.executeSubmission(sbm_login1);
+}
+
+
+
+
+/**
+ * (콜백) 아이디 로그인 완료 처리
+ *
+ * @param   e   트랜잭션 결과
+ * @see     scwin.processIdLogin()
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.04.05.   안종광        [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.processIdLoginDone = function(e) {
+    var _dmauser = dma_user.getJSON();
+    var respCode = _dmauser["respCode"];
+    var respMesg = _dmauser["respMesg"];
+    //var _scotkn = _dmauser['ssoToken']; delete _dmauser['ssoToken'];
+    if ( _debugable() ) { debugger; }
+
+    var r = JSON.parse(e.responseText);
+    respCode = r.data["respCode"];
+    respMesg = r.data["respMesg"];
+
+    if ( "00" === respCode ) {
+        var nowdt = new Date();
+        _dmauser["loginAt"] = nowdt.toISOString();
+        psp._setClntSesn(_dmauser);
+        psp.getUserMenu(true);
+
+        // 통합로그인을 위해 타시스템으로부터 유입된 경우 먼저 체크
+        var apiKey = dma_param.get("apiKey"); //scwin.pageparam["ak"];
+        var rtnUrl = dma_param.get("rtnUrl"); //scwin.pageparam["ru"];
+
+        if ( scutilo.isNotEmpty(apiKey) && scutilo.isNotEmpty(rtnUrl) ) {
+            var rtnUrl = scwin.getReturnUrl(rtnUrl, _dmauser['userIpAddr']);
+            if ( _debugable() ) { debugger; }
+            $p.url(rtnUrl); //window.location.href = rtnUrl; //
+            return;
+        }
+
+        var nextMPgmId = WebSquare.net.paramObj["n"];
+        var qsParam = Object.assign({}, WebSquare.net.paramObj);
+        delete qsParam["m"]; //m은 현재 PSP101M01임. 제거
+
+        if ( scutilo.isNotEmpty(WebSquare.net.paramObj["n"]) ) {
+            if ( scutilo.isNotEmpty(WebSquare.net.paramObj["t"]) ) {
+                qsParam["s"] = WebSquare.net.paramObj["t"];
+            }
+            delete qsParam["n"];
+            delete qsParam["t"];
+            // 사실조회기관등록 화면으로 바로 이동하는 경우
+            if ("PSP131M01" == nextMPgmId) {
+                let pageParam = {};
+                pageParam.fctInqInstnUseStatCd = scwin.pageparam.fctInqInstnUseStatCd;
+                scwin.postProcessLoginCompleted(nextMPgmId, qsParam, pageParam, true);
+            } else {
+                scwin.postProcessLoginCompleted(nextMPgmId, qsParam, null, true); //psp.go_url(nextMPgmId, qsParam, null, true);    
+            }
+        }
+        else {
+            scwin.postProcessLoginCompleted(null, qsParam, null, true); //psp.go_url(null, qsParam, null, true);
+        }
+
+        // 아이디저장 체크 cookie 처리
+        if("1" == cbx_idSaveT2.getValue()) {
+            WebSquare.localStorage.setItem("savUserId", ibx_elpUserId.getValue());      // 아이디저장
+        } else {
+            WebSquare.localStorage.setItem("savUserId","");                             // 아이디저장 제거
+        }
+
+
+    }
+    else {
+        ibx_elpUserPwd.setValue("");
+        _debug("[#sbm_login_done] respCode :", respCode, "/ respMesg :", respMesg);
+        scutilo.showMsg("로그인결과", respMesg, function() { ibx_elpUserId.focus(); });
+        return false;
+    }
+};
+/**
+ * (콜백) 아이디 로그인 통신 오류 처리
+ *
+ * @param   e   트랜잭션 결과
+ * @see     scwin.processIdLogin()
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.04.05.   안종광        [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.processIdLoginError = function(e) {
+    _error("[#processIdLoginError] ", e);
+    var result = JSON.parse(e.responseBody);
+    scutilo.showMsg(scglblo.MSG.ERROR, result.errors.errorMessage, function() { ibx_elpUserId.focus(); ibx_elpUserPwd.setValue(""); });
+}
+/**
+ * 오류메시지 표시
+ *
+ * @param   errmsg  오류메시지
+ * @see     scwin.processIdLoginError()
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.04.05.   안종광        [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.errorMessage = function(errmsg) {
+    if ( scutilo.isEmpty(errmsg) ) {
+        psp.componentById("txt_errmsg").setValue("");
+        psp.componentById("txt_errmsg").hide();
+    }
+    else {
+        psp.componentById("txt_errmsg").setValue(errmsg);
+        psp.componentById("txt_errmsg").show();
+    }
+}
+
+/**
+ * 인증서 [로그인] 클릭
+ *
+ * @param   e   이벤트
+ * @see     scwin.processCertLoginWithCert()
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.04.05.   안종광        [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.btn_certlogin_onclick = function(e) {
+    setTimeout(() => {
+                       scwin.processCertLoginWithCert();  //  PC 인증서 로딩 시간을 맞추기 위해 지연 실행 시킴
+                    }, 300);
+};
+/**
+ * 인증서 로그인 처리
+ *
+ * @see     scwin.processCertLoginDone()
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.04.05.   안종광        [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.processCertLoginWithCert = function() {
+    if ( ! psp.validate_wm("grp_certlogin_form") ) {
+        return false;
+    }
+    if (null==scwin._svr_cert) {
+        scutilo.showMsg(scglblo.MSG.ERROR, pspmsg.PSP.E_0021); // "인증서 서버 설정이 되어 있지 않습니다."
+        return false;
+    }
+
+    dma_certparam.set("elpUserId", scutilo.getAllTrim(dma_certparam.get("elpUserId")));
+    _debug("elpUserId : [", dma_certparam.get("elpUserId") + "]");
+
+    //모바일의 라온인증서 로그인을 위해 기기 고유값(UUID) 지정
+    dma_certparam.set("uuid", psp.env.getUUID());
+    _debug("uuid : [", dma_certparam.get("uuid") + "]");
+
+    // 인증서 서명
+    pspsoltn.openCertf(4194304, "SCMAIN", scwin._svr_cert, "123", 
+        function(signedData, envValue) {
+                dma_certparam.set("signVal", signedData); // 서명값
+                if (psp.env.isMobileApp()) {
+                    envValue = envValue.replaceAll("-", "+").replaceAll("_", "/");
+                    if (envValue.length % 4 != 0) {
+                        envValue += "=".repeat(4 - (envValue.length % 4));
+                    }
+                }
+                dma_certparam.set("encVid", envValue); // VID값
+                com.executeSubmission(sbm_certlogin);
+        },
+        scwin.callbackCertfError
+    );
+    return true;
+}
+/**
+ * (콜백) 인증서 서명 오류시 처리
+ *
+ * @see     scwin.processCertLoginWithCert()
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.04.05.   안종광        [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.callbackCertfError = function(aResult) {
+    var errMsg = aResult.msg + "[Error Code=" + aResult.code + "]";
+    scutilo.showMsg(scglblo.MSG.ERROR, scutilo.getMsg(pspmsg.PSP.E_0000, '인증서 로그인 처리중 오류가 발생하였습니다!'));
+    _error(scutilo.getMsg(pspmsg.PSP.E_0000, '인증서 로그인 처리중 오류가 발생하였습니다!'));
+    _error(errMsg); //com.win.alert("Sign_without_vid_web error!!!  \n" + errMsg);
+/*  //Non-ActiveX 불필요
+    //ClearCache();
+    if (aResult.code != -1201 && aResult.code != 128) {
+        flg = false; // return false;
+    } else {
+        flg = false; // return false;
+    }
+*/
+    return false;
+}
+/**
+ * (콜백) 인증서 로그인 성공후 처리
+ *
+ * @param   e   트랜잭션 결과
+ * @see     scwin.processIdLogin()
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.04.05.   안종광        [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.processCertLoginDone = function(e) {
+    var _dmauser = dma_user.getJSON();
+    var respCode = _dmauser["respCode"];
+    var respMesg = _dmauser["respMesg"];
+
+    var r = JSON.parse(e.responseText);
+    respCode = r.data["respCode"];
+    respMesg = r.data["respMesg"];
+    if ( _debugable() ) { debugger; }
+
+    if ( "00" === respCode ) {
+        psp._setClntSesn(_dmauser);
+        psp.getUserMenu(true);
+
+        // 통합로그인을 위해 타시스템으로부터 유입된 경우 먼저 체크
+        var apiKey = dma_certparam.get("apiKey");
+        var rtnUrl = dma_certparam.get("rtnUrl");
+
+        if ( scutilo.isNotEmpty(apiKey) && scutilo.isNotEmpty(rtnUrl) ) {
+            var rtnUrl = scwin.getReturnUrl(rtnUrl, _dmauser['userIpAddr']);
+            if ( _debugable() ) { debugger; }
+            $p.url(rtnUrl); //window.location.href = rtnUrl; //
+            return;
+        }
+
+        var nextMPgmId = WebSquare.net.paramObj["n"];
+        var qsParam = Object.assign({}, WebSquare.net.paramObj);
+
+        if ( scutilo.isNotEmpty(nextMPgmId) ) {
+            var nextSPgmId = WebSquare.net.paramObj["t"];
+            if ( scutilo.isNotEmpty(nextSPgmId) ) {
+                qsParam["s"] = nextSPgmId;
+            }
+            delete qsParam["n"];
+            delete qsParam["t"];
+            // 사실조회기관등록 화면으로 바로 이동하는 경우
+            if ("PSP131M01" == nextMPgmId) {
+                let pageParam = {};
+                pageParam.fctInqInstnUseStatCd = scwin.pageparam.fctInqInstnUseStatCd;
+                scwin.postProcessLoginCompleted(nextMPgmId, qsParam, pageParam, true);
+            } else {
+                scwin.postProcessLoginCompleted(nextMPgmId, qsParam, null, true); //psp.go_url(nextMPgmId, qsParam, null, true);    
+            }
+        }
+        else {
+            delete qsParam["m"];
+            scwin.postProcessLoginCompleted(null, qsParam, null, false); //psp.go_url(null, qsParam, null, false); //true
+        }
+
+        if("1" == cbx_idSave.getValue()) {
+            WebSquare.localStorage.setItem("savUserId", ibx_elpUserIdForCert.getValue());  // 아이디저장
+        } else {
+            WebSquare.localStorage.setItem("savUserId","");                                // 아이디저장 제거
+        }
+    }
+    else {
+        _debug("[#인증서로그인결과] respCode :", respCode, "/ respMesg :", respMesg);
+        scutilo.showMsg("로그인결과", respMesg, function() { ibx_elpUserIdForCert.focus(); });
+        return false;
+    }
+};
+
+/**
+ * 로그인 성공후, 페이지 이동전, 공통적인 처리를 위한 브릿지 함수
+ * 1) [나의사건건수, 나의송달건수] 조회하여 세션갱신
+ * (주의) 이 프로세스에서 오류는 스킵처리
+ *
+ * @see     scwin.processCertLoginDone(), scwin.processIdLoginDone(),
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.11.17.   안종광        [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.postProcessLoginCompleted = function(mPgmId, queryParam, objParam, keepCurrSsParam) {
+    try {
+        //[스토리지공유]동일 도메인의 다른 탭에 로그인 요청(2024-03-26)
+        psp.ls.set("REQUESTING_LOGIN", psp.ss.get(psp.LS_KEY_USER, true));
+        psp.ls.remove("REQUESTING_LOGIN");
+        _info("[#postProcessLoginCompleted]REQUESTING_LOGIN 요청");
+
+        com.executeAjax({
+            action: psp.CONTEXT_ROOT+"/lawsuit/selectMyCsDlvrCnt.on",
+            mode: "synchronous",
+            method: 'POST',
+            mediatype: gcm.DEFAULT_OPTIONS_MEDIATYPE,
+            requestData: JSON.stringify({"dma_param":{}}),
+            success: function(_data) {
+                dmaResult = _data.responseJSON.data.dma_result;
+                try {
+                    _info("◀ [나의사건건수, 나의송달건수] 조회 결과 ▶", dmaResult);
+                    psp._updtClntSesn("cntMyCs",   dmaResult["cntMyCs"]);
+                    psp._updtClntSesn("cntMyDlvr", dmaResult["cntMyDlvr"]);
+                    //alert(JSON.stringify(dmaResult));
+                }
+                catch(e) {
+                    _warn("[나의사건건수, 나의송달건수] 조회결과 (오류) ", e.message);
+                }
+            },
+        });
+    }
+    catch(e) {
+        _warn("◀ ERROR ▶", e.message);
+    }
+    if ( scutilo.isEmpty(mPgmId) ) {
+        var favMenuLst = psp.getFavMenu("02", true);
+        _info("◀ [나의시작메뉴] 조회 결과 ▶", favMenuLst);
+        if ( null!=favMenuLst && favMenuLst.length>0 && "Y"==favMenuLst[0]["bgngYn"] ) {
+            mPgmId = favMenuLst[0]["pgmUrl"]; //나의시작메뉴로 이동
+        }
+    }
+    psp.go_url(mPgmId, queryParam, objParam, keepCurrSsParam);
+}
+
+/**
+ * 아이디찾기 화면 이동
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.05.22.   주근영        [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.btn_searchId_onclick = function() {
+    psp.go_url("PSP112M01");
+};
+
+/**
+ * 비밀번호찾기 화면 이동
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.05.22.   주근영        [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.btn_searchPwd_onclick = function() {
+    psp.go_url("PSP112M03");
+};
+
+/**
+ * 사용자등록 화면 이동
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.05.22.   주근영        [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.btn_userReg_onclick = function(e) {
+    psp.go_url("PSP102M01");
+};
+scwin.btn_userRegT2_onclick = function(e) {
+    psp.go_url("PSP102M01");
+};
+
+
+/**
+ * 모바일웹(web) 접속시 인증서로그인 제한(모바일앱(app) 설치로 유도) -> 아이디 로그인으로 이동
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2024.01.29.   김기석        [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.tabctrl_onMobileWebChk = function() {
+
+_debug("[scwin.tabctrl_onMobileWebChk] ======> ");
+
+    // (참조메시지) C_0104: "모바일앱(App) 설치후 사용할 수 있는 메뉴(화면)입니다.\n앱(App) 설치를 진행하시겠습니까?"
+    // 모바일웹인 경우 서류화면이동 제한(@2023-12)
+    if ( true==psp.env.isMobileWeb() )
+    {
+        var mWebMsg = "C_0104";
+        _debug("[#g_p_i] 모바일웹제한메시지 :", mWebMsg);
+        if ( scutilo.isNotEmpty(mWebMsg) ) {
+            //scutilo.showMsg(scglblo.MSG.INFO, mWebMsg);
+            // (참조메시지) C_0104: "모바일앱(App) 설치후 사용할 수 있는 메뉴(화면)입니다.\n앱(App) 설치를 진행하시겠습니까?"
+            scutilo.showConfirm(scglblo.MSG.CONFIRM, scutilo.getMsg(pspmsg.PSP.C_0104), function(result) {
+                if ( result.clickValue) {
+                    window.self.location = "mcsscourt://"; //param : 실행시 파라미터를 넘길 경우
+                    setTimeout(() => {
+                        alert("추후 앱스토어에 정식 등록되면 설치화면으로 이동."); //설치 URL로 수정 예정 (iOS, android 다름)
+                        psp.go_url(); //TODO
+                    }, 200);
+                }
+                else {
+                    //tabctrl.setSelectedTabIndex(1); //G=아이디로그인, P=인증서로그인
+                    //ibx_elpUserId.focus();
+                    psp.go_url();
+                }
+            });
+            return false; //서류 화면이동을 처리하지 않음
+        }
+    }
+
+};
+
+/**
+ * 인증서로그인 탭 선택시 모바일웹(web) 접속 체크
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2024.01.29.   김기석        [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.tabctrl_onchange = function(tabID,idx,userTabID) {
+
+    scwin.setTabTitleOnChange(idx); // 탭 속성 타이틀 "(선택)" 텍스트 추가
+
+    if(0 == idx) {
+        scwin.tabctrl_onMobileWebChk();
+    }
+};
+
+/**
+ * 탭 속성 타이틀 "(선택)" 텍스트 추가
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2024.08.06.   김기석        [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.setTabTitleOnChange = function(idx, title = '선택됨') {
+
+    var tabCnt = tabctrl.getTabCount();
+    var titleStr  = "";
+    var pTabId = null;
+
+    for(i=0; i<tabCnt; i++) {
+        pTabId = "mf_pfwork_tabctrl_tab_" + tabctrl.getTabID(i) + "_tabHTML";
+        if(i == idx) {
+            titleStr = title;
+        } else {
+            titleStr = tabctrl.getLabelText(i);
+        }
+        document.getElementById(pTabId).setAttribute('title',titleStr);
+    }
+};
+
+
+
+
+
+
+scwin.btn_certGdnc_onclick = function(e) {
+    psp.go_url("PSP720M02");
+};
+
+
+/**
+ * 인증서ID 입력 후 엔터키
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2024.01.29.   김기석        [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.ibx_elpUserIdForCert_onkeyup = function(e) {
+    if(e.keyCode == 13) {
+
+        if (scutilo.isEmpty(ibx_elpUserIdForCert.getValue())) {
+
+            scutilo.showMsg(scglblo.MSG.INFO, "공동인증서 사용자ID를 입력하십시요.", function() {
+                    ibx_elpUserIdForCert.focus();
+                    return false;
+                });
+            
+        }
+
+        scwin.processCertLoginWithCert(); 
+    }
+
+};
+
+
+/**
+ * 사용자ID 입력 후 엔터키
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2024.01.29.   김기석        [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.ibx_elpUserId_onkeyup = function(e) {
+
+    if(e.keyCode == 13) {
+
+        if (scutilo.isEmpty(ibx_elpUserId.getValue())) {
+
+            scutilo.showMsg(scglblo.MSG.INFO, "사용자ID를 입력하십시요.", function() {
+                    ibx_elpUserId.focus();
+                    return false;
+                });
+            
+        } else {
+            ibx_elpUserPwd.focus();
+        }
+
+    }
+};
+
+/**
+ * 비밀번호 입력 후 엔터 처리
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2024.04.17.   김기석        [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+scwin.ibx_elpUserPwd_onkeydown = async function(e) {
+
+    if (e.keyCode == 13) {
+
+        if (scutilo.isEmpty(ibx_elpUserPwd.getValue())) {
+
+            await scutilo.showMsg(scglblo.MSG.INFO, "비밀번호를 입력하십시요.", function() {
+                    ibx_elpUserPwd.focus();
+                    return false;            
+                });
+            
+        } else {
+            scwin.processIdLogin();
+        }       
+        
+    }
+
+};
+
+/**
+ * 비밀번호 포커스시 키패드 보이기
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  205.01.13.   이상엽        [NELS]최초 생성
+ * ============= ============ ==========================
+ */
+/*
+scwin.ibx_elpUserPwd_onfocus = function(e) {
+    $h.mtranskey.showSecureKeypad((result)=>{
+        dma_param.set("elpUserPwd", result.data.plainData);
+        debugger;
+    },{algorithmType:2});
+    // ibx_elpUserPwd.bind(eventType, function)
+};
+*/]]></script>
+		<style type="text/css"><![CDATA[
+
+]]></style>
+	</head>
+
+
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+
+        <xf:group id="" class="container inner">
+            <xf:group style="" id="" class="log_content login_con">
+                <w2:textbox tagname="h1" style="" id="" label="통합로그인" class="tit"></w2:textbox>
+                <!--
+                <w2:textbox class="con_txt mb20 fs20" escape="false" id="txt_errmsg" label="！ 아이디 또는 비밀번호가 일치하지 않습니다." style="background:red; color:#FFFFFF; padding: 10px;" tagname="p"></w2:textbox>
+                -->
+                <xf:group style="" id="" class="tabs">
+                    <w2:tabControl confirmTrueAction="exist" adaptive="layout" confirmFalseAction="new" useTabKeyOnly="true"
+                        adaptiveThreshold="1023" useMoveNextTabFocus="false" useConfirmMessage="false" alwaysDraw="false"
+                        id="tabctrl" class="tab ty1" style="" ev:onchange="scwin.tabctrl_onchange">
+                        <w2:tabs disabled="false" style="" id="tabs1" label="인증서"></w2:tabs>
+                        <w2:tabs disabled="false" style="" id="tabs2" label="아이디/비밀번호"></w2:tabs>
+                        <w2:content alwaysDraw="true" style="" id="content1" class="con">
+                            <w2:textbox style="" id="" label="&lt;span&gt;인증서&lt;/span&gt;" class="login_formTit" escape="false"></w2:textbox>
+                            <xf:group style="" id="grp_certlogin_form" class="login_form">
+                                <xf:input style="" id="ibx_elpUserIdForCert" placeholder="아이디" title="아이디" class="inp dsD" maxlength="30" minlength="5" mandatory="true" userData1="trim=false,xss=false" ref="data:dma_certparam.elpUserId" ev:onkeyup="scwin.ibx_elpUserIdForCert_onkeyup"></xf:input>
+                                <xf:trigger style="" id="btn_certlogin" type="button" class="btn_cm lg confirm" ev:onclick="scwin.btn_certlogin_onclick">
+                                    <xf:label><![CDATA[로그인]]></xf:label>
+                                </xf:trigger>
+                                <xf:group style="" id="" class="idpw_txt">
+                                    <xf:select appearance="full" class="chk " cols="" falseValue="0" id="cbx_idSave" ref="" renderType="checkboxgroup" rows="" selectedindex="1" style="" ev:onviewchange="scwin.cbx_idSave_onviewchange">
+                                        <xf:choices>
+                                            <xf:item>
+                                                <xf:label><![CDATA[아이디저장]]></xf:label>
+                                                <xf:value><![CDATA[1]]></xf:value>
+                                            </xf:item>
+                                        </xf:choices>
+                                    </xf:select>
+                                    <w2:anchor outerDiv="false" style="" id="btn_searchId" class="login_id "
+                                        ev:onclick="scwin.btn_searchId_onclick">
+                                        <xf:label><![CDATA[아이디찾기]]></xf:label>
+                                    </w2:anchor>
+                                    <w2:anchor outerDiv="false" style="" id="btn_searchPwd" class="login_pw txt_br"
+                                        ev:onclick="scwin.btn_searchPwd_onclick">
+                                        <xf:label><![CDATA[비밀번호 찾기]]></xf:label>
+                                    </w2:anchor>
+
+                                </xf:group>
+                            </xf:group>
+                            <xf:group style="" id="" class="info_list tybg2 mb0">
+                                <xf:group tagname="ul" style="" id="">
+                                    <xf:group tagname="li" style="" id="" class="list">
+                                        <w2:span style="" id="" label="아이디를 입력 후 로그인 버튼 클릭 시 인증창이 팝업됩니다." class="txt "></w2:span>
+                                    </xf:group>
+                                    <xf:group tagname="li" style="" id="" class="list">
+                                        <w2:span style="" id="" label="실지명의 확인 가능한 전자서명 인증서(이하 '인증서'라 함)에 대하여 안내해드립니다." class="txt"></w2:span>
+                                        <xf:group style="" id="" class="btn_infcm_links dsInb">
+                                            <xf:trigger style="" id="btn_certGdnc" type="button" class="btn_infcm link ml10" ev:onclick="scwin.btn_certGdnc_onclick">
+                                            <xf:label><![CDATA[인증서안내 ]]></xf:label>
+                                            </xf:trigger>
+                                            <w2:span style="" id="" label="" class="btn_link_arw"></w2:span>
+                                        </xf:group>
+                                    </xf:group>
+                                    <xf:group tagname="li" style="" id="" class="list">
+                                        <w2:span style="" id="userreg_text" label="통합회원으로 사용자 등록 하시겠습니까?" class="txt"></w2:span>
+                                        <xf:trigger style="" id="btn_userReg" type="button" class="btn_infcm ml10" ev:onclick="scwin.btn_userReg_onclick">
+                                            <xf:label><![CDATA[사용자등록]]></xf:label>
+                                        </xf:trigger>
+                                    </xf:group>
+                                    <xf:group tagname="li" style="" id="" class="list"></xf:group>
+                                </xf:group>
+                            </xf:group>
+                        </w2:content>
+                        <w2:content alwaysDraw="true" style="" id="content2" class="con">
+                            <w2:textbox style="" id="" label="&lt;span&gt;아이디/비밀번호&lt;/span&gt;" class="login_formTit" escape="false"></w2:textbox>
+                            <xf:group style="" id="grp_login_form" class="login_form">
+                                
+                                <w2:tag id="htmlTag" style="">
+                                    <form name="formtag" id="formtag"  method="post" style="position: relative;">
+                                        <xf:input id="ibx_elpUserId" placeholder="아이디" title="아이디" class="inp dsD mb5" initValue="" maxlength="30" minlength="5" mandatory="true" userData1="trim=false,xss=false" ref="data:dma_param.elpUserId" ev:onkeyup="scwin.ibx_elpUserId_onkeyup"></xf:input>
+                                        <!--
+                                        <xf:secret style="" id="ibx_elpUserPwd" placeholder="비밀번호" title="비밀번호" class="inp dsD" initValue="" mandatory="true" maxlength="30" minlength="8" invalidMessage="비밀번호를 정확히 입력하세요." ref="data:dma_param.elpUserPwd"></xf:secret>
+                                         -->
+                                        <xf:input id="ibx_elpUserPwd" class="inp dsD" placeholder="비밀번호"
+                                                  title="비밀번호" initValue="" ref="data:dma_param.elpUserPwd" maxlength="15" mandatory="true" allowChar="" style="-webkit-text-security:disc;" dataType="text" ltrim="true" rtrim="true" type="text" ev:onkeydown="scwin.ibx_elpUserPwd_onkeydown" ev:onfocus="scwin.ibx_elpUserPwd_onfocus">
+                                            <w2:attributes>
+                                                <w2:data-keypad-type>alpha</w2:data-keypad-type>
+                                                <w2:data-keypad-theme>default</w2:data-keypad-theme>
+                                                <w2:npkencrypt>on</w2:npkencrypt>
+                                                <w2:data-keypad-useyn-type>toggle</w2:data-keypad-useyn-type>
+                                                <w2:data-keypad-useyn-input>TEXT_R1_toggle</w2:data-keypad-useyn-input>
+                                                <w2:data-keypad-next>__hide__</w2:data-keypad-next>
+                                             </w2:attributes>
+                                        </xf:input>
+                                        <img id="TEXT_R1_toggle" src="/psp/cm/pluginfree/icon/icon_mouse_off.gif" style="position: absolute; top: 63px; right: 14px;"/>
+                                    </form>
+                                </w2:tag>
+                                <xf:trigger style="" id="btn_login" type="button" class="btn_cm lg confirm" title="로그인" ev:onclick="scwin.btn_login_onclick">
+                                    <xf:label><![CDATA[로그인]]></xf:label>
+                                </xf:trigger>
+                                <xf:group style="" id="" class="idpw_txt">
+                                    <xf:select appearance="full" class="chk " cols="" falseValue="0" id="cbx_idSaveT2" ref="" renderType="checkboxgroup" rows="" selectedindex="1" style="">
+                                        <xf:choices>
+                                            <xf:item>
+                                                <xf:label><![CDATA[아이디저장]]></xf:label>
+                                                <xf:value><![CDATA[1]]></xf:value>
+                                            </xf:item>
+                                        </xf:choices>
+                                    </xf:select><w2:anchor outerDiv="false" style="" id="" class="login_id " ev:onclick="scwin.btn_searchId_onclick">
+                                        <xf:label><![CDATA[아이디찾기]]></xf:label>
+                                    </w2:anchor>
+                                    <w2:anchor outerDiv="false" style="" id="" class="login_pw txt_br" ev:onclick="scwin.btn_searchPwd_onclick">
+                                        <xf:label><![CDATA[비밀번호 찾기]]></xf:label>
+                                    </w2:anchor>
+
+                                </xf:group>
+                            </xf:group>
+                            <xf:group style="" id="" class="info_list tybg2 mb0">
+                                <xf:group tagname="ul" style="margin-bottom: 35px !important;" id="">
+                                    <xf:group tagname="li" style="" id="" class="list"></xf:group>
+                                    <xf:group tagname="li" style="" id="" class="list">
+                                        <w2:span style="" id="" label="인증서 만료 등으로 로그인이 되지 않는 경우, 아이디/비밀번호로 로그인한 후 인증서를 갱신하시기 바랍니다." class="txt"></w2:span>
+                                        <xf:group style="" id="" class="btn_infcm_links dsInb">
+                                            <xf:trigger style="" id="" type="button" class="btn_infcm link ml10" ev:onclick="scwin.btn_certGdnc_onclick">
+                                                <xf:label><![CDATA[인증서안내 ]]></xf:label>
+                                            </xf:trigger>
+                                            <w2:span style="" id="" label="Insert Text" class="btn_link_arw"></w2:span>
+                                        </xf:group>
+                                    </xf:group>
+                                    <xf:group tagname="li" style="" id="grp_userRegT2" class="list">
+                                        <w2:span style="" id="userreg_text2" label="통합회원으로 사용자 등록 하시겠습니까?" class="txt"></w2:span>
+                                        <xf:trigger style="" id="btn_userRegT2" type="button" class="btn_infcm ml10" ev:onclick="scwin.btn_userRegT2_onclick">
+                                            <xf:label><![CDATA[사용자등록]]></xf:label>
+                                        </xf:trigger>
+                                    </xf:group>
+                                </xf:group>
+                            </xf:group>
+
+                        </w2:content>
+                    </w2:tabControl>
+
+                            <!-- 공동인증서 테스트영역(시작)  -->
+                            <!-- 공동인증서 테스트영역(끝)  -->
+                </xf:group>
+            </xf:group>
+        </xf:group>
+
+</body>
+</html>

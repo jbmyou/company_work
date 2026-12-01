@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+#PSPC7PF03.xml : 제증명-전자소송동의
+
+============ ============ ==========================
+ Date         Author       Description
+============ ============ ==========================
+2023.05.09.   서인호       [NELS]최초 생성
+2023.08.28.   승형우       소스 수정 및 보완
+============ ============ ==========================
+-->
+<html xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:ev="http://www.w3.org/2001/xml-events"
+    xmlns:w2="http://www.inswave.com/websquare" xmlns:xf="http://www.w3.org/2002/xforms">
+    <head meta_screenName="제증명-전자소송동의" meta_vertical_guides="" meta_horizontal_guides="">
+        <w2:type>DEFAULT</w2:type>
+        <w2:buildDate/>
+        <xf:model>
+            <xf:instance>
+                <data xmlns="" />
+            </xf:instance>
+            <w2:dataCollection baseNode="map">
+            </w2:dataCollection>
+            <w2:workflowCollection></w2:workflowCollection>
+        </xf:model>
+        <script src="/psp/cm/js/biz/pspdoc.js" scopeExternal="true" cache="false"/>
+        <script type="text/javascript" lazy="false"><![CDATA[
+/**
+ * PSPC7PF03.xml : 제증명-전자소송동의
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.05.08.   서인호       [NELS]최초 생성
+ *  2023.08.28.   승형우       소스 수정 및 보완
+ * ============= ============ ==========================
+ */    
+
+/* 화면 변수 */
+scwin.pgmId = "PSPC7PF03";  //현재 프레임 ID
+scwin.dmaDocmt = null;      //(현재 서브프레임) 부모창의 "dma_docmt" 데이터맵 참조
+scwin.subparam = null;      //onload 때 서브프레임으로서 가져오는 param
+scwin.txOpts = null;        //호출하는 부모 프레임ID에서 전달하는 옵션값
+scwin.subResult = {         //부모 프레임에 전달할 옵션 값
+    "elpEcdocNo": scutilo.isEmpty(scwin.dmaDocmt) ? "" : scwin.dmaDocmt.get("elpEcdocNo"),
+    "_pgmId": scwin.pgmId,
+    "wfmId": $p.getFrameId(),
+    "txIsTmpr": scutilo.isEmpty(scwin.txOpts) ? "" : scwin.txOpts["txIsTmpr"],
+    "successYn": "",
+    "errorMsg": "",
+};
+
+/**
+ * 화면 pageload 이벤트
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.05.08.   서인호       [NELS]최초 생성
+ *  2023.08.28.   승형우       소스 수정 및 보완
+ * ============= ============ ==========================
+ */
+scwin.onpageload = function() {
+    // 서브 프레임 기본 설정
+    scwin.subparam = psp.getSubPageInit($p);
+    scwin.pageparam = psp.getPageInit($p);
+    scscrno.setScPgmId(scwin.pageparam.pPgmId);
+
+    scwin.dmaDocmt = psp.componentById("dma_docmt", "pfwork");
+
+    // 부모프레임에 dma_docmt를 가져오지 못한다면 에러 처리
+    if(scutilo.isEmpty(scwin.dmaDocmt)) {
+        scutilo.showMsg(scglblo.MSG.ERROR, scutilo.getMsg(pspmsg.PSP.E_0400, '화면 로드')); // E_0400: "<%s> 처리 중 오류가 발생하였습니다."
+        _error(scwin.pgmId, "프레임이 부모프레임의 dma_docmt를 가져오지 못했습니다.");
+        return false;
+    }
+};
+
+/**
+ * 저장
+ *
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.05.08.   서인호       [NELS]최초 생성
+ *  2023.08.28.   승형우       소스 수정 및 보완
+ * ============= ============ ==========================
+ */
+scwin.dsfn_save = function(txOpts) {
+    if(!scwin.dsfn_validate()) {
+        return false;
+    }
+    
+    // scwin.txOpts 설정
+    scwin.txOpts = null;
+    if(null != txOpts) {
+        scwin.txOpts = txOpts; //호출하는 부모[형제] 프레임ID에서 전달하는 옵션값 (@see scwin.txOpts)
+
+        if(scutilo.isNotEmpty(scwin.txOpts["txCallback"])) {
+            var callbackFnNm = scwin.txOpts["txCallback"];
+            var callbackFn = pspdoc.getFuncByNm(callbackFnNm, null); //부모창의 callbackFnNm를 구함
+            scwin.subResult["successYn"] = "Y";
+            try {
+                callbackFn.call(null, scwin.subResult);
+            } catch(e) {
+                scutilo.showMsg(scglblo.MSG.WARN, scutilo.getMsg(pspmsg.PSP.E_0400, "등록")); //"<%s> 처리중 오류가 발생하였습니다."
+                _debug(e.errorMessage);
+            }
+        }
+        scwin.txOpts = null; //모든 처리후 전역변수를 초기화함.
+    }
+};
+
+/**
+ * validation
+ * ============= ============ ==========================
+ *  Date          Author       Description
+ * ============= ============ ==========================
+ *  2023.05.08.   서인호       [NELS]최초 생성
+ *  2023.08.28.   승형우       소스 수정 및 보완
+ * ============= ============ ==========================
+ */
+scwin.dsfn_validate = function() {
+    if("Y" != cbx_elctnLwstAgre.getValue()) {
+        scutilo.showMsg(scglblo.MSG.WARN, scutilo.getMsg(pspmsg.PSP.W_0128), function(p){
+            cbx_elctnLwstAgre.focus();
+        }); //"전자소송 진행에 동의해주십시오."
+        return false;
+    }
+    return true;
+};
+]]></script>
+    </head>
+    <body ev:onpageload="scwin.onpageload">
+        <xf:group style="padding-bottom: 50px;" id="grp_contents" class="info_list tybg2">
+            <w2:span
+                label='&lt;font style="color:#0000FF"&gt;전자소송시스템을 이용하여 제증명 신청 및 발급을 수행하고자 할 경우에는 반드시 해당 사건에 관하여 제증명 신청 및 발급 절차에 관한 전자소송 동의(이하 “제증명 발급 동의”라고 칭함)를 하여야 합니다.&lt;/font&gt;&lt;br/&gt;제증명 발급 동의를 한 경우에는 &lt;font style="color:#0000FF"&gt;제증명신청서를 전자소송시스템을 이용하여 전자문서로 제출하여야 합니다.&lt;/font&gt;&lt;br/&gt;제증명 발급 동의를 한 소송관계인에 대하여는 &lt;font style="color:#669900"&gt;제증명 신청서를 전자소송시스템에 등재하고 법원의 신청서 검토를 거친 후 전자우편으로 발급결과(발급 또는 발급불가)를 통지&lt;/font&gt;하게 되며, 발급완료된 제증명을 전자소송시스템을 통해 출력받게 됩니다.'
+                style="" id="" escape="false">
+            </w2:span>
+            <xf:group style="float:right;margin-top: 15px;">
+                <xf:select selectedindex="-1" id="cbx_elctnLwstAgre" appearance="full" style="height:21px;" cols="1" rows="" ref="" mandatory="true">
+                    <xf:choices>
+                        <xf:item>
+                            <xf:label><![CDATA[이 사건의 제증명 신청 및 발급 절차에 관하여 전자소송시스템을 이용한 진행에 동의합니다.]]></xf:label>
+                            <xf:value><![CDATA[Y]]></xf:value>
+                        </xf:item>
+                    </xf:choices>
+                </xf:select>
+            </xf:group>
+        </xf:group>
+    </body>
+</html>
