@@ -1,0 +1,353 @@
+{
+  "단계": "송달 제출",
+  "index": "0",
+  "외부처리시작": true,
+  "인증단계": "첫 인증창 취소 완료; 비밀번호 입력 전",
+  "오류종류": "TimeoutException",
+  "오류": "Message: \n",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\DATA\\AppData\\Local\\Temp\\ipykernel_22016\\1574389191.py\", line 522, in 증명원일괄신청\n    제출및인증()\n  File \"C:\\Users\\DATA\\AppData\\Local\\Temp\\ipykernel_22016\\1574389191.py\", line 423, in 제출및인증\n    문서제출버튼클릭()\n  File \"C:\\Users\\DATA\\AppData\\Local\\Temp\\ipykernel_22016\\1574389191.py\", line 406, in 문서제출버튼클릭\n    클릭(끝선택자('_btn_docmtSbmsn'))\n  File \"C:\\Users\\DATA\\AppData\\Local\\Temp\\ipykernel_22016\\1574389191.py\", line 101, in 클릭\n    element = WebDriverWait(driver, 요소대기초, ignored_exceptions=(StaleElementReferenceException, TimeoutException)).until(unobstructed)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"c:\\Users\\DATA\\AppData\\Local\\anaconda3\\envs\\py_312\\Lib\\site-packages\\selenium\\webdriver\\support\\wait.py\", line 138, in until\n    raise TimeoutException(message, screen, stacktrace)\nselenium.common.exceptions.TimeoutException: Message: \n\n",
+  "요소": [
+    {
+      "tag": "input",
+      "id": "mf_pfheader_btn_extTime",
+      "표시": true,
+      "활성": true
+    },
+    {
+      "tag": "input",
+      "id": "mf_pfheader_btn_zoomUp",
+      "표시": true,
+      "활성": true
+    },
+    {
+      "tag": "input",
+      "id": "mf_pfheader_btn_zoomDown",
+      "표시": true,
+      "활성": true
+    },
+    {
+      "tag": "input",
+      "id": "mf_pfheader_wq_uuid_54",
+      "표시": false,
+      "활성": true
+    },
+    {
+      "tag": "select",
+      "id": "mf_pfheader_wq_uuid_56",
+      "표시": false,
+      "활성": true
+    },
+    {
+      "tag": "input",
+      "id": "mf_pfheader_wq_uuid_59",
+      "표시": false,
+      "활성": true
+    },
+    {
+      "tag": "input",
+      "id": "mf_pfheader_wq_uuid_60",
+      "표시": false,
+      "활성": true
+    },
+    {
+      "tag": "input",
+      "id": "mf_pfwork_wq_uuid_406",
+      "표시": false,
+      "활성": true
+    },
+    {
+      "tag": "input",
+      "id": "mf_pfwork_btn_deleteJup",
+      "표시": false,
+      "활성": true
+    },
+    {
+      "tag": "input",
+      "id": "mf_pfwork_btn_bfScrn02",
+      "표시": false,
+      "활성": true
+    },
+    {
+      "tag": "input",
+      "id": "mf_pfwork_btn_tmpSbmsn",
+      "표시": false,
+      "활성": true
+    },
+    {
+      "tag": "input",
+      "id": "mf_pfwork_btn_goToList",
+      "표시": false,
+      "활성": true
+    },
+    {
+      "tag": "input",
+      "id": "mf_pfwork_btn_goToList02",
+      "표시": false,
+      "활성": true
+    },
+    {
+      "tag": "input",
+      "id": "mf_pfwork_btn_reSbmsn",
+      "표시": false,
+      "활성": true
+    },
+    {
+      "tag": "input",
+      "id": "mf_pfwork_btn_bfScrn",
+      "표시": true,
+      "활성": true
+    },
+    {
+      "tag": "input",
+      "id": "mf_pfwork_btn_didnt",
+      "표시": false,
+      "활성": true
+    },
+    {
+      "tag": "input",
+      "id": "mf_pfwork_btn_docmtSbmsn",
+      "표시": true,
+      "활성": true
+    },
+    {
+      "tag": "input",
+      "id": "mf_pfwork_btn_csQstn",
+      "표시": false,
+      "활성": true
+    },
+    {
+      "tag": "input",
+      "id": "mf_pfwork_wq_uuid_449",
+      "표시": false,
+      "활성": true
+    },
+    {
+      "tag": "input",
+      "id": "mf_pfright_btnHome",
+      "표시": false,
+      "활성": true
+    },
+    {
+      "tag": "input",
+      "id": "mf_pfright_btnAlone",
+      "표시": false,
+      "활성": true
+    },
+    {
+      "tag": "input",
+      "id": "mf_pfright_btnSuitInfo",
+      "표시": false,
+      "활성": true
+    },
+    {
+      "tag": "input",
+      "id": "mf_pfright_btn_favs",
+      "표시": true,
+      "활성": true
+    },
+    {
+      "tag": "input",
+      "id": "mf_pfright_mymn-150201-btn_PSP221M01",
+      "표시": false,
+      "활성": true
+    },
+    {
+      "tag": "input",
+      "id": "mf_pfright_mymn-150401-btn_PSP22JM01",
+      "표시": false,
+      "활성": true
+    },
+    {
+      "tag": "input",
+      "id": "mf_pfright_mymn-150502-btn_PSP2E1M01",
+      "표시": false,
+      "활성": true
+    },
+    {
+      "tag": "input",
+      "id": "mf_pfright_mymn-150503-btn_PSP311M01",
+      "표시": false,
+      "활성": true
+    },
+    {
+      "tag": "input",
+      "id": "mf_pfright_mymn-150504-btn_PSP321M01",
+      "표시": false,
+      "활성": true
+    },
+    {
+      "tag": "input",
+      "id": "mf_pfright_mymn-150701-btn_PSP341M01",
+      "표시": false,
+      "활성": true
+    },
+    {
+      "tag": "input",
+      "id": "mf_pfright_mymn-150802-btn_PSP521M01",
+      "표시": false,
+      "활성": true
+    },
+    {
+      "tag": "input",
+      "id": "mf_pfright_mymn-150803-btn_PSP531M01",
+      "표시": false,
+      "활성": true
+    },
+    {
+      "tag": "input",
+      "id": "mf_pfright_btn_cfg",
+      "표시": false,
+      "활성": true
+    },
+    {
+      "tag": "input",
+      "id": "mf_pfright_btn_cfgStartMenu",
+      "표시": false,
+      "활성": true
+    },
+    {
+      "tag": "input",
+      "id": "mf_pfright_btn_PSP221M01",
+      "표시": false,
+      "활성": true
+    },
+    {
+      "tag": "input",
+      "id": "mf_pfright_wq_uuid_153",
+      "표시": false,
+      "활성": true
+    },
+    {
+      "tag": "input",
+      "id": "mf_pfright_wq_uuid_178",
+      "표시": false,
+      "활성": true
+    },
+    {
+      "tag": "input",
+      "id": "mf_pfright_btn_PSP22JM01",
+      "표시": false,
+      "활성": true
+    },
+    {
+      "tag": "input",
+      "id": "mf_pfright_btn_PSP22HM01",
+      "표시": false,
+      "활성": true
+    },
+    {
+      "tag": "input",
+      "id": "mf_pfright_wq_uuid_184",
+      "표시": false,
+      "활성": true
+    },
+    {
+      "tag": "input",
+      "id": "mf_pfright_btn_PSP341M01",
+      "표시": false,
+      "활성": true
+    },
+    {
+      "tag": "input",
+      "id": "mf_pfright_btn_PSP421M01",
+      "표시": false,
+      "활성": true
+    },
+    {
+      "tag": "input",
+      "id": "mf_pfright_btn_PSP761M01",
+      "표시": false,
+      "활성": true
+    },
+    {
+      "tag": "input",
+      "id": "mf_pfright_btn_PSP781M01",
+      "표시": false,
+      "활성": true
+    },
+    {
+      "tag": "input",
+      "id": "mf_pfright_btn_PSP623M01",
+      "표시": false,
+      "활성": true
+    },
+    {
+      "tag": "input",
+      "id": "mf_pfright_btn_remoteHelp",
+      "표시": false,
+      "활성": true
+    },
+    {
+      "tag": "input",
+      "id": "mf_pfright_btn_cortSrch",
+      "표시": false,
+      "활성": true
+    },
+    {
+      "tag": "input",
+      "id": "mf_pfright_btn_lwstCstCalc",
+      "표시": false,
+      "활성": true
+    },
+    {
+      "tag": "input",
+      "id": "mf_pfright_btn_rlefEqval",
+      "표시": false,
+      "활성": true
+    },
+    {
+      "tag": "input",
+      "id": "mf_pfright_btn_calcPgm",
+      "표시": false,
+      "활성": true
+    },
+    {
+      "tag": "input",
+      "id": "mf_pfright_btn_csSrch",
+      "표시": false,
+      "활성": true
+    },
+    {
+      "tag": "input",
+      "id": "mf_pfright_btn_csDvsGdnc",
+      "표시": false,
+      "활성": true
+    },
+    {
+      "tag": "input",
+      "id": "mf_pfright_btn_ovrlLwInf",
+      "표시": false,
+      "활성": true
+    },
+    {
+      "tag": "input",
+      "id": "mf_pfright_btn_PSP720M24",
+      "표시": false,
+      "활성": true
+    },
+    {
+      "tag": "select",
+      "id": "mf_pffooter_sbx_courts",
+      "표시": true,
+      "활성": true
+    },
+    {
+      "tag": "input",
+      "id": "mf_pffooter_btn_urlGo",
+      "표시": true,
+      "활성": false
+    },
+    {
+      "tag": "button",
+      "id": "xTsign_sign_ok",
+      "표시": false,
+      "활성": true
+    },
+    {
+      "tag": "button",
+      "id": "xTsign_sign_cancel",
+      "표시": false,
+      "활성": true
+    }
+  ]
+}
